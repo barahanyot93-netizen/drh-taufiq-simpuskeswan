@@ -4443,6 +4443,12 @@ function bangunPilihanTahunRekap(){
   const per = sel_selPeriode(2026, REKAP_ARSIP_PENGOBATAN);
   sel('rt-sumber').textContent = `Pengobatan: ${per} 2026 dari arsip rekap manual. Vaksinasi: ${sel_selPeriode(2026, REKAP_ARSIP_VAKSINASI)} 2026 dari arsip. Bulan lainnya dihitung otomatis dari data aplikasi, tanpa hitung ganda (bulan yang sudah ada di aplikasi tidak diambil dari arsip). Penyakit diurutkan dari yang paling banyak.`;
 }
+// Tahun berjalan: periode sampai bulan ini; tahun lampau: Januari – Desember
+function periodeRekapTeks(tahun){
+  const now = new Date();
+  if(tahun === now.getFullYear() && now.getMonth() < 11) return `Januari – ${NAMA_BULAN_REKAP[now.getMonth()]} ${tahun}`;
+  return `Januari – Desember ${tahun}`;
+}
 function cetakRekapTahunan(){
   const m = modelRekapTerpilih(); if(m.kosong){ showToast('Tidak ada data untuk dicetak', true); return; }
   const tahun = sel('rt-tahun').value;
@@ -4456,7 +4462,7 @@ function cetakRekapTahunan(){
   if(!area){ area = document.createElement('div'); area.id = 'cetak-filter-area'; document.body.appendChild(area); }
   area.innerHTML = `${kop}
     <h3 style="text-align:center; margin:14px 0 4px; font-size:14px;">${m.judul}</h3>
-    <p class="cf-ket" style="text-align:center;">Periode: Januari – Desember ${tahun}</p>
+    <p class="cf-ket" style="text-align:center;">Periode: ${periodeRekapTeks(Number(tahun))}</p>
     <table><thead><tr>${m.kepala.map(k=>`<th>${k}</th>`).join('')}</tr></thead>
     <tbody>${baris.join('')}</tbody><tbody class="cf-ekor">${ekor.join('')}${ttd}</tbody></table>`;
   document.body.classList.add('print-filter');
