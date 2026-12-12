@@ -5075,12 +5075,13 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
     const pivot = {};
     filtered.forEach(d=>{
       if(d.jenisLayanan === 'Pemeriksaan Kesehatan') return; // laporan berupa PDF terpisah, tidak masuk pivot
+      if(!((Number(d.jumlahTernak)||0) > 0)) return;          // data tanpa jumlah ternak tidak dihitung (sama di semua laporan)
       const alamat = cariAlamatPeternak(d.namaPeternak, d);
       const penyakit = normPenyakitRekap(d.jenisPenyakit || d.jenisLayanan || 'Lainnya');   // "scabies"/"Scabies" jadi satu baris
       const spesies = SPESIES_REKAP.includes(d.jenisTernak) ? d.jenisTernak : 'Lainnya';         // spesies lain punya kolom sendiri
       const key = alamat.kecamatan+'|'+alamat.desa+'|'+penyakit.toLowerCase();
       if(!pivot[key]) pivot[key] = {kec: alamat.kecamatan, gam: alamat.desa, penyakit, data:{}};
-      pivot[key].data[spesies] = (pivot[key].data[spesies]||0) + (Number(d.jumlahTernak)||1);
+      pivot[key].data[spesies] = (pivot[key].data[spesies]||0) + Number(d.jumlahTernak);
     });
     const barisPenyakit = Object.values(pivot).map(row=>{
       const total = SPESIES_REKAP.reduce((a,sp)=>a+(row.data[sp]||0),0)
@@ -5106,7 +5107,8 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
   }else{
     // Vaksinasi: rekap sederhana per Jenis Vaksin
     const rekapMap = {};
-    filtered.forEach(d=>{
+    const dihitung = filtered.filter(d=> (Number(d.jumlahTernak)||0) > 0);   // tanpa jumlah ternak tidak dihitung
+    dihitung.forEach(d=>{
       const key = d.jenisVaksin || 'Lainnya';
       if(!rekapMap[key]) rekapMap[key] = {entri:new Set(), ternak:0};
       rekapMap[key].entri.add(d.entriId || d.id);   // satu entri multi-spesies = satu kegiatan
@@ -5120,7 +5122,7 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
         <tbody>
           ${rekapKeys.length ? rekapKeys.map((k,i)=>`
             <tr><td>${i+1}</td><td>${escapeHtml(k)}</td><td>${rekapMap[k].jumlah}</td><td>${rekapMap[k].ternak} ekor</td></tr>
-          `).join('') + `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="2">TOTAL</td><td>${new Set(filtered.map(x=> x.entriId || x.id)).size}</td><td>${filtered.reduce((a,b)=>a+(Number(b.jumlahTernak)||0),0)} ekor</td></tr>` : '<tr><td class="empty-row" colspan="4">Tidak ada data pada periode ini</td></tr>'}
+          `).join('') + `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="2">TOTAL</td><td>${new Set(dihitung.map(x=> x.entriId || x.id)).size}</td><td>${dihitung.reduce((a,b)=>a+(Number(b.jumlahTernak)||0),0)} ekor</td></tr>` : '<tr><td class="empty-row" colspan="4">Tidak ada data pada periode ini</td></tr>'}
         </tbody>
       </table>`;
   }
@@ -5392,6 +5394,7 @@ function ambilDataMentahPKH(startDate, endDate){
     if(p.jenisLayanan === 'Pemeriksaan Kesehatan') return;
     const dt = p.tanggal?.toDate ? p.tanggal.toDate() : new Date(p.tanggal);
     if(dt < startDate || dt > endDate) return;
+    if(!((Number(p.jumlahTernak)||0) > 0)) return;   // data tanpa jumlah ternak tidak dihitung (sama di semua laporan)
     const peternak = peternakCache.find(x => x.nama === p.namaPeternak);
     hasil.push({
       kecamatan: (p.kecamatan || peternak?.kecamatan) || '',
@@ -5471,6 +5474,7 @@ function ambilDataVaksinasiPKH(startDate, endDate){
   vaksinasiCache.forEach(v=>{
     const dt = v.tanggal?.toDate ? v.tanggal.toDate() : new Date(v.tanggal);
     if(dt < startDate || dt > endDate) return;
+    if(!((Number(v.jumlahTernak)||0) > 0)) return;   // data tanpa jumlah ternak tidak dihitung
     const peternak = peternakCache.find(x => x.nama === v.namaPeternak);
     hasil.push({
       tanggal: dt,
