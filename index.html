@@ -3875,10 +3875,10 @@ function tampilLaporanKegiatanLain(jenis, periode, bulan, tahun){
   if(!cfg) return false;
   let awal, akhir, judulPeriode;
   if(periode === 'bulanan'){
-    awal = new Date(tahun, bulan, 1); akhir = new Date(tahun, bulan+1, 0, 23, 59, 59);
+    awal = new Date(tahun, bulan, 1); akhir = new Date(tahun, bulan+1, 0, 23,59,59,999);
     judulPeriode = `Bulan ${namaBulan[bulan]} Tahun ${tahun}`;
   }else{
-    awal = new Date(tahun, 0, 1); akhir = new Date(tahun, 11, 31, 23, 59, 59);
+    awal = new Date(tahun, 0, 1); akhir = new Date(tahun, 11, 31, 23,59,59,999);
     judulPeriode = `Tahun ${tahun}`;
   }
   const data = cfg.sumber().filter(p=>{
@@ -4337,13 +4337,14 @@ function gabungMiripRekap(data){
 }
 function kumpulVaksinasiRekap(tahun){
   const data = []; const ada = bulanArsip(REKAP_ARSIP_VAKSINASI, tahun);
-  REKAP_ARSIP_VAKSINASI.filter(r=>r[0]===tahun).forEach(r=> data.push({kec:r[2], gampong:r[3], hewan:normSpesiesRekap(r[4]), vaksin:(r[5]||'').toString().toUpperCase(), jumlah:r[6], arsip:true}));
+  REKAP_ARSIP_VAKSINASI.filter(r=>r[0]===tahun).forEach(r=> data.push({kec:r[2], gampong:resmiGampong(r[2], r[3]) || r[3] || '(Tanpa Gampong)', hewan:normSpesiesRekap(r[4]), vaksin:(r[5]||'').toString().toUpperCase(), jumlah:r[6], arsip:true}));
   vaksinasiCache.forEach(v=>{
     const dt = tglRekap(v.tanggal);
     if(dt.getFullYear() !== tahun || ada.has(dt.getMonth()+1)) return;
     const n = Number(v.jumlahTernak)||0; if(n <= 0) return;
     const a = alamatRec(v);
-    data.push({kec: a.kec === '-' ? '(Tanpa Kecamatan)' : a.kec, gampong: a.desa, hewan:normSpesiesRekap(v.jenisHewan), vaksin:(v.jenisVaksin||'Lainnya').toString().toUpperCase(), jumlah:n, arsip:false});
+    const kcV = a.kec === '-' ? '(Tanpa Kecamatan)' : a.kec;
+    data.push({kec: kcV, gampong: resmiGampong(kcV, a.desa) || (a.desa && a.desa !== '-' ? a.desa : '(Tanpa Gampong)'), hewan:normSpesiesRekap(v.jenisHewan), vaksin:(v.jenisVaksin||'Lainnya').toString().toUpperCase(), jumlah:n, arsip:false});
   });
   return data;
 }
@@ -5037,11 +5038,11 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
   let startDate, endDate, judulPeriode;
   if(periode==='bulanan'){
     startDate = new Date(tahun, bulan, 1);
-    endDate = new Date(tahun, bulan+1, 0, 23,59,59);
+    endDate = new Date(tahun, bulan+1, 0, 23,59,59,999);
     judulPeriode = `Bulan ${namaBulan[bulan]} Tahun ${tahun}`;
   }else{
     startDate = new Date(tahun, 0, 1);
-    endDate = new Date(tahun, 11, 31, 23,59,59);
+    endDate = new Date(tahun, 11, 31, 23,59,59,999);
     judulPeriode = `Tahun ${tahun}`;
   }
 
@@ -5075,9 +5076,9 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
     filtered.forEach(d=>{
       if(d.jenisLayanan === 'Pemeriksaan Kesehatan') return; // laporan berupa PDF terpisah, tidak masuk pivot
       const alamat = cariAlamatPeternak(d.namaPeternak, d);
-      const penyakit = d.jenisPenyakit || d.jenisLayanan || 'Lainnya';
-      const spesies = d.jenisTernak || 'Lainnya';
-      const key = alamat.kecamatan+'|'+alamat.desa+'|'+penyakit;
+      const penyakit = normPenyakitRekap(d.jenisPenyakit || d.jenisLayanan || 'Lainnya');   // "scabies"/"Scabies" jadi satu baris
+      const spesies = SPESIES_REKAP.includes(d.jenisTernak) ? d.jenisTernak : 'Lainnya';         // spesies lain punya kolom sendiri
+      const key = alamat.kecamatan+'|'+alamat.desa+'|'+penyakit.toLowerCase();
       if(!pivot[key]) pivot[key] = {kec: alamat.kecamatan, gam: alamat.desa, penyakit, data:{}};
       pivot[key].data[spesies] = (pivot[key].data[spesies]||0) + (Number(d.jumlahTernak)||1);
     });
@@ -5087,6 +5088,7 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
       return {...row, total};
     }).sort((a,b)=> b.total - a.total);
 
+    if(barisPenyakit.some(b=> b.data['Lainnya'])) SPESIES_REKAP.push('Lainnya');
     const totalPerSpesies = {};
     SPESIES_REKAP.forEach(sp=> totalPerSpesies[sp] = barisPenyakit.reduce((a,b)=>a+(b.data[sp]||0),0));
     const grandTotal = barisPenyakit.reduce((a,b)=>a+b.total,0);
@@ -5106,8 +5108,9 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
     const rekapMap = {};
     filtered.forEach(d=>{
       const key = d.jenisVaksin || 'Lainnya';
-      if(!rekapMap[key]) rekapMap[key] = {jumlah:0, ternak:0};
-      rekapMap[key].jumlah += 1;
+      if(!rekapMap[key]) rekapMap[key] = {entri:new Set(), ternak:0};
+      rekapMap[key].entri.add(d.entriId || d.id);   // satu entri multi-spesies = satu kegiatan
+      rekapMap[key].jumlah = rekapMap[key].entri.size;
       rekapMap[key].ternak += Number(d.jumlahTernak)||0;
     });
     const rekapKeys = Object.keys(rekapMap);
@@ -5117,7 +5120,7 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
         <tbody>
           ${rekapKeys.length ? rekapKeys.map((k,i)=>`
             <tr><td>${i+1}</td><td>${escapeHtml(k)}</td><td>${rekapMap[k].jumlah}</td><td>${rekapMap[k].ternak} ekor</td></tr>
-          `).join('') + `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="2">TOTAL</td><td>${filtered.length}</td><td>${filtered.reduce((a,b)=>a+(Number(b.jumlahTernak)||0),0)} ekor</td></tr>` : '<tr><td class="empty-row" colspan="4">Tidak ada data pada periode ini</td></tr>'}
+          `).join('') + `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="2">TOTAL</td><td>${new Set(filtered.map(x=> x.entriId || x.id)).size}</td><td>${filtered.reduce((a,b)=>a+(Number(b.jumlahTernak)||0),0)} ekor</td></tr>` : '<tr><td class="empty-row" colspan="4">Tidak ada data pada periode ini</td></tr>'}
         </tbody>
       </table>`;
   }
@@ -5268,12 +5271,12 @@ document.getElementById('btn-generate-petugaslaporan').addEventListener('click',
   let startDate, endDate, judulPeriode;
   if(periode==='tahunan'){
     startDate = new Date(tahun, 0, 1);
-    endDate = new Date(tahun, 11, 31, 23, 59, 59);
+    endDate = new Date(tahun, 11, 31, 23,59,59,999);
     judulPeriode = `Tahun ${tahun}`;
   }else{
     const bulan = Number(document.getElementById('petugaslaporan-bulan').value);
     startDate = new Date(tahun, bulan, 1);
-    endDate = new Date(tahun, bulan+1, 0, 23, 59, 59);
+    endDate = new Date(tahun, bulan+1, 0, 23,59,59,999);
     const namaBulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][bulan];
     judulPeriode = `${namaBulan} ${tahun}`;
   }
@@ -5290,8 +5293,9 @@ document.getElementById('btn-generate-petugaslaporan').addEventListener('click',
     return {utama: rowsArr.slice(0, rowsArr.length-JUMLAH_EKOR), ekor: rowsArr.slice(rowsArr.length-JUMLAH_EKOR)};
   }
 
-  const dataPelayanan = pelayananCache.filter(p => p.createdBy===uidPetugas && p.jenisLayanan!=='Pemeriksaan Kesehatan' && dalamPeriode(p.tanggal));
-  const dataVaksinasi = vaksinasiCache.filter(v => v.createdBy===uidPetugas && dalamPeriode(v.tanggal));
+  const urutTgl = (a,b)=> (a.tanggal?.toDate ? a.tanggal.toDate() : new Date(a.tanggal)) - (b.tanggal?.toDate ? b.tanggal.toDate() : new Date(b.tanggal));
+  const dataPelayanan = pelayananCache.filter(p => p.createdBy===uidPetugas && p.jenisLayanan!=='Pemeriksaan Kesehatan' && dalamPeriode(p.tanggal)).sort(urutTgl);
+  const dataVaksinasi = vaksinasiCache.filter(v => v.createdBy===uidPetugas && dalamPeriode(v.tanggal)).sort(urutTgl);
 
   const barisPelayanan = dataPelayanan.map((p,i)=>{
     const alamat = cariAlamatPeternakPetugas(p.namaPeternak, p);
@@ -5375,6 +5379,11 @@ document.getElementById('btn-cetak-petugaslaporan').addEventListener('click', ()
 })();
 
 function normPKH(s){ return (s||'').toString().trim().toLowerCase(); }
+// Spesies di luar kolom baku (mis. Burung, Angsa, Satwa Liar) dikumpulkan ke kolom "Lainnya",
+// agar jumlah per kolom selalu sama dengan kolom Jumlah (sebelumnya hilang dari total).
+const spesiesKolomPKH = (sp)=> SPESIES_PKH.includes(sp) ? sp : 'Lainnya';
+const kolomSpesiesPKH = (data)=> data.some(r=> !SPESIES_PKH.includes(r.spesies)) ? [...SPESIES_PKH, 'Lainnya'] : SPESIES_PKH;
+const kecKanonPKH = (k)=> KECAMATAN_DIIZINKAN.find(x=> normPKH(x) === normPKH(k)) || (k||'').toString().trim();
 
 function ambilDataMentahPKH(startDate, endDate){
   // Sumber: pelayananCache (di luar jenis "Pemeriksaan Kesehatan", yang berupa lampiran PDF terpisah)
@@ -5404,13 +5413,14 @@ function computeRekapPKH(dataMentah){
   const keyOrder = [];
 
   dataMentah.forEach(r=>{
-    if(!r.kecamatan) return; // lewati data tanpa kecamatan valid
-    const key = normPKH(r.kecamatan)+'|'+normPKH(r.gampong)+'|'+normPKH(r.diagnosa);
+    const kecR = r.kecamatan ? kecKanonPKH(r.kecamatan) : '(Tanpa Kecamatan)';   // dulu dilewati diam-diam
+    const key = normPKH(kecR)+'|'+normPKH(r.gampong)+'|'+normPKH(r.diagnosa);
     if(!(key in agg)){
-      agg[key] = {kec:r.kecamatan, gam:r.gampong||'-', diag:r.diagnosa, animals:{}};
+      agg[key] = {kec:kecR, gam:r.gampong||'-', diag:r.diagnosa, animals:{}};
       keyOrder.push(key);
     }
-    agg[key].animals[r.spesies] = (agg[key].animals[r.spesies]||0) + r.jumlah;
+    const sp = spesiesKolomPKH(r.spesies);
+    agg[key].animals[sp] = (agg[key].animals[sp]||0) + r.jumlah;
   });
 
   keyOrder.forEach(key=>{
@@ -5420,7 +5430,8 @@ function computeRekapPKH(dataMentah){
   });
 
   // urutan kecamatan TETAP sesuai KECAMATAN_DIIZINKAN
-  const kecOrder = KECAMATAN_DIIZINKAN.filter(k => gamOrderByKec[k]);
+  const kecOrder = KECAMATAN_DIIZINKAN.filter(k => gamOrderByKec[k])
+    .concat(Object.keys(gamOrderByKec).filter(k=> !KECAMATAN_DIIZINKAN.includes(k)));   // kecamatan lain tetap dihitung, di urutan akhir
   const byKec = kecOrder.map(kec=>{
     const list = [];
     (gamOrderByKec[kec]||[]).forEach(gam=>{
@@ -5441,7 +5452,8 @@ function computePenyakitPKH(dataMentah){
     const dn = normPKH(r.diagnosa);
     if(!(dn in canon)) canon[dn] = r.diagnosa;
     if(!(dn in agg)){ agg[dn] = {}; order.push(dn); }
-    agg[dn][r.spesies] = (agg[dn][r.spesies]||0) + r.jumlah;
+    const sp = spesiesKolomPKH(r.spesies);
+    agg[dn][sp] = (agg[dn][sp]||0) + r.jumlah;
   });
   return order.map(dn=>{
     const animals = agg[dn];
@@ -5630,9 +5642,10 @@ document.getElementById('btn-generate-pkh')?.addEventListener('click', async ()=
   if(bulanAkhir < bulanAwal){ showToast('Bulan akhir tidak boleh sebelum bulan awal', true); return; }
 
   const startDate = new Date(tahun, bulanAwal, 1);
-  const endDate = new Date(tahun, bulanAkhir+1, 0, 23,59,59);
+  const endDate = new Date(tahun, bulanAkhir+1, 0, 23,59,59,999);
   const dataMentah = ambilDataMentahPKH(startDate, endDate);
   pkhDataTerakhir = dataMentah;
+  const KOL_PKH = kolomSpesiesPKH(dataMentah);
 
   const namaBulanPKH = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   const periodeLabel = bulanAwal===bulanAkhir
@@ -5648,25 +5661,25 @@ document.getElementById('btn-generate-pkh')?.addEventListener('click', async ()=
   const grand = {};
   let bodyHtml = '';
   if(kecOrder.length===0){
-    bodyHtml = `<tr><td class="empty-row" colspan="${SPESIES_PKH.length+5}">Tidak ada data pada periode ini</td></tr>`;
+    bodyHtml = `<tr><td class="empty-row" colspan="${KOL_PKH.length+5}">Tidak ada data pada periode ini</td></tr>`;
   }else{
     kecOrder.forEach((kec, ki)=>{
       const list = byKec[ki];
       const kecTotal = {};
       list.forEach(item=>{
         no++;
-        SPESIES_PKH.forEach(sp=> kecTotal[sp] = (kecTotal[sp]||0) + (item.animals[sp]||0));
-        const jumlahBaris = SPESIES_PKH.reduce((a,sp)=>a+(item.animals[sp]||0),0);
-        bodyHtml += `<tr><td>${no}</td><td>${escapeHtml(item.kec)}</td><td>${escapeHtml(item.gam)}</td><td>${escapeHtml(item.diag)}</td>${SPESIES_PKH.map(sp=>`<td>${item.animals[sp]||0}</td>`).join('')}<td><b>${jumlahBaris}</b></td></tr>`;
+        KOL_PKH.forEach(sp=> kecTotal[sp] = (kecTotal[sp]||0) + (item.animals[sp]||0));
+        const jumlahBaris = KOL_PKH.reduce((a,sp)=>a+(item.animals[sp]||0),0);
+        bodyHtml += `<tr><td>${no}</td><td>${escapeHtml(item.kec)}</td><td>${escapeHtml(item.gam)}</td><td>${escapeHtml(item.diag)}</td>${KOL_PKH.map(sp=>`<td>${item.animals[sp]||0}</td>`).join('')}<td><b>${jumlahBaris}</b></td></tr>`;
       });
-      const kecJumlah = SPESIES_PKH.reduce((a,sp)=>a+(kecTotal[sp]||0),0);
-      SPESIES_PKH.forEach(sp=> grand[sp] = (grand[sp]||0) + (kecTotal[sp]||0));
-      bodyHtml += `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="4">JUMLAH ${kec.toUpperCase()}</td>${SPESIES_PKH.map(sp=>`<td>${kecTotal[sp]||0}</td>`).join('')}<td>${kecJumlah}</td></tr>`;
+      const kecJumlah = KOL_PKH.reduce((a,sp)=>a+(kecTotal[sp]||0),0);
+      KOL_PKH.forEach(sp=> grand[sp] = (grand[sp]||0) + (kecTotal[sp]||0));
+      bodyHtml += `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="4">JUMLAH ${kec.toUpperCase()}</td>${KOL_PKH.map(sp=>`<td>${kecTotal[sp]||0}</td>`).join('')}<td>${kecJumlah}</td></tr>`;
     });
-    const grandJumlah = SPESIES_PKH.reduce((a,sp)=>a+(grand[sp]||0),0);
-    bodyHtml += `<tr style="font-weight:800; background:var(--primary-dark); color:#fff;"><td colspan="4">JUMLAH TOTAL KESELURUHAN</td>${SPESIES_PKH.map(sp=>`<td>${grand[sp]||0}</td>`).join('')}<td>${grandJumlah}</td></tr>`;
+    const grandJumlah = KOL_PKH.reduce((a,sp)=>a+(grand[sp]||0),0);
+    bodyHtml += `<tr style="font-weight:800; background:var(--primary-dark); color:#fff;"><td colspan="4">JUMLAH TOTAL KESELURUHAN</td>${KOL_PKH.map(sp=>`<td>${grand[sp]||0}</td>`).join('')}<td>${grandJumlah}</td></tr>`;
   }
-  rekapWrap.innerHTML = `<table><thead><tr><th>No</th><th>Kecamatan</th><th>Gampong</th><th>Diagnosa</th>${SPESIES_PKH.map(sp=>`<th>${sp}</th>`).join('')}<th>Jumlah</th></tr></thead><tbody>${bodyHtml}</tbody></table>`;
+  rekapWrap.innerHTML = `<table><thead><tr><th>No</th><th>Kecamatan</th><th>Gampong</th><th>Diagnosa</th>${KOL_PKH.map(sp=>`<th>${sp}</th>`).join('')}<th>Jumlah</th></tr></thead><tbody>${bodyHtml}</tbody></table>`;
 
   // B. Rekap per Jenis Penyakit
   const listPenyakit = computePenyakitPKH(dataMentah);
@@ -5674,16 +5687,16 @@ document.getElementById('btn-generate-pkh')?.addEventListener('click', async ()=
   const colTotals = {};
   let penyakitBody = '';
   if(listPenyakit.length===0){
-    penyakitBody = `<tr><td class="empty-row" colspan="${SPESIES_PKH.length+3}">Tidak ada data pada periode ini</td></tr>`;
+    penyakitBody = `<tr><td class="empty-row" colspan="${KOL_PKH.length+3}">Tidak ada data pada periode ini</td></tr>`;
   }else{
     listPenyakit.forEach((d,i)=>{
-      SPESIES_PKH.forEach(sp=> colTotals[sp] = (colTotals[sp]||0) + (d.animals[sp]||0));
-      penyakitBody += `<tr><td>${i+1}</td><td>${escapeHtml(d.diagnosa)}</td>${SPESIES_PKH.map(sp=>`<td>${d.animals[sp]||0}</td>`).join('')}<td><b>${d.jumlah}</b></td></tr>`;
+      KOL_PKH.forEach(sp=> colTotals[sp] = (colTotals[sp]||0) + (d.animals[sp]||0));
+      penyakitBody += `<tr><td>${i+1}</td><td>${escapeHtml(d.diagnosa)}</td>${KOL_PKH.map(sp=>`<td>${d.animals[sp]||0}</td>`).join('')}<td><b>${d.jumlah}</b></td></tr>`;
     });
-    const grandP = SPESIES_PKH.reduce((a,sp)=>a+(colTotals[sp]||0),0);
-    penyakitBody += `<tr style="font-weight:800; background:var(--primary-dark); color:#fff;"><td colspan="2">JUMLAH TOTAL</td>${SPESIES_PKH.map(sp=>`<td>${colTotals[sp]||0}</td>`).join('')}<td>${grandP}</td></tr>`;
+    const grandP = KOL_PKH.reduce((a,sp)=>a+(colTotals[sp]||0),0);
+    penyakitBody += `<tr style="font-weight:800; background:var(--primary-dark); color:#fff;"><td colspan="2">JUMLAH TOTAL</td>${KOL_PKH.map(sp=>`<td>${colTotals[sp]||0}</td>`).join('')}<td>${grandP}</td></tr>`;
   }
-  penyakitWrap.innerHTML = `<table><thead><tr><th>No</th><th>Jenis Penyakit</th>${SPESIES_PKH.map(sp=>`<th>${sp}</th>`).join('')}<th>Jumlah</th></tr></thead><tbody>${penyakitBody}</tbody></table>`;
+  penyakitWrap.innerHTML = `<table><thead><tr><th>No</th><th>Jenis Penyakit</th>${KOL_PKH.map(sp=>`<th>${sp}</th>`).join('')}<th>Jumlah</th></tr></thead><tbody>${penyakitBody}</tbody></table>`;
 
   // PKH-1, PKH-2, PKH-4 (sumber: Pelayanan)
   renderPKH1(dataMentah);
@@ -5716,6 +5729,7 @@ document.getElementById('btn-cetak-pkh')?.addEventListener('click', ()=> cetakDe
 document.getElementById('btn-excel-pkh')?.addEventListener('click', ()=>{
   if(!pkhDataTerakhir.length){ showToast('Tidak ada data untuk diunduh', true); return; }
   const {kecOrder, byKec} = computeRekapPKH(pkhDataTerakhir);
+  const KOL_PKH = kolomSpesiesPKH(pkhDataTerakhir);
   const rekapRows = [];
   let no=0; const grand = {};
   kecOrder.forEach((kec,ki)=>{
@@ -5723,16 +5737,16 @@ document.getElementById('btn-excel-pkh')?.addEventListener('click', ()=>{
     const kecTotal = {};
     list.forEach(item=>{
       no++;
-      SPESIES_PKH.forEach(sp=> kecTotal[sp]=(kecTotal[sp]||0)+(item.animals[sp]||0));
+      KOL_PKH.forEach(sp=> kecTotal[sp]=(kecTotal[sp]||0)+(item.animals[sp]||0));
       const row = {No:no, Kecamatan:item.kec, Gampong:item.gam, Diagnosa:item.diag};
-      SPESIES_PKH.forEach(sp=> row[sp]=item.animals[sp]||0);
-      row['Jumlah'] = SPESIES_PKH.reduce((a,sp)=>a+(item.animals[sp]||0),0);
+      KOL_PKH.forEach(sp=> row[sp]=item.animals[sp]||0);
+      row['Jumlah'] = KOL_PKH.reduce((a,sp)=>a+(item.animals[sp]||0),0);
       rekapRows.push(row);
     });
-    const kecJumlah = SPESIES_PKH.reduce((a,sp)=>a+(kecTotal[sp]||0),0);
-    SPESIES_PKH.forEach(sp=> grand[sp]=(grand[sp]||0)+(kecTotal[sp]||0));
+    const kecJumlah = KOL_PKH.reduce((a,sp)=>a+(kecTotal[sp]||0),0);
+    KOL_PKH.forEach(sp=> grand[sp]=(grand[sp]||0)+(kecTotal[sp]||0));
     const rowSubtotal = {No:'', Kecamatan:'JUMLAH '+kec.toUpperCase(), Gampong:'', Diagnosa:''};
-    SPESIES_PKH.forEach(sp=> rowSubtotal[sp]=kecTotal[sp]||0);
+    KOL_PKH.forEach(sp=> rowSubtotal[sp]=kecTotal[sp]||0);
     rowSubtotal['Jumlah'] = kecJumlah;
     rekapRows.push(rowSubtotal);
   });
@@ -5740,7 +5754,7 @@ document.getElementById('btn-excel-pkh')?.addEventListener('click', ()=>{
   const listPenyakit = computePenyakitPKH(pkhDataTerakhir);
   const penyakitRows = listPenyakit.map((d,i)=>{
     const row = {No:i+1, 'Jenis Penyakit':d.diagnosa};
-    SPESIES_PKH.forEach(sp=> row[sp]=d.animals[sp]||0);
+    KOL_PKH.forEach(sp=> row[sp]=d.animals[sp]||0);
     row['Jumlah'] = d.jumlah;
     return row;
   });
