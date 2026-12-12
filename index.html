@@ -1731,8 +1731,15 @@ auth.onAuthStateChanged(async (user)=>{
         currentProfile = {nama:'', role:'', email:user.email, aktif:true};
       }
     }catch(err){
-      profilBelumAda = true;
-      currentProfile = {nama:'', role:'', email:user.email, aktif:true};
+      // Gagal membaca profil (mis. sinyal putus) BUKAN berarti akun baru: jangan arahkan ke klaim pendaftaran
+      // (yang akan mengeluarkan pengguna). Tampilkan pesan dan biarkan pengguna mencoba lagi.
+      console.warn('Profil gagal dimuat:', err.code || err.message);
+      document.getElementById('app-screen').style.display='none';
+      document.getElementById('login-screen').style.display='flex';
+      const le = document.getElementById('login-error');
+      le.textContent = 'Profil petugas belum bisa dimuat (' + (err.code || err.message) + '). Periksa koneksi internet, lalu muat ulang halaman.';
+      le.style.display = 'block';
+      return;
     }
 
     if(currentProfile.aktif === false){
@@ -4888,13 +4895,13 @@ function initPetugasListener(){
     if(selPerbaikiPeternak){
       const terpilih = selPerbaikiPeternak.value;
       selPerbaikiPeternak.innerHTML = '<option value="">Pilih petugas...</option>' +
-        petugasCache.map(p=>`<option value="${p.id}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.role)})</option>`).join('');
+        petugasCache.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.role)})</option>`).join('');
     }
     const selGabungKe = document.getElementById('sel-gabung-ke');
     if(selGabungKe){
       const terpilih = selGabungKe.value;
       selGabungKe.innerHTML = '<option value="">Pilih petugas...</option>' +
-        petugasCache.map(p=>`<option value="${p.id}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.email)})</option>`).join('');
+        petugasCache.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.email)})</option>`).join('');
     }
   }, err=> showToast('Gagal memuat data petugas: '+err.message, true));
 }
@@ -5240,7 +5247,7 @@ function isiDropdownPetugasLaporan(){
     sel.disabled = false;
     const terpilih = sel.value;
     sel.innerHTML = '<option value="">Pilih petugas...</option>' +
-      petugasCache.map(p=>`<option value="${p.id}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.role)})</option>`).join('');
+      petugasCache.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.role)})</option>`).join('');
   }else{
     sel.innerHTML = `<option value="${currentUser.uid}" selected>${escapeHtml(currentProfile?.nama||currentUser.email)}</option>`;
     sel.disabled = true;
@@ -5907,7 +5914,7 @@ document.getElementById('btn-backup-json')?.addEventListener('click', async ()=>
   btn.disabled = true; btn.textContent = 'Mengunduh data...';
   try{
     const hasil = { aplikasi: 'SIMPUSKESWAN', dibuat: new Date().toISOString(), koleksi: {} };
-    for(const nama of ['peternak','ternak','pelayanan','vaksinasi','stok_obat','petugas','petugas_pending','pengaturan_aplikasi','idtag_counter','audit_log']){
+    for(const nama of ['peternak','ternak','pelayanan','vaksinasi','stok_obat','petugas','petugas_pending','pengaturan_aplikasi','idtag_counter','audit_log','tong_sampah']){
       try{
         const snap = await db.collection(nama).get();
         hasil.koleksi[nama] = snap.docs.map(d=> ({ id: d.id, data: serialisasiFirestore(d.data()) }));
@@ -6186,6 +6193,25 @@ document.getElementById('btn-lebih-auditlog')?.addEventListener('click', ()=> mu
    13. INISIALISASI SEMUA LISTENER (dipanggil setelah login)
 ========================================================= */
 let listenersStarted = false;
+// Bila Admin menonaktifkan akun atau mengubah jabatan/akses saat petugas sedang login,
+// sesi petugas itu langsung disesuaikan (tidak menunggu ia logout sendiri).
+function pantauProfilSendiri(){
+  if(!currentUser) return;
+  const awal = {role: currentProfile?.role, aksesStok: currentProfile?.aksesStok === true};
+  db.collection('petugas').doc(currentUser.uid).onSnapshot(doc=>{
+    if(doc.metadata.fromCache) return;
+    const d = doc.exists ? doc.data() : null;
+    if(!d || d.aktif === false){
+      alert('Akun Anda telah dinonaktifkan atau dihapus oleh Admin. Anda akan dikeluarkan.');
+      auth.signOut().then(()=> location.reload());
+      return;
+    }
+    if(d.role !== awal.role || (d.aksesStok === true) !== awal.aksesStok){
+      alert('Jabatan atau hak akses Anda baru saja diubah oleh Admin. Halaman akan dimuat ulang.');
+      location.reload();
+    }
+  }, err=> console.warn('Pantauan profil tidak aktif:', err.message));
+}
 function initAllListeners(){
   if(listenersStarted) return;
   listenersStarted = true;
@@ -6194,6 +6220,7 @@ function initAllListeners(){
   initPelayananListener();
   initVaksinasiListener();
   if(bolehLihatStok) initStokListener();
+  pantauProfilSendiri();
   initNotifikasiAktivitas();
   tampilkanTombolPush();
   muatNamaKepalaUptd();
