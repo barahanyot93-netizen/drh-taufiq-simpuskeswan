@@ -1666,7 +1666,10 @@ document.getElementById('btn-ganti-sandi')?.addEventListener('click', ()=>{
 
 function perbaruiStatusKoneksi(){
   document.body.classList.toggle('offline', !navigator.onLine);
-  if(navigator.onLine && perbaruiStatusKoneksi.pernahOffline) showToast('Koneksi kembali, data sedang disinkronkan');
+  if(navigator.onLine && perbaruiStatusKoneksi.pernahOffline){
+    showToast('Koneksi kembali, data sedang disinkronkan');
+    db.waitForPendingWrites().then(()=>{ if(adaAntreanSimpan){ adaAntreanSimpan = false; showToast('✅ Semua data dari perangkat sudah terkirim ke server'); } }).catch(()=>{});
+  }
   if(!navigator.onLine) perbaruiStatusKoneksi.pernahOffline = true;
 }
 window.addEventListener('online', perbaruiStatusKoneksi);
@@ -1843,14 +1846,21 @@ const modalBackdrop = document.getElementById('modal-backdrop');
 const modalBody = document.getElementById('modal-body');
 let modalOnSave = null;
 
+let modalGen = 0, genDisimpanAktif = -1, simpanTertunda = 0;
 function openModal(title, fieldsHtml, onSave){
+  modalGen++;
   document.getElementById('modal-title').textContent = title;
   modalBody.innerHTML = fieldsHtml;
   modalOnSave = onSave;
   modalBackdrop.classList.add('show');
 }
-function closeModal(){ modalBackdrop.classList.remove('show'); modalTanpaBatas = false; }
-document.getElementById('modal-cancel').addEventListener('click', closeModal);
+var adaAntreanSimpan = false;   // ada simpanan yang masih menunggu sinyal
+// Simpanan lama yang baru selesai saat sinyal kembali juga memanggil closeModal(). Panggilan itu diabaikan
+// bila yang sedang terbuka adalah formulir LAIN, agar isian petugas tidak hilang tiba-tiba.
+function closeModal(paksa){
+  if(paksa !== true && simpanTertunda > 0 && modalGen !== genDisimpanAktif) return;
+  modalBackdrop.classList.remove('show'); modalTanpaBatas = false; }
+document.getElementById('modal-cancel').addEventListener('click', ()=> closeModal(true));
 document.getElementById('modal-save').addEventListener('click', async ()=>{
   if(isPeninjauUser && !modalTanpaBatas){ showToast('Akun peninjau hanya bisa melihat data', true); return; }
   if(modalOnSave){
@@ -1858,13 +1868,21 @@ document.getElementById('modal-save').addEventListener('click', async ()=>{
     const originalText = btn.textContent;
     btn.textContent = 'Menyimpan...';
     btn.disabled = true;
+    genDisimpanAktif = modalGen;
     try{
-      if(navigator.onLine){
-        await modalOnSave();
-      }else{
-        // Offline: penyimpanan baru selesai setelah sinyal kembali. Jangan biarkan form menggantung.
-        const hasil = await Promise.race([modalOnSave(), new Promise(res=> setTimeout(()=>res('__tunggu__'), 5000))]);
-        if(hasil === '__tunggu__'){ closeModal(); showToast('Tersimpan di perangkat, akan terkirim otomatis saat ada sinyal'); }
+      // Offline ATAU sinyal lemah (HP merasa "online" tetapi server tidak terjangkau): penyimpanan baru selesai
+      // setelah sinyal kembali. Jangan biarkan form menggantung di "Menyimpan..." tanpa batas.
+      const batasTunggu = navigator.onLine ? 20000 : 5000;
+      let lewatBatas = false;
+      const janji = modalOnSave();
+      // Bila gagal SETELAH form ditutup (mis. ditolak server), tetap beri tahu pengguna
+      janji.catch(err=>{ if(lewatBatas) showToast('Gagal menyimpan ke server: ' + err.message, true); });
+      const hasil = await Promise.race([janji, new Promise(res=> setTimeout(()=>res('__tunggu__'), batasTunggu))]);
+      if(hasil === '__tunggu__'){
+        lewatBatas = true; closeModal(true); adaAntreanSimpan = true;
+        simpanTertunda++; janji.finally(()=>{ simpanTertunda--; }).catch(()=>{});
+        showToast('Tersimpan di perangkat, akan terkirim otomatis saat ada sinyal');
+        db.waitForPendingWrites().then(()=>{ if(adaAntreanSimpan){ adaAntreanSimpan = false; showToast('✅ Semua data dari perangkat sudah terkirim ke server'); } }).catch(()=>{});
       }
     }catch(err){
       showToast('Gagal menyimpan: ' + err.message, true);
@@ -2307,17 +2325,21 @@ async function simpanPemilikJikaBaru(o){
     normTeks(x.nama)===normTeks(o.nama) && normTeks(x.desa)===normTeks(o.desa) && x.kecamatan===o.kecamatan);
   let id = ada?.id || '';
   if(!ada){
-    const ref = await db.collection('peternak').add({
+    // ID dibuat di perangkat dan penulisan TIDAK ditunggu sampai server menjawab: saat offline/sinyal lemah,
+    // menunggu di sini membuat data pelayanan/vaksinasi berikutnya tidak pernah sempat disimpan di perangkat
+    // (hilang bila aplikasi ditutup sebelum sinyal kembali). Firestore tetap mengirim keduanya berurutan.
+    const ref = db.collection('peternak').doc();
+    ref.set({
       nama: o.nama, desa: o.desa, kecamatan: o.kecamatan,
       noHp: '', nik: o.nik || '',
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
       createdBy: currentUser.uid
-    });
+    }).catch(err=> console.warn('Pemilik baru gagal tersimpan di server:', err.message));
     id = ref.id;
     catatAudit('tambah', 'peternak', id, `Pemilik baru "${o.nama}" (${o.desa}, ${o.kecamatan}) terdaftar otomatis dari form entri`);
   }else if(o.nik && !ada.nik){
     // lengkapi NIK pemilik lama (diabaikan diam-diam bila tidak berhak mengubah)
-    try{ await db.collection('peternak').doc(id).update({nik: o.nik}); }catch(err){ console.warn('NIK pemilik tidak diperbarui:', err.message); }
+    db.collection('peternak').doc(id).update({nik: o.nik}).catch(err=> console.warn('NIK pemilik tidak diperbarui:', err.message));   // tidak ditunggu (lihat di atas)
   }
   return { namaPeternak: o.nama, kecamatan: o.kecamatan, desa: o.desa, peternakId: id, ...(o.nik ? {nik: o.nik} : {}) };
 }
@@ -2455,7 +2477,14 @@ function deteksiPHMS(){
 const labelStatusPHMS = (st)=> st === 'Suspect' ? `Suspect ${PHMS_JENDELA_HARI}` : 'Tertular';
 const tagStatusPHMS = (st)=> `<span class="tag tag-${st.toLowerCase()}">${labelStatusPHMS(st)}</span>`;
 
+// Saat aplikasi dibuka, 4 pantauan data (pemilik, ternak, pelayanan, vaksinasi) masing-masing memicu
+// render dashboard. Panggilan beruntun digabung menjadi satu render agar tampilan tidak tersendat di HP.
+let _jadwalDashboard = 0;
 function renderDashboard(){
+  if(_jadwalDashboard) return;
+  _jadwalDashboard = setTimeout(()=>{ _jadwalDashboard = 0; renderDashboardSekarang(); }, 30);
+}
+function renderDashboardSekarang(){
   _petaGampong = null;
   if(!document.getElementById('card-populasi')) return;
   renderDashboardKartu();
@@ -6320,7 +6349,8 @@ document.addEventListener('input', (e)=>{ const m = /^f-nama(.*)$/.exec(e.target
 const _simpanPemilikAsli = simpanPemilikJikaBaru;
 simpanPemilikJikaBaru = async function(o){
   const hasil = await _simpanPemilikAsli(o);
-  const idTag = await pastikanIdTag(hasil);
+  // Sinyal lemah: jangan tahan penyimpanan lebih dari 8 detik demi ID Tag; Admin bisa melengkapinya nanti
+  const idTag = await Promise.race([pastikanIdTag(hasil), new Promise(res=> setTimeout(()=> res(''), 8000))]);
   return idTag ? { ...hasil, idTagPemilik: idTag } : hasil;
 };
 // Nomor ID Tag diambil lewat TRANSAKSI pada dokumen penghitung idtag_counter/{tahun}, sehingga dua petugas
