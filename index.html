@@ -139,6 +139,12 @@
   .user-chip .u-info span{font-size:11px; color:#A9B5A2;}
   .logout-link{margin-top:10px; font-size:12.5px; color:#DCA895; cursor:pointer; display:inline-block;}
   .logout-link:hover{text-decoration:underline;}
+  /* Ganti sandi di bagian atas (di bawah nama aplikasi), jauh dari tombol Keluar */
+  .ganti-sandi-top{margin:0 14px 12px; padding:9px 12px; border:1px solid rgba(255,255,255,.2); border-radius:9px; font-size:13px; color:#C4CDBD; cursor:pointer; display:flex; align-items:center; gap:8px;}
+  .ganti-sandi-top:hover{background:rgba(255,255,255,.08); color:#fff;}
+  /* Tombol Keluar akun: huruf besar, area sentuh lebar, tetap di bagian bawah */
+  #btn-logout{display:block; margin-top:14px; padding:12px 14px; font-size:16px; font-weight:700; text-align:center; border:1.5px solid rgba(220,168,149,.55); border-radius:10px; text-decoration:none;}
+  #btn-logout:hover{background:rgba(220,168,149,.15); text-decoration:none;}
 
   .main{flex:1; margin-left:250px; display:flex; flex-direction:column; min-height:100vh;}
   .topbar{
@@ -519,6 +525,7 @@
           <span>UPTD Puskeswan Wilayah II<br>Dinas Perkebunan dan Peternakan<br>Kabupaten Aceh Barat</span>
         </div>
       </div>
+      <div class="ganti-sandi-top" id="btn-ganti-sandi"><span>🔑</span> Ganti kata sandi</div>
       <ul class="nav-list">
         <li class="nav-item active" data-page="dashboard"><span class="ic">🏠</span> Dashboard</li>
         <li class="nav-item" data-page="pelayanan"><span class="ic">💉</span> Pelayanan</li>
@@ -546,7 +553,6 @@
           </div>
         </div>
         <span class="logout-link" id="btn-logout">Keluar akun →</span>
-        <span class="logout-link" id="btn-ganti-sandi" style="display:block; color:#C4CDBD; margin-top:6px;">🔑 Ganti kata sandi</span>
       </div>
     </aside>
 
@@ -1153,6 +1159,7 @@
               <div class="flt-item" style="flex:0 0 auto;"><label>&nbsp;</label><button class="btn btn-accent btn-sm" id="rt-excel">📊 Excel</button></div>
               <div class="flt-info" id="rt-info"></div>
             </div>
+            <div id="rt-grafik" style="margin:0 0 16px;"></div>
             <div class="table-wrap"><table id="rt-tabel"><thead id="rt-head"></thead><tbody id="rt-body"><tr><td class="empty-row">Pilih tahun lalu tekan Tampilkan</td></tr></tbody></table></div>
           </div>
         </div>
@@ -1376,9 +1383,6 @@ function escapeHtml(val){
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 }
-// Argumen aman untuk atribut onclick="fungsi(...)": di-JSON-kan lalu di-escape HTML,
-// sehingga tanda kutip dalam ID/data tidak bisa "keluar" dari string JavaScript.
-function jsArg(val){ return escapeHtml(JSON.stringify(String(val ?? ''))); }
 // Mencatat jejak aktivitas (audit log): siapa, kapan, aksi apa, pada data mana.
 // Dipanggil setelah setiap tambah/ubah/hapus data penting. Log ini tidak bisa
 // diubah/dihapus siapa pun lewat aplikasi (lihat firestore.rules) - khusus
@@ -1672,7 +1676,7 @@ function perbaruiStatusKoneksi(){
 window.addEventListener('online', perbaruiStatusKoneksi);
 window.addEventListener('offline', perbaruiStatusKoneksi);
 perbaruiStatusKoneksi();
-document.getElementById('btn-logout').addEventListener('click', ()=> auth.signOut());
+document.getElementById('btn-logout').addEventListener('click', ()=>{ if(confirm('Keluar dari akun sekarang?')) auth.signOut(); });
 
 // Dipanggil saat akun baru login dan belum punya dokumen di koleksi "petugas".
 // Satu-satunya jalan profil bisa terbentuk adalah kalau Admin SUDAH mendaftarkan
@@ -1731,15 +1735,8 @@ auth.onAuthStateChanged(async (user)=>{
         currentProfile = {nama:'', role:'', email:user.email, aktif:true};
       }
     }catch(err){
-      // Gagal membaca profil (mis. sinyal putus) BUKAN berarti akun baru: jangan arahkan ke klaim pendaftaran
-      // (yang akan mengeluarkan pengguna). Tampilkan pesan dan biarkan pengguna mencoba lagi.
-      console.warn('Profil gagal dimuat:', err.code || err.message);
-      document.getElementById('app-screen').style.display='none';
-      document.getElementById('login-screen').style.display='flex';
-      const le = document.getElementById('login-error');
-      le.textContent = 'Profil petugas belum bisa dimuat (' + (err.code || err.message) + '). Periksa koneksi internet, lalu muat ulang halaman.';
-      le.style.display = 'block';
-      return;
+      profilBelumAda = true;
+      currentProfile = {nama:'', role:'', email:user.email, aktif:true};
     }
 
     if(currentProfile.aktif === false){
@@ -2612,8 +2609,8 @@ function susunPelayanan(){
 const bolehUbahPelayanan = (p)=> isAdminUser || bolehAksesStok || p.createdBy === currentUser.uid;
 function tombolAksiHtml(p, fnEdit){
   return bolehUbahPelayanan(p) ? `<div class="row-actions">
-        <button class="icon-btn" onclick="${fnEdit}(${jsArg(p.id)})" title="Ubah">✏️</button>
-        <button class="icon-btn del" onclick="deletePelayanan(${jsArg(p.id)})" title="Hapus">🗑️</button>
+        <button class="icon-btn" onclick="${fnEdit}('${p.id}')" title="Ubah">✏️</button>
+        <button class="icon-btn del" onclick="deletePelayanan('${p.id}')" title="Hapus">🗑️</button>
       </div>` : '';
 }
 const tagPhmsCatatan = (p)=> (p.statusPHMS==='Suspect' || p.statusPHMS==='Tertular')
@@ -3875,10 +3872,10 @@ function tampilLaporanKegiatanLain(jenis, periode, bulan, tahun){
   if(!cfg) return false;
   let awal, akhir, judulPeriode;
   if(periode === 'bulanan'){
-    awal = new Date(tahun, bulan, 1); akhir = new Date(tahun, bulan+1, 0, 23,59,59,999);
+    awal = new Date(tahun, bulan, 1); akhir = new Date(tahun, bulan+1, 0, 23, 59, 59);
     judulPeriode = `Bulan ${namaBulan[bulan]} Tahun ${tahun}`;
   }else{
-    awal = new Date(tahun, 0, 1); akhir = new Date(tahun, 11, 31, 23,59,59,999);
+    awal = new Date(tahun, 0, 1); akhir = new Date(tahun, 11, 31, 23, 59, 59);
     judulPeriode = `Tahun ${tahun}`;
   }
   const data = cfg.sumber().filter(p=>{
@@ -3985,8 +3982,8 @@ function renderVaksinasiTableRaw(list){
       <td>${escapeHtml(fmtEkorSex(v))}</td>
       <td>${escapeHtml(v.petugasNama)||'-'}<br>${roleBadge(v.petugasRole)}</td>
       <td>${bolehEdit ? `<div class="row-actions">
-        <button class="icon-btn" onclick="editVaksinasi(${jsArg(v.id)})" title="Ubah">✏️</button>
-        <button class="icon-btn del" onclick="deleteVaksinasi(${jsArg(v.id)})" title="Hapus">🗑️</button>
+        <button class="icon-btn" onclick="editVaksinasi('${v.id}')" title="Ubah">✏️</button>
+        <button class="icon-btn del" onclick="deleteVaksinasi('${v.id}')" title="Hapus">🗑️</button>
       </div>` : ''}</td>
     </tr>`;
   }).join('') + barisLebihHtml('vaksinasi', totalSemua, 7);
@@ -4256,17 +4253,24 @@ const REKAP_ARSIP_PENGOBATAN = [
   [2026,7,"Bubon","Beurawang","Avitaminosis",{Sapi:2}],
   [2026,7,"Bubon","Blang Sibeutong","Diare",{Sapi:3}]
 ];
-// [tahun, bulan, kecamatan, gampong, jenis hewan, jenis vaksin, jumlah]  (arsip: Februari & Mei 2026; bulan lain dari aplikasi)
+// [tahun, bulan, kecamatan, gampong, jenis hewan, jenis vaksin, jumlah]  (arsip: Februari, April & Mei 2026 dari data iSIKHNAS; bulan lain dari aplikasi)
 const REKAP_ARSIP_VAKSINASI = [
-  [2026,2,"Arongan Lambalek","Seuneubok Teungoh","Sapi","PMK",70],
   [2026,2,"Arongan Lambalek","Gunong Pulo","Sapi","PMK",120],
+  [2026,2,"Arongan Lambalek","Peulanteu LB","Kerbau","PMK",6],
+  [2026,2,"Arongan Lambalek","Peulanteu LB","Sapi","PMK",144],
+  [2026,2,"Arongan Lambalek","Seuneubok Teungoh","Sapi","PMK",70],
+  [2026,2,"Arongan Lambalek","Ujong Simpang","Kerbau","PMK",8],
   [2026,2,"Arongan Lambalek","Ujong Simpang","Sapi","PMK",42],
-  [2026,2,"Arongan Lambalek","Ujong Simpang","Kerbau","PMK",7],
-  [2026,2,"Arongan Lambalek","Peulanteu LB","Sapi","PMK",134],
-  [2026,2,"Arongan Lambalek","Peulanteu LB","Kerbau","PMK",17],
+  [2026,4,"Arongan Lambalek","Cot Buloh","Kerbau","PMK",35],
+  [2026,4,"Arongan Lambalek","Cot Buloh","Sapi","PMK",25],
+  [2026,4,"Arongan Lambalek","Cot Kumbang","Sapi","PMK",60],
+  [2026,4,"Arongan Lambalek","Peuribu","Sapi","PMK",60],
+  [2026,4,"Arongan Lambalek","Suak Bidok","Sapi","PMK",60],
+  [2026,4,"Woyla Barat","Karak","Kerbau","PMK",60],
   [2026,5,"Arongan Lambalek","Pante Mutia","Sapi","PMK",80],
   [2026,5,"Bubon","Blang Sibeutong","Kerbau","PMK",50],
-  [2026,5,"Bubon","Peulanteu SP","Kerbau","PMK",30]
+  [2026,5,"Bubon","Peulanteu SP","Kerbau","PMK",8],
+  [2026,5,"Bubon","Peulanteu SP","Sapi","PMK",22]
 ];
 
 const URUT_SPESIES_REKAP = ['Sapi','Kerbau','Kambing','Domba','Kuda','Ayam','Itik','Puyuh','Angsa','Anjing','Kucing','Kelinci','Kera','Burung','Satwa Liar','Lainnya'];
@@ -4300,7 +4304,7 @@ const NAMA_BULAN_REKAP = ['Januari','Februari','Maret','April','Mei','Juni','Jul
 function kumpulPengobatanRekap(tahun){
   const data = []; const ada = bulanArsip(REKAP_ARSIP_PENGOBATAN, tahun);
   REKAP_ARSIP_PENGOBATAN.filter(r=>r[0]===tahun).forEach(r=>{
-    Object.entries(r[5]).forEach(([sp,n])=> data.push({kec:r[2], gampong:resmiGampong(r[2], r[3]) || r[3] || '(Tanpa Gampong)', penyakit:normPenyakitRekap(r[4]), spesies:normSpesiesRekap(sp), jumlah:n, arsip:true}));
+    Object.entries(r[5]).forEach(([sp,n])=> data.push({kec:r[2], gampong:resmiGampong(r[2], r[3]) || r[3] || '(Tanpa Gampong)', penyakit:normPenyakitRekap(r[4]), spesies:normSpesiesRekap(sp), jumlah:n, bulan:r[1], arsip:true}));
   });
   pelayananCache.forEach(p=>{
     if(p.jenisLayanan === 'Pemeriksaan Kesehatan') return;
@@ -4308,7 +4312,7 @@ function kumpulPengobatanRekap(tahun){
     if(dt.getFullYear() !== tahun || ada.has(dt.getMonth()+1)) return;
     const n = Number(p.jumlahTernak)||0; if(n <= 0) return;
     const al = alamatRec(p), kc = al.kec === '-' ? '(Tanpa Kecamatan)' : al.kec;
-    data.push({kec:kc, gampong:resmiGampong(kc, al.desa) || (al.desa && al.desa !== '-' ? al.desa : '(Tanpa Gampong)'), penyakit:normPenyakitRekap(p.jenisPenyakit || p.jenisLayanan), spesies:normSpesiesRekap(p.jenisTernak), jumlah:n, arsip:false});
+    data.push({kec:kc, gampong:resmiGampong(kc, al.desa) || (al.desa && al.desa !== '-' ? al.desa : '(Tanpa Gampong)'), penyakit:normPenyakitRekap(p.jenisPenyakit || p.jenisLayanan), spesies:normSpesiesRekap(p.jenisTernak), jumlah:n, bulan:dt.getMonth()+1, arsip:false});
   });
   return gabungMiripRekap(data);
 }
@@ -4337,14 +4341,13 @@ function gabungMiripRekap(data){
 }
 function kumpulVaksinasiRekap(tahun){
   const data = []; const ada = bulanArsip(REKAP_ARSIP_VAKSINASI, tahun);
-  REKAP_ARSIP_VAKSINASI.filter(r=>r[0]===tahun).forEach(r=> data.push({kec:r[2], gampong:resmiGampong(r[2], r[3]) || r[3] || '(Tanpa Gampong)', hewan:normSpesiesRekap(r[4]), vaksin:(r[5]||'').toString().toUpperCase(), jumlah:r[6], arsip:true}));
+  REKAP_ARSIP_VAKSINASI.filter(r=>r[0]===tahun).forEach(r=> data.push({kec:r[2], gampong:r[3], hewan:normSpesiesRekap(r[4]), vaksin:(r[5]||'').toString().toUpperCase(), jumlah:r[6], bulan:r[1], arsip:true}));
   vaksinasiCache.forEach(v=>{
     const dt = tglRekap(v.tanggal);
     if(dt.getFullYear() !== tahun || ada.has(dt.getMonth()+1)) return;
     const n = Number(v.jumlahTernak)||0; if(n <= 0) return;
     const a = alamatRec(v);
-    const kcV = a.kec === '-' ? '(Tanpa Kecamatan)' : a.kec;
-    data.push({kec: kcV, gampong: resmiGampong(kcV, a.desa) || (a.desa && a.desa !== '-' ? a.desa : '(Tanpa Gampong)'), hewan:normSpesiesRekap(v.jenisHewan), vaksin:(v.jenisVaksin||'Lainnya').toString().toUpperCase(), jumlah:n, arsip:false});
+    data.push({kec: a.kec === '-' ? '(Tanpa Kecamatan)' : a.kec, gampong: a.desa, hewan:normSpesiesRekap(v.jenisHewan), vaksin:(v.jenisVaksin||'Lainnya').toString().toUpperCase(), jumlah:n, bulan:dt.getMonth()+1, arsip:false});
   });
   return data;
 }
@@ -4433,6 +4436,26 @@ function htmlBarisRekap(m, gaya){
     return `<tr style="${bg}"><td colspan="${m.kolSpan}" style="text-align:right;">${escapeHtml(r.label)}</td><td>${r.jumlah}</td></tr>`;
   });
 }
+// Grafik batang sederhana (tanpa pustaka luar): jumlah per bulan dan peringkat penyakit / jenis vaksin
+function grafikRekap(tahun, jenis, kosong){
+  const box = sel('rt-grafik'); if(!box) return;
+  if(kosong){ box.innerHTML = ''; return; }
+  const mentah = jenis === 'vaksinasi' ? kumpulVaksinasiRekap(tahun) : kumpulPengobatanRekap(tahun);
+  const now = new Date(), sampai = tahun === now.getFullYear() ? now.getMonth()+1 : 12;
+  const bln = Array(12).fill(0); mentah.forEach(d=>{ bln[d.bulan-1] += d.jumlah; });
+  const maxB = Math.max(1, ...bln.slice(0, sampai));
+  const kolom = bln.slice(0, sampai).map((v,i)=>`<div style="flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;"><span style="font-size:10.5px; color:var(--text-muted); margin-bottom:2px;">${v||''}</span><div style="width:70%; max-width:34px; height:${Math.round(v/maxB*100)}%; min-height:${v?2:0}px; background:var(--primary); border-radius:4px 4px 0 0;"></div><span style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">${NAMA_BULAN_REKAP[i].slice(0,3)}</span></div>`).join('');
+  const kelompok = {}; mentah.forEach(d=>{ const k = jenis === 'vaksinasi' ? d.vaksin : d.penyakit; kelompok[k] = (kelompok[k]||0) + d.jumlah; });
+  const urut = Object.entries(kelompok).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0],'id')).slice(0, 10);
+  const maxK = Math.max(1, ...urut.map(x=>x[1])), total = Object.values(kelompok).reduce((a,b)=>a+b,0);
+  const baris = urut.map(([k,v])=>`<div style="display:flex; align-items:center; gap:8px; margin:5px 0; font-size:12.5px;"><div style="flex:0 0 38%; min-width:0; overflow-wrap:anywhere;">${escapeHtml(k)}</div><div style="flex:1; background:var(--primary-light); border-radius:4px; height:16px;"><div style="width:${Math.round(v/maxK*100)}%; height:100%; background:var(--accent); border-radius:4px;"></div></div><div style="flex:0 0 74px; text-align:right; font-variant-numeric:tabular-nums;">${v.toLocaleString('id-ID')} <span style="color:var(--text-muted);">(${Math.round(v/total*100)}%)</span></div></div>`).join('');
+  const judul1 = jenis === 'vaksinasi' ? 'Jumlah hewan divaksin per bulan' : 'Jumlah ekor diobati per bulan';
+  const judul2 = jenis === 'vaksinasi' ? 'Jenis vaksin' : '10 penyakit terbanyak';
+  const kartu = 'background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px;';
+  box.innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px;">
+    <div style="${kartu}"><div style="font-weight:700; font-size:13px; margin-bottom:8px;">${judul1}</div><div style="display:flex; align-items:flex-end; gap:3px; height:150px;">${kolom}</div></div>
+    <div style="${kartu}"><div style="font-weight:700; font-size:13px; margin-bottom:6px;">${judul2}</div>${baris}</div></div>`;
+}
 async function renderRekapTahunan(){
   const tahun = Number(sel('rt-tahun').value);
   try{ await pastikanDataDari(new Date(tahun,0,1)); }catch(e){ return; }
@@ -4446,6 +4469,7 @@ async function renderRekapTahunan(){
   if(per) info += ` · data arsip rekap manual (${per} ${tahun}): ${m.jmlArsip.toLocaleString('id-ID')} · dari aplikasi: ${m.jmlApp.toLocaleString('id-ID')}`;
   
   sel('rt-info').innerHTML = info;
+  grafikRekap(tahun, m.jenis, m.kosong);
 }
 function bangunPilihanTahunRekap(){
   const s = sel('rt-tahun'); if(!s || s.options.length) return;
@@ -4693,8 +4717,8 @@ function renderStokTable(list, tbodyId){
       <td>${fmtTanggalExpire(s.expire)}</td>
       <td>${escapeHtml(s.sumber)||'-'}</td>
       <td>${bolehAksesStok ? `<div class="row-actions">
-        <button class="icon-btn" onclick="editStok(${jsArg(s.id)})">✏️</button>
-        <button class="icon-btn del" onclick="deleteStok(${jsArg(s.id)})">🗑️</button>
+        <button class="icon-btn" onclick="editStok('${s.id}')">✏️</button>
+        <button class="icon-btn del" onclick="deleteStok('${s.id}')">🗑️</button>
       </div>` : ''}</td>
     </tr>`;}).join('');
 }
@@ -4831,7 +4855,7 @@ function renderPetugasPendingTable(list){
       <td>${escapeHtml(p.email)}</td>
       <td>${roleBadge(p.role)}</td>
       <td>${p.aksesStok ? '✅' : '-'}</td>
-      <td><button class="icon-btn del" onclick="hapusPetugasPending(${jsArg(encodeURIComponent(p.email))})">🗑️</button></td>
+      <td><button class="icon-btn del" onclick="hapusPetugasPending('${encodeURIComponent(p.email)}')">🗑️</button></td>
     </tr>`).join('');
 }
 window.hapusPetugasPending = async function(emailEncoded){
@@ -4896,13 +4920,13 @@ function initPetugasListener(){
     if(selPerbaikiPeternak){
       const terpilih = selPerbaikiPeternak.value;
       selPerbaikiPeternak.innerHTML = '<option value="">Pilih petugas...</option>' +
-        petugasCache.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.role)})</option>`).join('');
+        petugasCache.map(p=>`<option value="${p.id}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.role)})</option>`).join('');
     }
     const selGabungKe = document.getElementById('sel-gabung-ke');
     if(selGabungKe){
       const terpilih = selGabungKe.value;
       selGabungKe.innerHTML = '<option value="">Pilih petugas...</option>' +
-        petugasCache.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.email)})</option>`).join('');
+        petugasCache.map(p=>`<option value="${p.id}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.email)})</option>`).join('');
     }
   }, err=> showToast('Gagal memuat data petugas: '+err.message, true));
 }
@@ -4929,9 +4953,9 @@ function renderPetugasTable(list){
       <td>${statusBadge}</td>
       <td>${aksesStokBadge}</td>
       <td><div class="row-actions">
-        <button class="icon-btn" onclick="editJabatanPetugas(${jsArg(p.id)})" title="Ubah jabatan">✏️</button>
-        <button class="icon-btn" onclick="toggleAksesStokPetugas(${jsArg(p.id)}, ${p.aksesStok===true})" ${disabledStok} title="${punyaAksesStok?'Cabut akses Stok':'Beri akses Stok'}">${punyaAksesStok?'💊❌':'💊✅'}</button>
-        <button class="icon-btn ${aktif?'del':''}" onclick="toggleAktifPetugas(${jsArg(p.id)}, ${aktif})" ${disabledSelf} title="${aktif?'Nonaktifkan':'Aktifkan'}">${aktif?'🚫':'✅'}</button>
+        <button class="icon-btn" onclick="editJabatanPetugas('${p.id}')" title="Ubah jabatan">✏️</button>
+        <button class="icon-btn" onclick="toggleAksesStokPetugas('${p.id}', ${p.aksesStok===true})" ${disabledStok} title="${punyaAksesStok?'Cabut akses Stok':'Beri akses Stok'}">${punyaAksesStok?'💊❌':'💊✅'}</button>
+        <button class="icon-btn ${aktif?'del':''}" onclick="toggleAktifPetugas('${p.id}', ${aktif})" ${disabledSelf} title="${aktif?'Nonaktifkan':'Aktifkan'}">${aktif?'🚫':'✅'}</button>
       </div></td>
     </tr>`;
   }).join('');
@@ -5038,11 +5062,11 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
   let startDate, endDate, judulPeriode;
   if(periode==='bulanan'){
     startDate = new Date(tahun, bulan, 1);
-    endDate = new Date(tahun, bulan+1, 0, 23,59,59,999);
+    endDate = new Date(tahun, bulan+1, 0, 23,59,59);
     judulPeriode = `Bulan ${namaBulan[bulan]} Tahun ${tahun}`;
   }else{
     startDate = new Date(tahun, 0, 1);
-    endDate = new Date(tahun, 11, 31, 23,59,59,999);
+    endDate = new Date(tahun, 11, 31, 23,59,59);
     judulPeriode = `Tahun ${tahun}`;
   }
 
@@ -5075,13 +5099,12 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
     const pivot = {};
     filtered.forEach(d=>{
       if(d.jenisLayanan === 'Pemeriksaan Kesehatan') return; // laporan berupa PDF terpisah, tidak masuk pivot
-      if(!((Number(d.jumlahTernak)||0) > 0)) return;          // data tanpa jumlah ternak tidak dihitung (sama di semua laporan)
       const alamat = cariAlamatPeternak(d.namaPeternak, d);
-      const penyakit = normPenyakitRekap(d.jenisPenyakit || d.jenisLayanan || 'Lainnya');   // "scabies"/"Scabies" jadi satu baris
-      const spesies = SPESIES_REKAP.includes(d.jenisTernak) ? d.jenisTernak : 'Lainnya';         // spesies lain punya kolom sendiri
-      const key = alamat.kecamatan+'|'+alamat.desa+'|'+penyakit.toLowerCase();
+      const penyakit = d.jenisPenyakit || d.jenisLayanan || 'Lainnya';
+      const spesies = d.jenisTernak || 'Lainnya';
+      const key = alamat.kecamatan+'|'+alamat.desa+'|'+penyakit;
       if(!pivot[key]) pivot[key] = {kec: alamat.kecamatan, gam: alamat.desa, penyakit, data:{}};
-      pivot[key].data[spesies] = (pivot[key].data[spesies]||0) + Number(d.jumlahTernak);
+      pivot[key].data[spesies] = (pivot[key].data[spesies]||0) + (Number(d.jumlahTernak)||1);
     });
     const barisPenyakit = Object.values(pivot).map(row=>{
       const total = SPESIES_REKAP.reduce((a,sp)=>a+(row.data[sp]||0),0)
@@ -5089,7 +5112,6 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
       return {...row, total};
     }).sort((a,b)=> b.total - a.total);
 
-    if(barisPenyakit.some(b=> b.data['Lainnya'])) SPESIES_REKAP.push('Lainnya');
     const totalPerSpesies = {};
     SPESIES_REKAP.forEach(sp=> totalPerSpesies[sp] = barisPenyakit.reduce((a,b)=>a+(b.data[sp]||0),0));
     const grandTotal = barisPenyakit.reduce((a,b)=>a+b.total,0);
@@ -5107,12 +5129,10 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
   }else{
     // Vaksinasi: rekap sederhana per Jenis Vaksin
     const rekapMap = {};
-    const dihitung = filtered.filter(d=> (Number(d.jumlahTernak)||0) > 0);   // tanpa jumlah ternak tidak dihitung
-    dihitung.forEach(d=>{
+    filtered.forEach(d=>{
       const key = d.jenisVaksin || 'Lainnya';
-      if(!rekapMap[key]) rekapMap[key] = {entri:new Set(), ternak:0};
-      rekapMap[key].entri.add(d.entriId || d.id);   // satu entri multi-spesies = satu kegiatan
-      rekapMap[key].jumlah = rekapMap[key].entri.size;
+      if(!rekapMap[key]) rekapMap[key] = {jumlah:0, ternak:0};
+      rekapMap[key].jumlah += 1;
       rekapMap[key].ternak += Number(d.jumlahTernak)||0;
     });
     const rekapKeys = Object.keys(rekapMap);
@@ -5122,7 +5142,7 @@ document.getElementById('btn-generate-laporan').addEventListener('click', async 
         <tbody>
           ${rekapKeys.length ? rekapKeys.map((k,i)=>`
             <tr><td>${i+1}</td><td>${escapeHtml(k)}</td><td>${rekapMap[k].jumlah}</td><td>${rekapMap[k].ternak} ekor</td></tr>
-          `).join('') + `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="2">TOTAL</td><td>${new Set(dihitung.map(x=> x.entriId || x.id)).size}</td><td>${dihitung.reduce((a,b)=>a+(Number(b.jumlahTernak)||0),0)} ekor</td></tr>` : '<tr><td class="empty-row" colspan="4">Tidak ada data pada periode ini</td></tr>'}
+          `).join('') + `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="2">TOTAL</td><td>${filtered.length}</td><td>${filtered.reduce((a,b)=>a+(Number(b.jumlahTernak)||0),0)} ekor</td></tr>` : '<tr><td class="empty-row" colspan="4">Tidak ada data pada periode ini</td></tr>'}
         </tbody>
       </table>`;
   }
@@ -5252,7 +5272,7 @@ function isiDropdownPetugasLaporan(){
     sel.disabled = false;
     const terpilih = sel.value;
     sel.innerHTML = '<option value="">Pilih petugas...</option>' +
-      petugasCache.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.role)})</option>`).join('');
+      petugasCache.map(p=>`<option value="${p.id}" ${p.id===terpilih?'selected':''}>${escapeHtml(p.nama)} (${escapeHtml(p.role)})</option>`).join('');
   }else{
     sel.innerHTML = `<option value="${currentUser.uid}" selected>${escapeHtml(currentProfile?.nama||currentUser.email)}</option>`;
     sel.disabled = true;
@@ -5273,12 +5293,12 @@ document.getElementById('btn-generate-petugaslaporan').addEventListener('click',
   let startDate, endDate, judulPeriode;
   if(periode==='tahunan'){
     startDate = new Date(tahun, 0, 1);
-    endDate = new Date(tahun, 11, 31, 23,59,59,999);
+    endDate = new Date(tahun, 11, 31, 23, 59, 59);
     judulPeriode = `Tahun ${tahun}`;
   }else{
     const bulan = Number(document.getElementById('petugaslaporan-bulan').value);
     startDate = new Date(tahun, bulan, 1);
-    endDate = new Date(tahun, bulan+1, 0, 23,59,59,999);
+    endDate = new Date(tahun, bulan+1, 0, 23, 59, 59);
     const namaBulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][bulan];
     judulPeriode = `${namaBulan} ${tahun}`;
   }
@@ -5295,9 +5315,8 @@ document.getElementById('btn-generate-petugaslaporan').addEventListener('click',
     return {utama: rowsArr.slice(0, rowsArr.length-JUMLAH_EKOR), ekor: rowsArr.slice(rowsArr.length-JUMLAH_EKOR)};
   }
 
-  const urutTgl = (a,b)=> (a.tanggal?.toDate ? a.tanggal.toDate() : new Date(a.tanggal)) - (b.tanggal?.toDate ? b.tanggal.toDate() : new Date(b.tanggal));
-  const dataPelayanan = pelayananCache.filter(p => p.createdBy===uidPetugas && p.jenisLayanan!=='Pemeriksaan Kesehatan' && dalamPeriode(p.tanggal)).sort(urutTgl);
-  const dataVaksinasi = vaksinasiCache.filter(v => v.createdBy===uidPetugas && dalamPeriode(v.tanggal)).sort(urutTgl);
+  const dataPelayanan = pelayananCache.filter(p => p.createdBy===uidPetugas && p.jenisLayanan!=='Pemeriksaan Kesehatan' && dalamPeriode(p.tanggal));
+  const dataVaksinasi = vaksinasiCache.filter(v => v.createdBy===uidPetugas && dalamPeriode(v.tanggal));
 
   const barisPelayanan = dataPelayanan.map((p,i)=>{
     const alamat = cariAlamatPeternakPetugas(p.namaPeternak, p);
@@ -5381,11 +5400,6 @@ document.getElementById('btn-cetak-petugaslaporan').addEventListener('click', ()
 })();
 
 function normPKH(s){ return (s||'').toString().trim().toLowerCase(); }
-// Spesies di luar kolom baku (mis. Burung, Angsa, Satwa Liar) dikumpulkan ke kolom "Lainnya",
-// agar jumlah per kolom selalu sama dengan kolom Jumlah (sebelumnya hilang dari total).
-const spesiesKolomPKH = (sp)=> SPESIES_PKH.includes(sp) ? sp : 'Lainnya';
-const kolomSpesiesPKH = (data)=> data.some(r=> !SPESIES_PKH.includes(r.spesies)) ? [...SPESIES_PKH, 'Lainnya'] : SPESIES_PKH;
-const kecKanonPKH = (k)=> KECAMATAN_DIIZINKAN.find(x=> normPKH(x) === normPKH(k)) || (k||'').toString().trim();
 
 function ambilDataMentahPKH(startDate, endDate){
   // Sumber: pelayananCache (di luar jenis "Pemeriksaan Kesehatan", yang berupa lampiran PDF terpisah)
@@ -5394,7 +5408,6 @@ function ambilDataMentahPKH(startDate, endDate){
     if(p.jenisLayanan === 'Pemeriksaan Kesehatan') return;
     const dt = p.tanggal?.toDate ? p.tanggal.toDate() : new Date(p.tanggal);
     if(dt < startDate || dt > endDate) return;
-    if(!((Number(p.jumlahTernak)||0) > 0)) return;   // data tanpa jumlah ternak tidak dihitung (sama di semua laporan)
     const peternak = peternakCache.find(x => x.nama === p.namaPeternak);
     hasil.push({
       kecamatan: (p.kecamatan || peternak?.kecamatan) || '',
@@ -5416,14 +5429,13 @@ function computeRekapPKH(dataMentah){
   const keyOrder = [];
 
   dataMentah.forEach(r=>{
-    const kecR = r.kecamatan ? kecKanonPKH(r.kecamatan) : '(Tanpa Kecamatan)';   // dulu dilewati diam-diam
-    const key = normPKH(kecR)+'|'+normPKH(r.gampong)+'|'+normPKH(r.diagnosa);
+    if(!r.kecamatan) return; // lewati data tanpa kecamatan valid
+    const key = normPKH(r.kecamatan)+'|'+normPKH(r.gampong)+'|'+normPKH(r.diagnosa);
     if(!(key in agg)){
-      agg[key] = {kec:kecR, gam:r.gampong||'-', diag:r.diagnosa, animals:{}};
+      agg[key] = {kec:r.kecamatan, gam:r.gampong||'-', diag:r.diagnosa, animals:{}};
       keyOrder.push(key);
     }
-    const sp = spesiesKolomPKH(r.spesies);
-    agg[key].animals[sp] = (agg[key].animals[sp]||0) + r.jumlah;
+    agg[key].animals[r.spesies] = (agg[key].animals[r.spesies]||0) + r.jumlah;
   });
 
   keyOrder.forEach(key=>{
@@ -5433,8 +5445,7 @@ function computeRekapPKH(dataMentah){
   });
 
   // urutan kecamatan TETAP sesuai KECAMATAN_DIIZINKAN
-  const kecOrder = KECAMATAN_DIIZINKAN.filter(k => gamOrderByKec[k])
-    .concat(Object.keys(gamOrderByKec).filter(k=> !KECAMATAN_DIIZINKAN.includes(k)));   // kecamatan lain tetap dihitung, di urutan akhir
+  const kecOrder = KECAMATAN_DIIZINKAN.filter(k => gamOrderByKec[k]);
   const byKec = kecOrder.map(kec=>{
     const list = [];
     (gamOrderByKec[kec]||[]).forEach(gam=>{
@@ -5455,8 +5466,7 @@ function computePenyakitPKH(dataMentah){
     const dn = normPKH(r.diagnosa);
     if(!(dn in canon)) canon[dn] = r.diagnosa;
     if(!(dn in agg)){ agg[dn] = {}; order.push(dn); }
-    const sp = spesiesKolomPKH(r.spesies);
-    agg[dn][sp] = (agg[dn][sp]||0) + r.jumlah;
+    agg[dn][r.spesies] = (agg[dn][r.spesies]||0) + r.jumlah;
   });
   return order.map(dn=>{
     const animals = agg[dn];
@@ -5474,7 +5484,6 @@ function ambilDataVaksinasiPKH(startDate, endDate){
   vaksinasiCache.forEach(v=>{
     const dt = v.tanggal?.toDate ? v.tanggal.toDate() : new Date(v.tanggal);
     if(dt < startDate || dt > endDate) return;
-    if(!((Number(v.jumlahTernak)||0) > 0)) return;   // data tanpa jumlah ternak tidak dihitung
     const peternak = peternakCache.find(x => x.nama === v.namaPeternak);
     hasil.push({
       tanggal: dt,
@@ -5646,10 +5655,9 @@ document.getElementById('btn-generate-pkh')?.addEventListener('click', async ()=
   if(bulanAkhir < bulanAwal){ showToast('Bulan akhir tidak boleh sebelum bulan awal', true); return; }
 
   const startDate = new Date(tahun, bulanAwal, 1);
-  const endDate = new Date(tahun, bulanAkhir+1, 0, 23,59,59,999);
+  const endDate = new Date(tahun, bulanAkhir+1, 0, 23,59,59);
   const dataMentah = ambilDataMentahPKH(startDate, endDate);
   pkhDataTerakhir = dataMentah;
-  const KOL_PKH = kolomSpesiesPKH(dataMentah);
 
   const namaBulanPKH = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   const periodeLabel = bulanAwal===bulanAkhir
@@ -5665,25 +5673,25 @@ document.getElementById('btn-generate-pkh')?.addEventListener('click', async ()=
   const grand = {};
   let bodyHtml = '';
   if(kecOrder.length===0){
-    bodyHtml = `<tr><td class="empty-row" colspan="${KOL_PKH.length+5}">Tidak ada data pada periode ini</td></tr>`;
+    bodyHtml = `<tr><td class="empty-row" colspan="${SPESIES_PKH.length+5}">Tidak ada data pada periode ini</td></tr>`;
   }else{
     kecOrder.forEach((kec, ki)=>{
       const list = byKec[ki];
       const kecTotal = {};
       list.forEach(item=>{
         no++;
-        KOL_PKH.forEach(sp=> kecTotal[sp] = (kecTotal[sp]||0) + (item.animals[sp]||0));
-        const jumlahBaris = KOL_PKH.reduce((a,sp)=>a+(item.animals[sp]||0),0);
-        bodyHtml += `<tr><td>${no}</td><td>${escapeHtml(item.kec)}</td><td>${escapeHtml(item.gam)}</td><td>${escapeHtml(item.diag)}</td>${KOL_PKH.map(sp=>`<td>${item.animals[sp]||0}</td>`).join('')}<td><b>${jumlahBaris}</b></td></tr>`;
+        SPESIES_PKH.forEach(sp=> kecTotal[sp] = (kecTotal[sp]||0) + (item.animals[sp]||0));
+        const jumlahBaris = SPESIES_PKH.reduce((a,sp)=>a+(item.animals[sp]||0),0);
+        bodyHtml += `<tr><td>${no}</td><td>${escapeHtml(item.kec)}</td><td>${escapeHtml(item.gam)}</td><td>${escapeHtml(item.diag)}</td>${SPESIES_PKH.map(sp=>`<td>${item.animals[sp]||0}</td>`).join('')}<td><b>${jumlahBaris}</b></td></tr>`;
       });
-      const kecJumlah = KOL_PKH.reduce((a,sp)=>a+(kecTotal[sp]||0),0);
-      KOL_PKH.forEach(sp=> grand[sp] = (grand[sp]||0) + (kecTotal[sp]||0));
-      bodyHtml += `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="4">JUMLAH ${kec.toUpperCase()}</td>${KOL_PKH.map(sp=>`<td>${kecTotal[sp]||0}</td>`).join('')}<td>${kecJumlah}</td></tr>`;
+      const kecJumlah = SPESIES_PKH.reduce((a,sp)=>a+(kecTotal[sp]||0),0);
+      SPESIES_PKH.forEach(sp=> grand[sp] = (grand[sp]||0) + (kecTotal[sp]||0));
+      bodyHtml += `<tr style="font-weight:700; background:var(--primary-light);"><td colspan="4">JUMLAH ${kec.toUpperCase()}</td>${SPESIES_PKH.map(sp=>`<td>${kecTotal[sp]||0}</td>`).join('')}<td>${kecJumlah}</td></tr>`;
     });
-    const grandJumlah = KOL_PKH.reduce((a,sp)=>a+(grand[sp]||0),0);
-    bodyHtml += `<tr style="font-weight:800; background:var(--primary-dark); color:#fff;"><td colspan="4">JUMLAH TOTAL KESELURUHAN</td>${KOL_PKH.map(sp=>`<td>${grand[sp]||0}</td>`).join('')}<td>${grandJumlah}</td></tr>`;
+    const grandJumlah = SPESIES_PKH.reduce((a,sp)=>a+(grand[sp]||0),0);
+    bodyHtml += `<tr style="font-weight:800; background:var(--primary-dark); color:#fff;"><td colspan="4">JUMLAH TOTAL KESELURUHAN</td>${SPESIES_PKH.map(sp=>`<td>${grand[sp]||0}</td>`).join('')}<td>${grandJumlah}</td></tr>`;
   }
-  rekapWrap.innerHTML = `<table><thead><tr><th>No</th><th>Kecamatan</th><th>Gampong</th><th>Diagnosa</th>${KOL_PKH.map(sp=>`<th>${sp}</th>`).join('')}<th>Jumlah</th></tr></thead><tbody>${bodyHtml}</tbody></table>`;
+  rekapWrap.innerHTML = `<table><thead><tr><th>No</th><th>Kecamatan</th><th>Gampong</th><th>Diagnosa</th>${SPESIES_PKH.map(sp=>`<th>${sp}</th>`).join('')}<th>Jumlah</th></tr></thead><tbody>${bodyHtml}</tbody></table>`;
 
   // B. Rekap per Jenis Penyakit
   const listPenyakit = computePenyakitPKH(dataMentah);
@@ -5691,16 +5699,16 @@ document.getElementById('btn-generate-pkh')?.addEventListener('click', async ()=
   const colTotals = {};
   let penyakitBody = '';
   if(listPenyakit.length===0){
-    penyakitBody = `<tr><td class="empty-row" colspan="${KOL_PKH.length+3}">Tidak ada data pada periode ini</td></tr>`;
+    penyakitBody = `<tr><td class="empty-row" colspan="${SPESIES_PKH.length+3}">Tidak ada data pada periode ini</td></tr>`;
   }else{
     listPenyakit.forEach((d,i)=>{
-      KOL_PKH.forEach(sp=> colTotals[sp] = (colTotals[sp]||0) + (d.animals[sp]||0));
-      penyakitBody += `<tr><td>${i+1}</td><td>${escapeHtml(d.diagnosa)}</td>${KOL_PKH.map(sp=>`<td>${d.animals[sp]||0}</td>`).join('')}<td><b>${d.jumlah}</b></td></tr>`;
+      SPESIES_PKH.forEach(sp=> colTotals[sp] = (colTotals[sp]||0) + (d.animals[sp]||0));
+      penyakitBody += `<tr><td>${i+1}</td><td>${escapeHtml(d.diagnosa)}</td>${SPESIES_PKH.map(sp=>`<td>${d.animals[sp]||0}</td>`).join('')}<td><b>${d.jumlah}</b></td></tr>`;
     });
-    const grandP = KOL_PKH.reduce((a,sp)=>a+(colTotals[sp]||0),0);
-    penyakitBody += `<tr style="font-weight:800; background:var(--primary-dark); color:#fff;"><td colspan="2">JUMLAH TOTAL</td>${KOL_PKH.map(sp=>`<td>${colTotals[sp]||0}</td>`).join('')}<td>${grandP}</td></tr>`;
+    const grandP = SPESIES_PKH.reduce((a,sp)=>a+(colTotals[sp]||0),0);
+    penyakitBody += `<tr style="font-weight:800; background:var(--primary-dark); color:#fff;"><td colspan="2">JUMLAH TOTAL</td>${SPESIES_PKH.map(sp=>`<td>${colTotals[sp]||0}</td>`).join('')}<td>${grandP}</td></tr>`;
   }
-  penyakitWrap.innerHTML = `<table><thead><tr><th>No</th><th>Jenis Penyakit</th>${KOL_PKH.map(sp=>`<th>${sp}</th>`).join('')}<th>Jumlah</th></tr></thead><tbody>${penyakitBody}</tbody></table>`;
+  penyakitWrap.innerHTML = `<table><thead><tr><th>No</th><th>Jenis Penyakit</th>${SPESIES_PKH.map(sp=>`<th>${sp}</th>`).join('')}<th>Jumlah</th></tr></thead><tbody>${penyakitBody}</tbody></table>`;
 
   // PKH-1, PKH-2, PKH-4 (sumber: Pelayanan)
   renderPKH1(dataMentah);
@@ -5733,7 +5741,6 @@ document.getElementById('btn-cetak-pkh')?.addEventListener('click', ()=> cetakDe
 document.getElementById('btn-excel-pkh')?.addEventListener('click', ()=>{
   if(!pkhDataTerakhir.length){ showToast('Tidak ada data untuk diunduh', true); return; }
   const {kecOrder, byKec} = computeRekapPKH(pkhDataTerakhir);
-  const KOL_PKH = kolomSpesiesPKH(pkhDataTerakhir);
   const rekapRows = [];
   let no=0; const grand = {};
   kecOrder.forEach((kec,ki)=>{
@@ -5741,16 +5748,16 @@ document.getElementById('btn-excel-pkh')?.addEventListener('click', ()=>{
     const kecTotal = {};
     list.forEach(item=>{
       no++;
-      KOL_PKH.forEach(sp=> kecTotal[sp]=(kecTotal[sp]||0)+(item.animals[sp]||0));
+      SPESIES_PKH.forEach(sp=> kecTotal[sp]=(kecTotal[sp]||0)+(item.animals[sp]||0));
       const row = {No:no, Kecamatan:item.kec, Gampong:item.gam, Diagnosa:item.diag};
-      KOL_PKH.forEach(sp=> row[sp]=item.animals[sp]||0);
-      row['Jumlah'] = KOL_PKH.reduce((a,sp)=>a+(item.animals[sp]||0),0);
+      SPESIES_PKH.forEach(sp=> row[sp]=item.animals[sp]||0);
+      row['Jumlah'] = SPESIES_PKH.reduce((a,sp)=>a+(item.animals[sp]||0),0);
       rekapRows.push(row);
     });
-    const kecJumlah = KOL_PKH.reduce((a,sp)=>a+(kecTotal[sp]||0),0);
-    KOL_PKH.forEach(sp=> grand[sp]=(grand[sp]||0)+(kecTotal[sp]||0));
+    const kecJumlah = SPESIES_PKH.reduce((a,sp)=>a+(kecTotal[sp]||0),0);
+    SPESIES_PKH.forEach(sp=> grand[sp]=(grand[sp]||0)+(kecTotal[sp]||0));
     const rowSubtotal = {No:'', Kecamatan:'JUMLAH '+kec.toUpperCase(), Gampong:'', Diagnosa:''};
-    KOL_PKH.forEach(sp=> rowSubtotal[sp]=kecTotal[sp]||0);
+    SPESIES_PKH.forEach(sp=> rowSubtotal[sp]=kecTotal[sp]||0);
     rowSubtotal['Jumlah'] = kecJumlah;
     rekapRows.push(rowSubtotal);
   });
@@ -5758,7 +5765,7 @@ document.getElementById('btn-excel-pkh')?.addEventListener('click', ()=>{
   const listPenyakit = computePenyakitPKH(pkhDataTerakhir);
   const penyakitRows = listPenyakit.map((d,i)=>{
     const row = {No:i+1, 'Jenis Penyakit':d.diagnosa};
-    KOL_PKH.forEach(sp=> row[sp]=d.animals[sp]||0);
+    SPESIES_PKH.forEach(sp=> row[sp]=d.animals[sp]||0);
     row['Jumlah'] = d.jumlah;
     return row;
   });
@@ -5932,7 +5939,7 @@ document.getElementById('btn-backup-json')?.addEventListener('click', async ()=>
   btn.disabled = true; btn.textContent = 'Mengunduh data...';
   try{
     const hasil = { aplikasi: 'SIMPUSKESWAN', dibuat: new Date().toISOString(), koleksi: {} };
-    for(const nama of ['peternak','ternak','pelayanan','vaksinasi','stok_obat','petugas','petugas_pending','pengaturan_aplikasi','idtag_counter','audit_log','tong_sampah']){
+    for(const nama of ['peternak','ternak','pelayanan','vaksinasi','stok_obat','petugas','petugas_pending','pengaturan_aplikasi','idtag_counter','audit_log']){
       try{
         const snap = await db.collection(nama).get();
         hasil.koleksi[nama] = snap.docs.map(d=> ({ id: d.id, data: serialisasiFirestore(d.data()) }));
@@ -6132,19 +6139,13 @@ async function muatTongSampah(){
     tbody.innerHTML = urut.map(k=>{
       const g = grup[k], t = g[0];
       const ringkas = g.slice(0,3).map(x=>escapeHtml(x.ringkasan)).join('<br>') + (g.length>3 ? `<br><span class="sub-text">+${g.length-3} baris lainnya</span>` : '');
-      return `<tr><td>${fmtWaktuAudit(t.waktu)}</td><td>${escapeHtml(t.dihapusNama)||'-'}</td><td><span class="sub-text">${escapeHtml(t.koleksi)}</span><br>${ringkas}</td><td>${g.length}</td><td><div class="row-actions"><button class="btn btn-ghost btn-sm" onclick="kembalikanDariTong(${jsArg(k)})">↩️ Kembalikan</button><button class="icon-btn del" title="Hapus permanen" onclick="hapusPermanenTong(${jsArg(k)})">🗑️</button></div></td></tr>`;
+      return `<tr><td>${fmtWaktuAudit(t.waktu)}</td><td>${escapeHtml(t.dihapusNama)||'-'}</td><td><span class="sub-text">${escapeHtml(t.koleksi)}</span><br>${ringkas}</td><td>${g.length}</td><td><div class="row-actions"><button class="btn btn-ghost btn-sm" onclick="kembalikanDariTong('${escapeHtml(k)}')">↩️ Kembalikan</button><button class="icon-btn del" title="Hapus permanen" onclick="hapusPermanenTong('${escapeHtml(k)}')">🗑️</button></div></td></tr>`;
     }).join('');
   }catch(err){ tbody.innerHTML = `<tr><td class="empty-row" colspan="5">Gagal memuat: ${escapeHtml(err.message)}</td></tr>`; }
 }
 function itemGrupTong(k){ return tongSampahData.filter(t=> (t.grup || t.id) === k); }
-// Hanya koleksi data kegiatan yang boleh dipulihkan dari Tong Sampah. Tanpa batasan ini, entri
-// palsu di tong_sampah (mis. koleksi "petugas" berisi role Admin) akan ditulis dengan hak Admin saat dipulihkan.
-const KOLEKSI_BOLEH_DIPULIHKAN = ['pelayanan', 'vaksinasi', 'stok_obat'];
 window.kembalikanDariTong = async function(k){
   const g = itemGrupTong(k); if(!g.length) return;
-  if(g.some(t=> !KOLEKSI_BOLEH_DIPULIHKAN.includes(t.koleksi) || typeof t.docId !== 'string' || !t.docId || t.docId.includes('/') || !t.data || typeof t.data !== 'object')){
-    showToast('Entri Tong Sampah ini tidak valid dan tidak bisa dikembalikan', true); return;
-  }
   if(!confirm(`Kembalikan ${g.length} baris data ini ke tempat asalnya?`)) return;
   try{
     const batch = db.batch();
@@ -6211,25 +6212,6 @@ document.getElementById('btn-lebih-auditlog')?.addEventListener('click', ()=> mu
    13. INISIALISASI SEMUA LISTENER (dipanggil setelah login)
 ========================================================= */
 let listenersStarted = false;
-// Bila Admin menonaktifkan akun atau mengubah jabatan/akses saat petugas sedang login,
-// sesi petugas itu langsung disesuaikan (tidak menunggu ia logout sendiri).
-function pantauProfilSendiri(){
-  if(!currentUser) return;
-  const awal = {role: currentProfile?.role, aksesStok: currentProfile?.aksesStok === true};
-  db.collection('petugas').doc(currentUser.uid).onSnapshot(doc=>{
-    if(doc.metadata.fromCache) return;
-    const d = doc.exists ? doc.data() : null;
-    if(!d || d.aktif === false){
-      alert('Akun Anda telah dinonaktifkan atau dihapus oleh Admin. Anda akan dikeluarkan.');
-      auth.signOut().then(()=> location.reload());
-      return;
-    }
-    if(d.role !== awal.role || (d.aksesStok === true) !== awal.aksesStok){
-      alert('Jabatan atau hak akses Anda baru saja diubah oleh Admin. Halaman akan dimuat ulang.');
-      location.reload();
-    }
-  }, err=> console.warn('Pantauan profil tidak aktif:', err.message));
-}
 function initAllListeners(){
   if(listenersStarted) return;
   listenersStarted = true;
@@ -6238,7 +6220,6 @@ function initAllListeners(){
   initPelayananListener();
   initVaksinasiListener();
   if(bolehLihatStok) initStokListener();
-  pantauProfilSendiri();
   initNotifikasiAktivitas();
   tampilkanTombolPush();
   muatNamaKepalaUptd();
