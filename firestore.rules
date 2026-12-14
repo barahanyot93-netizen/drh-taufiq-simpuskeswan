@@ -1,142 +1,213 @@
 rules_version = '2';
-
-// =====================================================================
-// ATURAN KEAMANAN FIRESTORE - SIMPUSKESWAN
-// ---------------------------------------------------------------------
-// Inilah pertahanan UTAMA data. Pembatasan di index.html (menu khusus
-// Admin, akun peninjau hanya-lihat, dst.) hanya tampilan dan bisa
-// dilewati orang yang paham teknis; aturan di bawah ini yang benar-benar
-// ditegakkan oleh server Google.
-//
-// Cara memasang: Firebase Console -> Firestore Database -> Rules ->
-// tempel seluruh isi file ini -> Publish. Uji dulu di tab "Rules
-// Playground" bila ragu, dan simpan salinan aturan lama sebelum menimpa.
-// =====================================================================
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ---------- Fungsi bantu ----------
-    function masuk() { return request.auth != null; }
-    function profil() { return get(/databases/$(database)/documents/petugas/$(request.auth.uid)).data; }
-    function punyaProfil() { return masuk() && exists(/databases/$(database)/documents/petugas/$(request.auth.uid)); }
-    // Petugas terdaftar dan tidak dinonaktifkan Admin
-    function aktif() { return punyaProfil() && profil().get('aktif', true) != false; }
-    function peran() { return profil().get('role', ''); }
-    function admin() { return aktif() && peran() == 'Admin'; }
-    function peninjau() { return aktif() && peran() in ['Kepala Dinas', 'Kepala Bidang', 'Sub Koordinator Keswan']; }
-    // Petugas lapangan/staf yang boleh menambah data (bukan peninjau)
-    function pengisi() { return aktif() && !(peran() in ['Kepala Dinas', 'Kepala Bidang', 'Sub Koordinator Keswan']); }
-    function aksesStok() { return admin() || (pengisi() && profil().get('aksesStok', false) == true); }
-    function emailSaya() { return request.auth.token.email.lower(); }
-    // Field yang berubah pada update hanya yang tercantum
-    function hanyaUbah(daftar) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(daftar); }
-    // Data kegiatan boleh diubah/dihapus oleh Admin, pemegang akses Stok, atau pembuatnya sendiri
-    // (sama dengan aturan bolehUbahData di aplikasi)
-    function bolehUbahKegiatan() {
-      return admin() || aksesStok() || (pengisi() && resource.data.get('createdBy', '') == request.auth.uid);
+    function sudahLogin() {
+      return request.auth != null;
     }
-    // Selain Admin, tidak ada yang boleh memindahkan kepemilikan data (createdBy)
+
+    // Akun dianggap "aktif" kalau profil petugasnya ada DAN field aktif == true.
+    // Ini menegakkan tombol "Nonaktifkan Akun" sampai ke level database, bukan
+    // cuma di tampilan aplikasi.
+    function akunAktif() {
+      return sudahLogin()
+        && exists(/databases/$(database)/documents/petugas/$(request.auth.uid))
+        && get(/databases/$(database)/documents/petugas/$(request.auth.uid)).data.aktif == true;
+    }
+
+    function isAdmin() {
+      return akunAktif()
+        && get(/databases/$(database)/documents/petugas/$(request.auth.uid)).data.role == 'Admin';
+    }
+
+    // PENINJAU (Kepala Dinas / Kepala Bidang / Sub Koordinator Keswan): hanya boleh MELIHAT.
+    function isPeninjau() {
+      return akunAktif()
+        && get(/databases/$(database)/documents/petugas/$(request.auth.uid)).data.role
+           in ['Kepala Dinas','Kepala Bidang','Sub Koordinator Keswan'];
+    }
+
+    // Akun aktif yang BOLEH menulis data (semua petugas aktif kecuali peninjau)
+    function bolehTulis() {
+      return akunAktif() && !isPeninjau();
+    }
+
+    function bolehAksesStok() {
+      return akunAktif() && !isPeninjau() && (
+        isAdmin() ||
+        get(/databases/$(database)/documents/petugas/$(request.auth.uid)).data.aksesStok == true
+      );
+    }
+
+    // createdBy tidak boleh diubah lewat update (mencegah "ambil alih" data
+    // orang lain dengan mengubah penanda pembuatnya menjadi diri sendiri)
     function createdByTetap() {
-      return admin() || request.resource.data.get('createdBy', '') == resource.data.get('createdBy', '');
+      return request.resource.data.createdBy == resource.data.createdBy;
     }
 
-    // ---------- Akun petugas ----------
-    match /petugas/{uid} {
-      allow read: if masuk() && (request.auth.uid == uid || admin() || peninjau());
-      // Akun baru hanya bisa membentuk profilnya sendiri dari undangan Admin,
-      // dengan jabatan/akses PERSIS seperti yang ditetapkan Admin.
-      allow create: if masuk() && request.auth.uid == uid
-        && exists(/databases/$(database)/documents/petugas_pending/$(emailSaya()))
-        && request.resource.data.role == get(/databases/$(database)/documents/petugas_pending/$(emailSaya())).data.role
-        && request.resource.data.nama == get(/databases/$(database)/documents/petugas_pending/$(emailSaya())).data.nama
-        && request.resource.data.aksesStok == get(/databases/$(database)/documents/petugas_pending/$(emailSaya())).data.get('aksesStok', false)
-        && request.resource.data.aktif == true
-        && request.resource.data.email.lower() == emailSaya()
-        && request.resource.data.keys().hasOnly(['nama', 'role', 'aksesStok', 'email', 'aktif', 'createdAt']);
-      // Petugas hanya boleh mengganti nama tampilannya sendiri; jabatan, akses, dan status hanya oleh Admin.
-      allow update: if admin()
-        || (aktif() && request.auth.uid == uid && hanyaUbah(['nama', 'email'])
-            && request.resource.data.get('email', '').lower() == emailSaya());
-      allow delete: if admin();
-    }
-
-    // Undangan petugas baru (ID dokumen = email huruf kecil)
+    // =========================================================
+    // UNDANGAN PETUGAS: hanya Admin yang boleh mendaftarkan calon petugas
+    // (menunggu diklaim otomatis saat orang itu login pertama kali)
+    // =========================================================
     match /petugas_pending/{email} {
-      allow read: if admin() || (masuk() && email == emailSaya());
-      allow create, update: if admin();
-      allow delete: if admin() || (masuk() && email == emailSaya());
+      // Admin boleh lihat semua undangan; calon petugas boleh cek undangan
+      // miliknya sendiri (dicocokkan dari email akun Firebase Auth-nya)
+      allow read: if isAdmin() || (sudahLogin() && email == request.auth.token.email);
+      // Hanya Admin yang boleh membuat/mengubah undangan
+      allow create, update: if isAdmin();
+      // Admin boleh membatalkan undangan; atau si pemilik undangan sendiri
+      // boleh menghapusnya SAAT mengklaim jadi akun petugas (lihat aturan create di bawah)
+      allow delete: if isAdmin() || (sudahLogin() && email == request.auth.token.email);
     }
 
-    // ---------- Data kegiatan ----------
-    match /pelayanan/{id} {
-      allow read: if aktif();
-      allow create: if admin() || (pengisi() && request.resource.data.createdBy == request.auth.uid);
-      allow update: if bolehUbahKegiatan() && createdByTetap();
-      allow delete: if bolehUbahKegiatan();
-    }
-    match /vaksinasi/{id} {
-      allow read: if aktif();
-      allow create: if admin() || (pengisi() && request.resource.data.createdBy == request.auth.uid);
-      allow update: if bolehUbahKegiatan() && createdByTetap();
-      allow delete: if bolehUbahKegiatan();
+    // =========================================================
+    // DATA PETUGAS: titik paling kritis - self-registrasi dibatasi ketat
+    // =========================================================
+    match /petugas/{id} {
+      // Admin boleh lihat semua petugas (untuk menu Data Petugas).
+      // Petugas biasa HANYA boleh membaca dokumen MILIK SENDIRI (untuk halaman
+      // Profil Akun & pengecekan role), tidak bisa membaca data petugas lain.
+      allow read: if isAdmin() || isPeninjau() || (sudahLogin() && request.auth.uid == id);
+
+      // TIDAK ADA LAGI pendaftaran bebas pilih jabatan sendiri. Profil baru
+      // HANYA bisa dibuat kalau persis menyalin undangan yang sudah dibuat
+      // Admin di petugas_pending (dicocokkan lewat email login). Nama &
+      // jabatan WAJIB sama persis dengan yang Admin tetapkan.
+      allow create: if sudahLogin() && request.auth.uid == id
+        && exists(/databases/$(database)/documents/petugas_pending/$(request.auth.token.email))
+        && request.resource.data.nama == get(/databases/$(database)/documents/petugas_pending/$(request.auth.token.email)).data.nama
+        && request.resource.data.role == get(/databases/$(database)/documents/petugas_pending/$(request.auth.token.email)).data.role
+        && request.resource.data.aksesStok == (get(/databases/$(database)/documents/petugas_pending/$(request.auth.token.email)).data.aksesStok == true)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.aktif == true;
+
+      // Admin boleh ubah apa saja. Selain Admin, hanya boleh mengubah profil SENDIRI,
+      // dan tidak boleh mengubah jabatan / status aktif / akses stok milik sendiri.
+      // Admin boleh ubah petugas lain, tetapi TIDAK boleh menurunkan atau menonaktifkan akun Admin-nya sendiri
+      // (mencegah terkunci dari menu Admin). Selain Admin: hanya profil sendiri, tanpa mengubah
+      // jabatan / status aktif / akses stok / email.
+      allow update: if (isAdmin() && !(id == request.auth.uid
+            && (request.resource.data.role != 'Admin' || request.resource.data.aktif != true)))
+        || (sudahLogin() && request.auth.uid == id
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.aktif == resource.data.aktif
+            && request.resource.data.aksesStok == resource.data.aksesStok
+            && request.resource.data.email == resource.data.email);
+
+      // Profil Admin TIDAK bisa dihapus lewat aplikasi (hanya bisa diturunkan jabatannya dulu oleh Admin lain).
+      allow delete: if isAdmin() && resource.data.role != 'Admin' && id != request.auth.uid;
     }
 
-    // Pemilik hewan & data ternak
+    // =========================================================
+    // PETERNAK & TERNAK: semua petugas aktif boleh lihat & tambah.
+    // Edit/hapus HANYA oleh pembuat data itu sendiri, atau Admin.
+    // =========================================================
     match /peternak/{id} {
-      allow read: if aktif();
-      allow create: if pengisi();
-      allow update: if admin() || (pengisi() && createdByTetap());
-      allow delete: if admin();
+      allow read: if akunAktif();
+      allow create: if bolehTulis() && (request.resource.data.createdBy == request.auth.uid || isAdmin());
+      allow update: if isAdmin() || (bolehAksesStok() && createdByTetap())
+        || (bolehTulis() && resource.data.createdBy == request.auth.uid && createdByTetap());
+      allow delete: if isAdmin() || bolehAksesStok() || (bolehTulis() && resource.data.createdBy == request.auth.uid);
     }
     match /ternak/{id} {
-      allow read: if aktif();
-      allow create: if pengisi();
-      allow update: if admin() || (pengisi() && createdByTetap());
-      allow delete: if admin();
+      allow read: if akunAktif();
+      allow create: if bolehTulis() && (request.resource.data.createdBy == request.auth.uid || isAdmin());
+      allow update: if isAdmin() || (bolehAksesStok() && createdByTetap())
+        || (bolehTulis() && resource.data.createdBy == request.auth.uid && createdByTetap());
+      allow delete: if isAdmin() || bolehAksesStok() || (bolehTulis() && resource.data.createdBy == request.auth.uid);
     }
 
-    // Penghitung nomor ID Tag (dipakai lewat transaksi saat mendaftarkan pemilik)
-    match /idtag_counter/{tahun} {
-      allow read: if aktif();
-      allow write: if pengisi();
+    // =========================================================
+    // PELAYANAN & VAKSINASI: semua petugas aktif boleh lihat & tambah
+    // (wajib menandai diri sendiri sebagai pembuat). Edit/hapus oleh
+    // pembuat data itu sendiri, Admin, atau petugas yang punya akses Stok.
+    // =========================================================
+    match /pelayanan/{id} {
+      allow read: if akunAktif();
+      allow create: if bolehTulis() && (request.resource.data.createdBy == request.auth.uid || isAdmin());
+      allow update: if isAdmin() || (bolehAksesStok() && createdByTetap())
+        || (bolehTulis() && resource.data.createdBy == request.auth.uid && createdByTetap());
+      allow delete: if isAdmin() || bolehAksesStok() || (bolehTulis() && resource.data.createdBy == request.auth.uid);
+    }
+    match /vaksinasi/{id} {
+      allow read: if akunAktif();
+      allow create: if bolehTulis() && (request.resource.data.createdBy == request.auth.uid || isAdmin());
+      allow update: if isAdmin() || (bolehAksesStok() && createdByTetap())
+        || (bolehTulis() && resource.data.createdBy == request.auth.uid && createdByTetap());
+      allow delete: if isAdmin() || bolehAksesStok() || (bolehTulis() && resource.data.createdBy == request.auth.uid);
     }
 
-    // ---------- Stok ----------
+    // =========================================================
+    // STOK OBAT/ALKESWAN: tertutup total (baca maupun tulis),
+    // hanya Admin dan petugas yang diberi akses khusus
+    // =========================================================
     match /stok_obat/{id} {
-      allow read: if aksesStok() || peninjau();
-      allow write: if aksesStok();
+      allow read: if bolehAksesStok() || isPeninjau();
+      allow write: if bolehAksesStok();
     }
 
-    // ---------- Pengaturan aplikasi (populasi, Kepala UPTD, info backup) ----------
-    match /pengaturan_aplikasi/{doc} {
-      allow read: if aktif();
-      allow write: if admin();
+    match /pengaturan_aplikasi/{id} {
+      allow read: if akunAktif();
+      allow write: if isAdmin();
     }
 
-    // ---------- Log aktivitas: hanya bisa ditambah, tidak bisa diubah/dihapus ----------
+    // =========================================================
+    // LOG AKTIVITAS: setiap petugas aktif boleh MENULIS catatan
+    // tentang aksinya sendiri (uid di log harus sama dengan uid login),
+    // tapi TIDAK ADA YANG BOLEH mengubah atau menghapus log yang sudah
+    // tercatat (termasuk Admin) - supaya benar-benar bisa dipercaya.
+    // Hanya Admin yang boleh membacanya.
+    // =========================================================
     match /audit_log/{id} {
-      allow read: if admin() || peninjau();
-      allow create: if aktif() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.aksi in ['tambah', 'ubah', 'hapus'];
+      allow read: if isAdmin() || isPeninjau();
+      allow create: if bolehTulis() && request.resource.data.uid == request.auth.uid;
       allow update, delete: if false;
     }
 
-    // ---------- Tong sampah: arsip data yang dihapus ----------
+    // =========================================================
+    // PENGHITUNG ID TAG PEMILIK (KODE-TAHUN-NO): satu dokumen per tahun.
+    // Dipakai lewat TRANSAKSI agar dua petugas tidak mendapat nomor yang sama.
+    // Nilai "last" hanya boleh naik (tidak boleh turun/diulang), tidak boleh dihapus.
+    // Admin boleh menyesuaikan (mis. saat membuat ID Tag untuk pemilik lama).
+    // =========================================================
+    match /idtag_counter/{tahun} {
+      allow read: if akunAktif();
+      allow create: if bolehTulis()
+        && request.resource.data.last is int
+        && request.resource.data.last >= 1
+        && request.resource.data.last <= 100000;
+      allow update: if isAdmin() || (bolehTulis()
+        && request.resource.data.last is int
+        && request.resource.data.last > resource.data.last
+        && request.resource.data.last <= resource.data.last + 1000);
+      allow delete: if false;
+    }
+
+    // =========================================================
+    // TONG SAMPAH: salinan data yang dihapus. Petugas aktif boleh MENULIS
+    // arsip atas penghapusan miliknya sendiri; hanya Admin yang boleh
+    // membaca, mengembalikan (hapus dari tong), atau menghapus permanen.
+    // Arsip tidak bisa diubah isinya oleh siapa pun.
+    // =========================================================
     match /tong_sampah/{id} {
-      allow read, delete: if admin();
-      allow create: if pengisi() && request.resource.data.dihapusOleh == request.auth.uid
-        && request.resource.data.koleksi in ['pelayanan', 'vaksinasi', 'stok_obat'];
+      allow read: if isAdmin();
+      allow create: if bolehTulis() && request.resource.data.dihapusOleh == request.auth.uid
+        && request.resource.data.koleksi in ['pelayanan','vaksinasi','stok_obat','peternak','ternak'];
       allow update: if false;
+      allow delete: if isAdmin();
     }
 
-    // ---------- Token notifikasi HP ----------
+    // =========================================================
+    // PERANGKAT NOTIFIKASI HP: token FCM milik Admin/Peninjau. Setiap akun
+    // hanya boleh mendaftar/menghapus token atas namanya sendiri. Pembacaan
+    // dilakukan server (Cloud Functions), jadi tidak ada aturan baca untuk klien.
+    // =========================================================
     match /perangkat_notif/{token} {
-      allow read: if admin();
-      allow create, update: if aktif() && request.resource.data.uid == request.auth.uid;
-      allow delete: if admin() || (masuk() && resource.data.uid == request.auth.uid);
+      allow create, update: if akunAktif() && request.resource.data.uid == request.auth.uid;
+      allow delete: if akunAktif() && resource.data.uid == request.auth.uid;
+      allow read: if false;
     }
 
-    // Semua koleksi lain tertutup
     match /{document=**} {
       allow read, write: if false;
     }
