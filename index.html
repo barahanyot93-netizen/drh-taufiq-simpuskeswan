@@ -6,6 +6,11 @@
 <title>SIMPUSKESWAN - UPTD Puskeswan Wilayah II Aceh Barat</title>
 <meta name="theme-color" content="#23321F">
 <link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SIMPUSKESWAN">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -473,6 +478,56 @@
   .ttd-cell{border:none !important; background:#fff !important; padding:0 !important; white-space:normal !important;}
   tbody.ttd-tbody tr:hover{background:#fff !important;}
   .g-rinci{display:inline-block; margin-top:3px; font-size:12.5px; color:var(--text);}
+
+  /* ---------- Tampilan HP ala aplikasi Android (layar <= 880px); laptop tidak berubah ---------- */
+  .main{min-width:0;}
+  .bottom-nav, .brand-hero, .bh-uptd, .topbar-badge{display:none;}
+  @media (max-width:880px){
+    body{padding-bottom:84px;}
+    .topbar{background:var(--primary-dark); border-bottom:none; padding:12px 14px; gap:8px;}
+    .topbar h2{color:#fff; font-size:20px;}
+    .topbar .topbar-sub{color:rgba(255,255,255,.78); font-size:12px; max-width:34vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .topbar > div:first-child{min-width:0; gap:8px !important;}
+    .topbar h2{white-space:nowrap;}
+    #menu-toggle{color:#fff; font-size:28px; padding:4px 8px;}
+    .topbar-kanan{display:flex; align-items:center; gap:8px;}
+    .topbar-badge{display:inline-block; background:#F4F1EA; color:var(--primary-dark); border-radius:10px; padding:7px 10px; font-size:12px; font-weight:600; white-space:nowrap;}
+    .content{padding:16px 14px 96px;}
+    .dash-title-lama{display:none;}
+    .brand-hero{display:flex; align-items:center; justify-content:center; gap:10px; margin:2px 0 6px;}
+    .brand-hero img{object-fit:contain; flex:none;}
+    #bh-logo1{width:54px; height:54px; border-radius:50%;}
+    #bh-logo2{width:44px; height:auto; max-height:54px;}
+    .bh-text{display:flex; flex-direction:column; min-width:0;}
+    .bh-text b{font-size:clamp(20px,6.4vw,30px); line-height:1.05; color:var(--primary); letter-spacing:.5px; border-bottom:2px solid var(--accent); padding-bottom:3px;}
+    .bh-text span{font-size:9.5px; letter-spacing:1px; color:var(--primary-dark); font-weight:600; margin-top:4px;}
+    .bh-text small{font-size:10px; color:var(--text-muted);}
+    .bh-sep{width:1.5px; align-self:stretch; background:var(--accent); opacity:.7; margin:4px 2px;}
+    .bh-uptd{display:block; text-align:center; font-weight:800; font-size:clamp(16px,5vw,21px); color:var(--primary-dark); margin:8px 0 16px;}
+    .stat-grid{grid-template-columns:1fr 1fr; gap:12px;}
+    .stat-card{border-radius:18px;}
+    .stat-num{font-size:30px;}
+    #toast{bottom:96px;}
+    .bottom-nav{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:120; background:#fff; border-top:1px solid var(--border); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -4px 16px rgba(0,0,0,.08);}
+    .bn-item{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:3px 0; font:inherit; font-size:11.5px; color:var(--text-muted); background:none; border:none; cursor:pointer;}
+    .bn-item .bn-ic{font-size:21px; width:54px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:15px; transition:background .15s;}
+    .bn-item.active{color:var(--primary-dark); font-weight:700;}
+    .bn-item.active .bn-ic{background:#E4EADB;}
+  }
+  @media print{ .bottom-nav, .brand-hero, .bh-uptd{display:none !important;} body{padding-bottom:0 !important;} }
+
+  /* ---------- Banner berjalan (pengumuman) ---------- */
+  .bp{display:none; align-items:stretch; background:linear-gradient(90deg,var(--primary-dark),var(--primary)); color:#fff; border-radius:12px; overflow:hidden; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.12);}
+  .bp-label{flex:none; display:flex; align-items:center; gap:6px; padding:0 12px; background:var(--accent); color:#3B2A0B; font-weight:800; font-size:12.5px;}
+  .bp-jalur{flex:1; min-width:0; overflow:hidden; padding:11px 0; cursor:pointer;}
+  .bp-trek{display:inline-flex; white-space:nowrap; will-change:transform; animation:bpJalan var(--bp-dur,30s) linear infinite;}
+  .bp-jalur:hover .bp-trek{animation-play-state:paused;}
+  .bp-item{padding:0 14px; font-size:14px;}
+  .bp-item b{color:#F6D58E;}
+  .bp-pemisah{color:#F6D58E; opacity:.8;}
+  @keyframes bpJalan{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  @media print{ .bp{display:none !important;} }
+  .bp-row{border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--surface);}
 </style>
 </head>
 <body>
@@ -515,6 +570,13 @@
 
 <!-- APP -->
 <div id="app-screen">
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Menu utama">
+    <button class="bn-item" data-page="dashboard"><span class="bn-ic">🏠</span>Beranda</button>
+    <button class="bn-item" data-page="pelayanan"><span class="bn-ic">💉</span>Pelayanan</button>
+    <button class="bn-item" data-page="vaksinasi"><span class="bn-ic">🦠</span>Vaksinasi</button>
+    <button class="bn-item" data-page="konsultasi"><span class="bn-ic">💬</span>Konsultasi</button>
+    <button class="bn-item" id="bn-menu"><span class="bn-ic">☰</span>Menu</button>
+  </nav>
   <div class="shell">
     <div id="sidebar-overlay"></div>
     <aside class="sidebar" id="sidebar">
@@ -530,6 +592,7 @@
         <li class="nav-item active" data-page="dashboard"><span class="ic">🏠</span> Dashboard</li>
         <li class="nav-item" data-page="pelayanan"><span class="ic">💉</span> Pelayanan</li>
         <li class="nav-item" data-page="vaksinasi"><span class="ic">🦠</span> Vaksinasi</li>
+        <li class="nav-item" data-page="peternak"><span class="ic">👤</span> Pemilik</li>
         <li class="nav-item" data-page="konsultasi"><span class="ic">💬</span> Konsultasi</li>
         <li class="nav-item" data-page="pemeriksaan"><span class="ic">🩺</span> Pemeriksaan Kesehatan Hewan</li>
         <li class="nav-item" data-page="surveilans"><span class="ic">🔎</span> Surveilans Epidemiologi</li>
@@ -567,6 +630,7 @@
           </div>
         </div>
         <div class="topbar-kanan">
+          <span class="topbar-badge">UPTD Wilayah II</span>
           <button id="btn-notif" title="Notifikasi aktivitas" aria-label="Notifikasi">🔔<span id="notif-badge">0</span></button>
           <div id="panel-notif">
             <div class="notif-head"><span>Notifikasi</span><span><button id="btn-notif-baca">Tandai dibaca</button> · <button id="btn-notif-bersih">Bersihkan</button></span></div>
@@ -579,9 +643,12 @@
 
         <!-- DASHBOARD -->
         <div class="page active" id="page-dashboard">
-          <div style="text-align:center; margin-bottom:20px;">
+          <div class="brand-hero"><img id="bh-logo1" alt="Logo SIMPUSKESWAN"><div class="bh-text"><b>SIMPUSKESWAN</b><span>DINAS PERKEBUNAN DAN PETERNAKAN</span><small>Kabupaten Aceh Barat</small></div><i class="bh-sep"></i><img id="bh-logo2" alt="Logo Aceh Barat"></div>
+          <div class="bh-uptd">UPTD PUSKESWAN WILAYAH II</div>
+          <div class="dash-title-lama" style="text-align:center; margin-bottom:20px;">
             <h2 style="margin:0; font-size:17px; color:var(--primary-dark); line-height:1.4;">UPTD PUSKESWAN WILAYAH II<br>DINAS PERKEBUNAN DAN PETERNAKAN<br>KABUPATEN ACEH BARAT</h2>
           </div>
+          <div id="banner-pengumuman" class="bp" role="region" aria-label="Pengumuman"></div>
           <div id="banner-backup" style="display:none; background:#FFF4D6; border:1.5px solid var(--accent); color:#6B4A0F; padding:10px 14px; border-radius:10px; margin-bottom:14px; font-size:13px;"></div>
           <div class="stat-grid">
             <div class="stat-card"><div class="stat-ic">🐄</div><div class="stat-num" id="stat-ternak">0</div><div class="stat-label">Total Jumlah Data Hewan</div><div class="stat-note">ekor tercatat (Pelayanan, Konsultasi &amp; Vaksinasi)</div></div>
@@ -666,6 +733,23 @@
           </div>
         </div>
 
+        <!-- PEMILIK HEWAN -->
+        <div class="page" id="page-peternak">
+          <div class="panel">
+            <div class="section-head">
+              <h3>Pemilik</h3>
+              <div class="search-box"><span class="ic">🔍</span><input type="text" id="search-peternak" placeholder="Cari pemilik atau Gampong..."></div>
+            </div>
+            <div class="hint" id="info-peternak" style="margin-bottom:10px;"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Pemilik</th><th>Gampong</th><th>Kecamatan</th><th>Pelayanan</th><th>Vaksinasi</th><th>Konsultasi</th><th>Terakhir</th><th></th></tr></thead>
+                <tbody id="table-peternak"><tr><td class="empty-row" colspan="8">Memuat data...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
         <!-- KONSULTASI -->
         <div class="page" id="page-konsultasi">
           <div class="panel">
@@ -733,6 +817,7 @@
                 <button class="btn btn-accent btn-sm" id="btn-add-biosecurity">+ Catat Biosecurity</button>
               </div>
             </div>
+            <div id="biosec-pantau" style="display:none; margin:0 0 14px;"></div>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Tanggal</th><th>Lokasi</th><th>Komponen Dinilai</th><th>Hasil Penilaian</th><th>Tindakan Pembinaan</th><th>Petugas</th><th></th></tr></thead>
@@ -1153,7 +1238,7 @@
             <p style="font-size:12.5px; color:var(--text-muted); margin:-6px 0 14px;" id="rt-sumber"></p>
             <div class="flt-bar" style="margin-bottom:14px;">
               <div class="flt-item"><label>Tahun</label><select id="rt-tahun"></select></div>
-              <div class="flt-item"><label>Laporan</label><select id="rt-jenis"><option value="pengobatan">Pelayanan Pengobatan</option><option value="vaksinasi">Kegiatan Vaksinasi</option></select></div>
+              <div class="flt-item"><label>Laporan</label><select id="rt-jenis"><option value="pengobatan">Pelayanan Pengobatan</option><option value="vaksinasi">Kegiatan Vaksinasi</option><option value="surveilans">Surveilans Epidemiologi</option><option value="pemeriksaan">Pemeriksaan Kesehatan Hewan</option><option value="biosecurity">Biosecurity</option><option value="konsultasi">Konsultasi</option></select></div>
               <div class="flt-item" id="rt-urut-wrap"><label>Susunan Pengobatan</label><select id="rt-mode"><option value="kec">Per Kecamatan</option><option value="gab">Gabungan 3 Kecamatan</option><option value="gam">Per Gampong</option></select></div>
               <div class="flt-item" style="flex:0 0 auto;"><label>&nbsp;</label><button class="btn btn-primary btn-sm" id="rt-tampil" style="width:auto;">Tampilkan</button></div>
               <div class="flt-item" style="flex:0 0 auto;"><label>&nbsp;</label><button class="btn btn-ghost btn-sm" id="rt-cetak">🖨️ Cetak / PDF</button></div>
@@ -1161,6 +1246,7 @@
               <div class="flt-info" id="rt-info"></div>
             </div>
             <div id="rt-grafik" style="margin:0 0 16px;"></div>
+            <div id="rt-lain" style="display:none;"></div>
             <div class="table-wrap"><table id="rt-tabel"><thead id="rt-head"></thead><tbody id="rt-body"><tr><td class="empty-row">Pilih tahun lalu tekan Tampilkan</td></tr></tbody></table></div>
           </div>
         </div>
@@ -1268,6 +1354,31 @@
             <div id="hasil-perbaiki-kecamatan" style="margin-top:12px; font-size:12.5px; line-height:1.6;"></div>
           </div>
 
+          <div class="panel" style="max-width:640px; display:none;" id="panel-pengumuman">
+            <h3>📢 Banner Pengumuman (Dashboard)</h3>
+            <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 14px;">
+              Teks berjalan di bagian atas Dashboard untuk ucapan hari raya, pengumuman, dan berita terbaru. Tanggal "mulai" dan "sampai" boleh dikosongkan (tampil terus). Semua petugas melihat perubahan otomatis setelah disimpan.
+            </p>
+            <div class="row2">
+              <div class="field"><label>Tampilkan banner</label>
+                <select id="bp-aktif"><option value="1">Ya, tampilkan</option><option value="0">Tidak (sembunyikan semua)</option></select>
+              </div>
+              <div class="field"><label>Kecepatan teks</label>
+                <select id="bp-kecepatan"><option>Lambat</option><option selected>Normal</option><option>Cepat</option></select>
+              </div>
+            </div>
+            <div id="bp-admin-list"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 12px;">
+              <button class="btn btn-ghost btn-sm" id="bp-tambah" type="button">➕ Tambah baris</button>
+              <div class="field" style="margin:0; max-width:280px;"><select id="bp-contoh"><option value="">➕ Tambah dari contoh…</option></select></div>
+            </div>
+            <div class="bp" id="bp-preview" style="margin-bottom:12px;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" id="bp-pratinjau" type="button">👁 Pratinjau</button>
+              <button class="btn btn-primary btn-sm" id="btn-save-banner" type="button">Simpan Banner</button>
+            </div>
+          </div>
+
           <div class="panel" style="max-width:520px;" id="panel-populasi">
             <h3>Data Populasi Ternak</h3>
             <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 14px;">
@@ -1289,7 +1400,7 @@
           <div class="panel" style="max-width:460px;" id="panel-gabung-akun">
             <h3>Gabungkan Akun Duplikat</h3>
             <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 14px;">
-              Pakai ini kalau satu petugas ternyata punya <b>dua akun/UID berbeda</b> (misalnya pernah daftar ulang), sehingga data lamanya terpisah di dua identitas. Semua data Peternak, Ternak, Pelayanan & Vaksinasi milik akun lama akan dipindah kepemilikannya ke akun yang benar.
+              Pakai ini kalau satu petugas ternyata punya <b>dua akun/UID berbeda</b> (misalnya pernah daftar ulang), sehingga data lamanya terpisah di dua identitas. Semua data Pemilik, Ternak, Pelayanan & Vaksinasi milik akun lama akan dipindah kepemilikannya ke akun yang benar.
             </p>
             <div class="field" style="margin-bottom:10px;">
               <label>UID Akun Duplikat (lama)</label>
@@ -1503,6 +1614,8 @@ function terapkanBatasanRole(){
   if(panelPerbaikiKec) panelPerbaikiKec.style.display = isAdminUser ? 'block' : 'none';
   const panelPerbaikiPeternak = document.getElementById('panel-perbaiki-peternak');
   if(panelPerbaikiPeternak) panelPerbaikiPeternak.style.display = isAdminUser ? 'block' : 'none';
+  const panelBanner = document.getElementById('panel-pengumuman');
+  if(panelBanner) panelBanner.style.display = isAdminUser ? 'block' : 'none';
   const panelGabungAkun = document.getElementById('panel-gabung-akun');
   if(panelGabungAkun) panelGabungAkun.style.display = isAdminUser ? 'block' : 'none';
 
@@ -1826,6 +1939,7 @@ const pageTitles = {
   dashboard:['Dashboard','Ringkasan kegiatan Puskeswan Wilayah II'],
   pelayanan:['Pelayanan','Pengobatan dan Bedah Minor: entri pemilik, hewan, dan pelayanan dalam satu formulir'],
   konsultasi:['Konsultasi','Catatan konsultasi kepada pemilik hewan'],
+  peternak:['Pemilik','Daftar pemilik hewan beserta riwayat pelayanan, vaksinasi dan konsultasi'],
   pemeriksaan:['Pemeriksaan Kesehatan Hewan','Pemeriksaan kesehatan hewan untuk perdagangan, pengiriman, pemotongan dan kontes'],
   surveilans:['Surveilans Epidemiologi','Pencatatan surveilans pasif dan aktif, dugaan penyakit, populasi berisiko dan status Gampong PHMS'],
   biosecurity:['Biosecurity','Penilaian penerapan biosecurity pada kandang, peternakan dan lokasi pemeliharaan'],
@@ -1854,6 +1968,7 @@ document.querySelectorAll('.nav-item').forEach(item=>{
     document.getElementById('page-'+p).classList.add('active');
     document.getElementById('page-title').textContent = pageTitles[p][0];
     document.getElementById('page-sub').textContent = pageTitles[p][1];
+    if(p === 'peternak' && window.renderPeternak) window.renderPeternak();
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('sidebar-overlay').classList.remove('show');
   });
@@ -1954,6 +2069,18 @@ const GAMPONG_RESMI = {
   'Bubon': ['Alue Bakong','Alue Lhok','Beurawang','Blang Sibeutong','Cot Keumuneng','Cot Lada','Gunong Panah','Kuala Pling','Kuta Padang','Layung','Liceh','Peulanteu SP','Rambong','Seumuleng','Seuneubok Trap','Suak Pangkat','Ulee Blang']
 };
 const STATUS_PELAYANAN = ['Sembuh','Masih Sakit','Mati','Potong Paksa','Selesai'];
+// Hewan berstatus "Masih Sakit" otomatis menjadi "Sembuh" setelah 8 hari sejak tanggal pengobatan
+// (tanggal + 8 hari). statusTampil() menjamin tampilan/laporan langsung benar; sembuhkanOtomatis()
+// (di bawah) menuliskan perubahan itu ke database saat aplikasi dibuka.
+const HARI_SEMBUH_OTOMATIS = 8;
+function statusTampil(p){
+  const asli = (p && (p.statusPelayanan || p.status)) || '';
+  if(asli !== 'Masih Sakit' || !p.tanggal) return asli;
+  const d = new Date(p.tanggal.toDate ? p.tanggal.toDate() : p.tanggal);
+  if(isNaN(d)) return asli;
+  const t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate() + HARI_SEMBUH_OTOMATIS);
+  return new Date() >= t0 ? 'Sembuh' : asli;
+}
 const JENIS_KONSULTASI = ['Konsultasi kesehatan ternak','Konsultasi gejala penyakit','Konsultasi vaksinasi','Konsultasi reproduksi','Konsultasi pakan dan pemeliharaan'];
 const JENIS_VAKSIN = ['PMK','LSD','SE','BRUCELLOSIS','ND','AI','RABIES'];
 
@@ -2620,7 +2747,46 @@ function initPelayananListener(){
     pelayananBaru = [];
     snap.forEach(d=> pelayananBaru.push({id:d.id, ...d.data()}));
     susunPelayanan();
+    if(!snap.metadata.fromCache && !snap.metadata.hasPendingWrites) sembuhkanOtomatis(pelayananCache);
   }, err=> showToast('Gagal memuat data pelayanan: '+err.message, true));
+}
+// Menulis status "Sembuh" ke database untuk kasus "Masih Sakit" yang sudah lewat 8 hari.
+// Admin / petugas akses Stok: semua data; petugas biasa: hanya data buatannya sendiri
+// (sesuai aturan database). Peninjau tidak menulis apa pun.
+const sembuhOtoSedang = new Set();
+async function sembuhkanOtomatis(daftar, dbx){
+  dbx = dbx || db;
+  try{
+    if(!currentUser || isPeninjauUser) return;
+    const semua = isAdminUser || bolehAksesStok;
+    const target = (daftar||[]).filter(p=>{
+      if(!p || !p.id || sembuhOtoSedang.has(p.id)) return false;
+      if(!(semua || p.createdBy === currentUser.uid)) return false;
+      const asli = p.status || p.statusPelayanan || '';
+      return asli === 'Masih Sakit' && statusTampil(p) === 'Sembuh';
+    });
+    if(!target.length) return;
+    target.forEach(p=> sembuhOtoSedang.add(p.id));
+    for(let i=0; i<target.length; i+=400){
+      const batch = dbx.batch();
+      target.slice(i, i+400).forEach(p=>{
+        const f = {}; f[p.status ? 'status' : 'statusPelayanan'] = 'Sembuh'; f.sembuhOtomatis = true;
+        batch.update(dbx.collection('pelayanan').doc(p.id), f);
+      });
+      await batch.commit();
+    }
+    try{
+      await dbx.collection('audit_log').add({
+        waktu: firebase.firestore.FieldValue.serverTimestamp(), uid: currentUser.uid,
+        nama: currentProfile?.nama || currentUser.email || '-', email: currentUser.email || '-',
+        aksi: 'ubah', koleksi: 'pelayanan', docId: '-',
+        ringkasan: `Otomatis: ${target.length} kasus "Masih Sakit" diubah menjadi "Sembuh" (lewat ${HARI_SEMBUH_OTOMATIS} hari)`
+      });
+    }catch(e){}
+    showToast(`${target.length} data pengobatan otomatis diubah menjadi Sembuh (lewat ${HARI_SEMBUH_OTOMATIS} hari)`);
+  }catch(err){
+    console.warn('Perubahan status otomatis gagal:', err.code || err.message);
+  }
 }
 function susunPelayanan(){
   {
@@ -2643,13 +2809,126 @@ function susunPelayanan(){
 const bolehUbahPelayanan = (p)=> isAdminUser || bolehAksesStok || p.createdBy === currentUser.uid;
 function tombolAksiHtml(p, fnEdit){
   return bolehUbahPelayanan(p) ? `<div class="row-actions">
+        ${fnEdit==='editPelayanan' && !p.namaKegiatan ? `<button class="icon-btn" onclick="ubahStatusKasus('${p.id}')" title="Perbarui status kasus (mati / potong paksa / sembuh)">🩺</button>` : ''}
         <button class="icon-btn" onclick="${fnEdit}('${p.id}')" title="Ubah">✏️</button>
         <button class="icon-btn del" onclick="deletePelayanan('${p.id}')" title="Hapus">🗑️</button>
       </div>` : '';
 }
 const tagPhmsCatatan = (p)=> (p.statusPHMS==='Suspect' || p.statusPHMS==='Tertular')
   ? `<br>${tagStatusPHMS(p.statusPHMS)} <span class="sub-text">${escapeHtml(p.penyakitPHMS||'')}</span>` : '';
+// Lencana status kasus (Sembuh / Masih Sakit / Mati / Potong Paksa) pada daftar Pelayanan
+function statusKasusHtml(p){
+  const st = statusTampil(p); if(!st) return '';
+  const warna = st==='Sembuh' ? '#2e7d32' : st==='Masih Sakit' ? '#b26a00' : (st==='Mati' || st==='Potong Paksa') ? '#c62828' : '#555';
+  const info = [p.tanggalStatus ? fmtDate(p.tanggalStatus) : '', p.jumlahStatus ? `${p.jumlahStatus} ekor` : ''].filter(Boolean).join(' • ');
+  return `<br><span class="sub-text" style="font-weight:600; color:${warna};">Status: ${escapeHtml(st)}</span>${info ? ` <span class="sub-text">(${escapeHtml(info)})</span>` : ''}`;
+}
+// Perbarui status kasus setelah pengobatan (mis. pemilik melapor hewan mati / dipotong paksa)
+window.ubahStatusKasus = function(id){
+  const p = pelayananCache.find(x=>x.id===id); if(!p) return;
+  const sekarang = statusTampil(p) || '-';
+  openModal('Perbarui Status Kasus', `
+    <div class="form-stack">
+      <div class="hint">${escapeHtml(p.namaPeternak||'-')} — ${escapeHtml(p.jenisTernak||'-')} (${escapeHtml(String(p.jumlahTernak||0))} ekor), ${escapeHtml(p.jenisPenyakit||'-')}<br>Tanggal pengobatan: ${fmtDate(p.tanggal)} · Status sekarang: <b>${escapeHtml(sekarang)}</b></div>
+      <div class="field"><label>Status Baru <span class="req">*</span></label>
+        <select id="f-stbaru"><option value="">Pilih...</option><option>Sembuh</option><option>Mati</option><option>Potong Paksa</option></select></div>
+      <div class="field"><label>Tanggal Kejadian (sesuai laporan pemilik) <span class="req">*</span></label>
+        <input type="date" id="f-sttgl" value="${tglInputValue()}"></div>
+      ${((Number(p.jantan)||0)+(Number(p.betina)||0)) > 0 ? `
+      <div class="field"><label>Ekor Terdampak (boleh dikosongkan; isi bila hanya sebagian ekor)</label>
+        <div style="display:flex; gap:10px;"><input type="number" id="f-stjan" min="0" max="${Number(p.jantan)||0}" placeholder="♂ jantan (maks ${Number(p.jantan)||0})"><input type="number" id="f-stbet" min="0" max="${Number(p.betina)||0}" placeholder="♀ betina (maks ${Number(p.betina)||0})"></div></div>` : `
+      <div class="field"><label>Jumlah Ekor Terdampak (boleh dikosongkan; isi bila hanya sebagian ekor)</label>
+        <input type="number" id="f-stjml" min="1" max="${Number(p.jumlahTernak)||''}" placeholder="mis. 1"></div>`}
+      <div class="hint">Bila hanya sebagian ekor yang terdampak (mis. 1 dari 4 ekor mati), kasus otomatis <b>dipecah</b>: ekor terdampak menjadi catatan baru dengan status baru, sisanya tetap di catatan ini.</div>
+      <div class="field"><label>Keterangan (boleh dikosongkan)</label>
+        <input type="text" id="f-stcat" maxlength="200" placeholder="mis. dilaporkan pemilik lewat telepon"></div>
+    </div>`, async ()=>{
+    const st = gv('f-stbaru'); if(!st) throw new FieldError('f-stbaru','Pilih status baru');
+    const tgl = gv('f-sttgl'); if(!tgl) throw new FieldError('f-sttgl','Isi tanggal kejadian');
+    const tp = tglInputValue(p.tanggal);
+    if(tgl < tp) throw new FieldError('f-sttgl','Tanggal kejadian tidak boleh sebelum tanggal pengobatan');
+    if(tgl > tglInputValue()) throw new FieldError('f-sttgl','Tanggal kejadian tidak boleh di masa depan');
+    const total = Number(p.jumlahTernak)||0, adaSex = ((Number(p.jantan)||0)+(Number(p.betina)||0)) > 0;
+    let n = 0, jan = 0, bet = 0;
+    if(adaSex){
+      jan = Math.floor(Number(gv('f-stjan'))||0); bet = Math.floor(Number(gv('f-stbet'))||0);
+      if(jan < 0 || jan > (Number(p.jantan)||0)) throw new FieldError('f-stjan',`Jantan terdampak harus 0 sampai ${Number(p.jantan)||0}`);
+      if(bet < 0 || bet > (Number(p.betina)||0)) throw new FieldError('f-stbet',`Betina terdampak harus 0 sampai ${Number(p.betina)||0}`);
+      n = jan + bet;
+    }else{
+      const jml = gv('f-stjml'); n = jml ? Math.floor(Number(jml)) : 0;
+      if(jml && (n < 1 || (total && n > total))) throw new FieldError('f-stjml',`Jumlah ekor terdampak harus 1 sampai ${total}`);
+    }
+    if(n > 0 && total > 0 && n < total){
+      // Pecah kasus: ekor terdampak -> catatan baru; sisanya tetap pada catatan ini
+      const baru = {}; Object.keys(p).forEach(k=>{ if(k!=='id' && k!=='sembuhOtomatis' && k!=='jumlahStatus' && p[k] !== undefined) baru[k] = p[k]; });
+      Object.assign(baru, { jumlahTernak:n, status:st, tanggalStatus:tgl, statusManual:true, pecahDari:id, catatanStatus: gv('f-stcat').trim(),
+        createdBy: isAdminUser ? (p.createdBy || currentUser.uid) : currentUser.uid });
+      if(adaSex){ baru.jantan = jan; baru.betina = bet; }
+      if(p.statusPelayanan) baru.statusPelayanan = st;
+      const sisa = { jumlahTernak: total - n }; if(adaSex){ sisa.jantan = (Number(p.jantan)||0) - jan; sisa.betina = (Number(p.betina)||0) - bet; }
+      const refBaru = db.collection('pelayanan').doc(), b = db.batch();
+      b.update(db.collection('pelayanan').doc(id), sisa); b.set(refBaru, baru); await b.commit();
+      await catatAudit('ubah','pelayanan', id, `Kasus ${p.namaPeternak||'-'} (${p.jenisTernak||'-'}) dipecah: ${n} ekor → ${st}, sisa ${total-n} ekor tetap ${sekarang}`);
+      closeModal(); showToast(`Kasus dipecah: ${n} ekor ${st}, sisa ${total-n} ekor tetap ${sekarang}`);
+      return;
+    }
+    const f = { status: st, tanggalStatus: tgl, statusManual: true, sembuhOtomatis: firebase.firestore.FieldValue.delete(),
+      jumlahStatus: n ? n : firebase.firestore.FieldValue.delete(), catatanStatus: gv('f-stcat').trim() };
+    if(p.statusPelayanan) f.statusPelayanan = st;
+    await db.collection('pelayanan').doc(id).update(f);
+    await catatAudit('ubah','pelayanan', id, `Status kasus ${p.namaPeternak||'-'} (${p.jenisTernak||'-'}): ${sekarang} → ${st}`);
+    closeModal(); showToast('Status kasus diperbarui: '+st);
+  });
+};
 const hewanCatatanHtml = (p)=> `${escapeHtml(p.jenisTernak)||'-'}${p.jumlahTernak ? ` (${escapeHtml(fmtEkorSexDlmKurung(p))})` : ''}`;
+
+
+/* ---------- Halaman Peternak: pemilik dikelompokkan dari data Pelayanan, Vaksinasi dan Konsultasi ---------- */
+(function(){
+  let grup = {};
+  const kunci = (r)=>{ const a = alamatRec(r); return (r.namaPeternak||'').trim().toLowerCase().replace(/\s+/g,' ') + '|' + String(a.desa||'').toLowerCase(); };
+  const tglKey = (r)=> { try{ return tglInputValue(r.tanggal) || ''; }catch(e){ return ''; } };
+  function kumpulkan(){
+    grup = {};
+    const tambah = (daftar, jenis)=> (daftar||[]).forEach(r=>{
+      if(!r || !(r.namaPeternak||'').trim()) return;
+      const k = kunci(r), a = alamatRec(r);
+      const g = grup[k] || (grup[k] = { k, nama:(r.namaPeternak||'').trim(), desa:a.desa, kec:a.kec, rek:[], n:{pel:0, vak:0, kon:0}, terakhir:'' });
+      g.rek.push({ r, jenis }); g.n[jenis]++;
+      const t = tglKey(r); if(t > g.terakhir){ g.terakhir = t; g.terakhirRaw = r.tanggal; }
+    });
+    tambah(pelayananCache, 'pel'); tambah(vaksinasiCache, 'vak'); tambah(konsultasiCache, 'kon');
+  }
+  window.renderPeternak = function(){
+    const tb = document.getElementById('table-peternak'); if(!tb) return;
+    kumpulkan();
+    const q = (document.getElementById('search-peternak')?.value || '').trim().toLowerCase();
+    let daftar = Object.values(grup).filter(g=> !q || (g.nama+' '+g.desa+' '+g.kec).toLowerCase().includes(q));
+    daftar.sort((a,b)=> a.nama.localeCompare(b.nama,'id'));
+    document.getElementById('info-peternak').textContent = `${daftar.length} pemilik${q ? ' cocok dengan pencarian' : ''} dari data 24 bulan terakhir.`;
+    if(!daftar.length){ tb.innerHTML = '<tr><td class="empty-row" colspan="8">Tidak ada pemilik yang cocok.</td></tr>'; return; }
+    tb.innerHTML = daftar.slice(0,200).map(g=>`<tr>
+      <td><b>${escapeHtml(g.nama)}</b></td><td>${escapeHtml(g.desa)}</td><td>${escapeHtml(g.kec)}</td>
+      <td>${g.n.pel}</td><td>${g.n.vak}</td><td>${g.n.kon}</td><td>${g.terakhirRaw ? fmtDate(g.terakhirRaw) : '-'}</td>
+      <td><button class="btn btn-ghost btn-sm" data-k="${escapeHtml(g.k)}" onclick="riwayatPeternak(this.dataset.k)">Riwayat</button></td></tr>`).join('')
+      + (daftar.length > 200 ? `<tr><td colspan="8" class="empty-row">Menampilkan 200 pertama dari ${daftar.length}. Persempit dengan kotak cari.</td></tr>` : '');
+  };
+  window.riwayatPeternak = function(k){
+    const g = grup[k]; if(!g) return;
+    const baris = g.rek.slice().sort((a,b)=> tglKey(b.r).localeCompare(tglKey(a.r))).map(({r,jenis})=>{
+      const hewan = `${escapeHtml(r.jenisTernak || r.jenisHewan || '-')}${(r.jumlahTernak||r.jumlahHewan) ? ' · ' + escapeHtml(String(r.jumlahTernak||r.jumlahHewan)) + ' ekor' : ''}`;
+      const layanan = jenis === 'vak' ? 'Vaksinasi' : (r.jenisLayanan || (jenis === 'kon' ? 'Konsultasi' : 'Pelayanan'));
+      const ket = jenis === 'vak' ? (r.jenisVaksin || '-') : (r.jenisPenyakit || '-');
+      const st = jenis === 'pel' ? (statusTampil(r) || '-') : '-';
+      return `<tr><td>${fmtDate(r.tanggal)}</td><td>${escapeHtml(layanan)}</td><td>${hewan}</td><td>${escapeHtml(ket)}</td><td>${escapeHtml(st)}</td></tr>`;
+    }).join('');
+    modalTanpaBatas = true;
+    openModal(`Riwayat: ${g.nama}`, `<div class="hint">${escapeHtml(g.desa)}, ${escapeHtml(g.kec)} · ${g.n.pel} pelayanan, ${g.n.vak} vaksinasi, ${g.n.kon} konsultasi</div>
+      <div class="table-wrap" style="max-height:55vh; overflow:auto;"><table><thead><tr><th>Tanggal</th><th>Layanan</th><th>Hewan</th><th>Diagnosa / Vaksin</th><th>Status</th></tr></thead><tbody>${baris}</tbody></table></div>`, ()=> closeModal());
+  };
+  document.getElementById('search-peternak')?.addEventListener('input', ()=> window.renderPeternak());
+})();
 
 const batasBaris = {pelayanan:50, vaksinasi:50};
 window.lebihBanyakBaris = (jenis)=>{ batasBaris[jenis] += 50; terapkanFilter(jenis); };
@@ -2665,7 +2944,7 @@ function renderPelayananTableRaw(list){
       <td>${fmtDate(p.tanggal)}</td>
       <td><b>${escapeHtml(p.jenisLayanan)||'-'}</b>${p.sistemPelayanan ? `<br><span class="sub-text">${escapeHtml(p.sistemPelayanan)}</span>` : ''}</td>
       <td>${selPemilikHtml(p)}</td>
-      <td>${hewanCatatanHtml(p)}${p.jenisPenyakit ? `<br><span class="sub-text">${escapeHtml(p.jenisPenyakit)}</span>` : ''}${tagPhmsCatatan(p)}</td>
+      <td>${hewanCatatanHtml(p)}${p.jenisPenyakit ? `<br><span class="sub-text">${escapeHtml(p.jenisPenyakit)}</span>` : ''}${statusKasusHtml(p)}${tagPhmsCatatan(p)}</td>
       <td>${escapeHtml(p.petugasNama)||'-'}<br>${roleBadge(p.petugasRole)}</td>
       <td>${tombolAksiHtml(p, 'editPelayanan')}</td>
     </tr>`).join('') + barisLebihHtml('pelayanan', totalSemua, 6);
@@ -2729,7 +3008,7 @@ const rekamHewanPelayanan = (h)=> ({ jenisTernak:h.jenis, jumlahTernak:h.jantan+
 /* ---------- Pilihan cepat Diagnosa (form Pelayanan) ----------
    Tambah/ubah daftar di dua baris berikut bila ada penyakit yang ingin dijadikan tombol baru. */
 const DIAGNOSA_PHMS_CEPAT = ['PMK / FMD','LSD','SE (Ngorok)','Rabies','Brucellosis','Anthrax','Surra','AI (Flu Burung)','Jembrana','ND (Tetelo)','ASF'];
-const DIAGNOSA_NONPHMS_CEPAT = ['Anemia','Avitaminosis / Defisiensi Mineral','BEF','Diare','Distokia','Endometritis','Enteritis','Extoparasitosis','Feline Calicivirus','Feline Panleukopenia','Fever','Fraktur','Grastetani','Helminthiasis','ISPA','Mastitis','Myiasis','Orf','Pink Eye','Pneumonia','Prolapsus Uteri','Retensio Secundinae','Scabiosis','Toksisitas','Tympani/Bloat','Vulnus'];   // urut abjad; tambah penyakit baru di sini
+const DIAGNOSA_NONPHMS_CEPAT = ['Anemia','Avitaminosis / Defisiensi Mineral','BEF','Diare','Distokia','Endometritis','Enteritis','Extoparasitosis','Feline Calicivirus','Feline Panleukopenia','Fever','Fraktur','Grastetani','Helminthiasis','ISPA','Mastitis','Myiasis','Orf','Pink Eye','Pneumonia','Prolapsus Uteri','Retensio Secundinae','Scabiosis','Toksisitas','Tympani/Bloat','Vulnus'];   // urut abjad; tambah penyakit baru di sini (pakai nama penyakit/latin, bukan metode pengobatan)
 function diagnosaCepatHtml(){
   const chip = (t, kelas)=> `<button type="button" class="dx-chip ${kelas}" data-dx="${escapeHtml(t)}" onclick="pilihDiagnosa(this)"><i></i>${escapeHtml(t)}</button>`;
   const urut = (a)=> a.slice().sort((x,y)=> x.localeCompare(y, 'id', {sensitivity:'base'}));
@@ -2870,7 +3149,8 @@ function kasusRowHtml(k={}, bisaHapus=true, buka=true){
     </div>
     <div class="row2">
       <div class="field"><label>Status Pelayanan <span class="req">*</span></label>
-        <select class="k-status">${opsiSelectHtml(STATUS_PELAYANAN, k.status)}</select>
+        <select class="k-status" onchange="this.dataset.auto=''">${opsiSelectHtml(STATUS_PELAYANAN, k.status)}</select>
+        <div class="hint">"Masih Sakit" otomatis menjadi "Sembuh" setelah 8 hari dari tanggal pengobatan. Pilih "Selesai" untuk tindakan suportif/pencegahan (vitamin, mineral, obat cacing) — status ini tidak berubah otomatis.</div>
       </div>
       <div class="field"><label>Status Kasus PHMS</label>
         <select class="k-phms" onchange="kPhmsDiubah(this)">${pilihanStatus.map(([v,l])=>`<option value="${v}" ${stPhms===v?'selected':''}>${l}</option>`).join('')}</select>
@@ -2937,9 +3217,23 @@ window.hapusKasus = function(btn){
   if(list.querySelectorAll('.kasus-row').length === 1){ const h = list.querySelector('.kasus-row .kasus-head'); if(h) h.innerHTML = ''; }
 };
 const pecahDaftar = (t)=> (t||'').split(/\s*[,;\n]\s*/).filter(Boolean);
+// Tindakan suportif/pencegahan (vitamin, mineral, obat cacing, dll): bukan kasus sakit, jadi disarankan "Selesai"
+const POLA_SUPORTIF = /avitaminosis|defisiensi|vitamin|mineral|pencegahan|suportif|tonikum|roboran|suplemen/i;
+// Helminthiasis (cacingan) diperlakukan sebagai kasus sakit: status awal "Masih Sakit" lalu otomatis "Sembuh" setelah 8 hari
+const POLA_CACING = /helminth|cacing|antelmintik|anthelmintik/i;
 window.kSinkron = function(el){
   const row = el.closest('.kasus-row'), dx = row.querySelector('.k-dx');
   const isi = pecahDaftar(dx.value).map(x=>x.toLowerCase());
+  {
+    const stEl = row.querySelector('.k-status');
+    const semuaSuportif = isi.length > 0 && isi.every(x=> POLA_SUPORTIF.test(x));
+    const semuaCacing = isi.length > 0 && isi.every(x=> POLA_CACING.test(x));
+    const saran = semuaSuportif ? 'Selesai' : semuaCacing ? 'Masih Sakit' : '';
+    if(stEl){
+      if(saran && (!stEl.value || stEl.dataset.auto === '1')){ stEl.value = saran; stEl.dataset.auto = '1'; }
+      else if(!saran && stEl.dataset.auto === '1'){ stEl.value = ''; stEl.dataset.auto = ''; }
+    }
+  }
   row.querySelectorAll('.dx-chip[data-dx]').forEach(c=> c.classList.toggle('aktif', isi.includes(c.dataset.dx.toLowerCase())));
   const st = row.querySelector('.k-phms'), peny = row.querySelector('.k-peny'), wrap = row.querySelector('.k-peny-wrap');
   const cocok = cocokPHMS(dx.value);
@@ -3050,7 +3344,7 @@ function pelayananFormHtml(p={}, edit=false, grupData=null){
     </div>
     ${anamnesaDatalistHtml()}
     <div class="field hewan-kasus-blok"><label>Hewan &amp; Kasus yang Ditangani <span class="req">*</span></label>
-      <div class="hint">Contoh: peternak A memiliki Sapi (Diare 2 ekor, Helminthiasis 3 ekor) dan Kerbau (Avitaminosis 2 ekor, Fraktur 1 ekor, Tympani 1 ekor): pilih spesies Sapi lalu tambahkan penyakit kedua, kemudian klik "+ Tambah Spesies Lain" untuk Kerbau.</div>
+      <div class="hint">Contoh: pemilik A memiliki Sapi (Diare 2 ekor, Helminthiasis 3 ekor) dan Kerbau (Avitaminosis 2 ekor, Fraktur 1 ekor, Tympani 1 ekor): pilih spesies Sapi lalu tambahkan penyakit kedua, kemudian klik "+ Tambah Spesies Lain" untuk Kerbau.</div>
       <div id="spesies-grup-list">${grupData ? grupData.map(g=> grupSpesiesHtml(g, true)).join('') : grupSpesiesHtml({kasus:[{}]}, true)}</div>
       <button type="button" class="btn btn-accent btn-sm" onclick="tambahSpesiesGrup()">+ Tambah Spesies Lain</button>
     </div>
@@ -3356,6 +3650,13 @@ window.editKonsultasi = function(id){
 // Catatan lama (kegiatan + link PDF) tetap tampil dan bisa diubah dengan form lamanya.
 const TUJUAN_PEMERIKSAAN = ['Perdagangan','Pengiriman','Pemotongan','Kontes','Lainnya'];
 const HASIL_PEMERIKSAAN = ['Sehat','Sehat dengan catatan','Tidak memenuhi syarat'];
+const STATUS_VAKSIN_PEMERIKSAAN = ['Sudah divaksin','Belum divaksin','Tidak diketahui'];
+// Jumlah layak / tidak layak; untuk data lama (belum ada isian ini) diturunkan dari hasil pemeriksaan
+const layakTidakLayak = (p)=>{
+  const j = Number(p.jumlahTernak)||0;
+  if(p.jumlahLayak !== undefined && p.jumlahLayak !== '' && p.jumlahTidakLayak !== undefined && p.jumlahTidakLayak !== '') return {layak:Number(p.jumlahLayak)||0, tidak:Number(p.jumlahTidakLayak)||0};
+  return p.hasilPemeriksaan === 'Tidak memenuhi syarat' ? {layak:0, tidak:j} : {layak:j, tidak:0};
+};
 
 function renderPemeriksaanTable(list){
   const tbody = document.getElementById('table-pemeriksaan');
@@ -3375,22 +3676,22 @@ function renderPemeriksaanTable(list){
       <td>${pemilik}</td>
       <td>${hewan}</td>
       <td>${suhu}</td>
-      <td>${escapeHtml(p.tujuanPemeriksaan)||'-'}</td>
-      <td>${p.hasilPemeriksaan ? `<b>${escapeHtml(p.hasilPemeriksaan)}</b>` : '-'}${p.nomorDokumen ? `<br><span class="sub-text">No. ${escapeHtml(p.nomorDokumen)}</span>` : ''}</td>
+      <td>${escapeHtml(p.tujuanPemeriksaan)||'-'}${(p.asalHewan || p.tujuanKirim) ? `<br><span class="sub-text">${escapeHtml(p.asalHewan||'...')} → ${escapeHtml(p.tujuanKirim||'...')}</span>` : ''}</td>
+      <td>${p.hasilPemeriksaan ? `<b>${escapeHtml(p.hasilPemeriksaan)}</b>` : '-'}${lama ? '' : (()=>{ const lt = layakTidakLayak(p); return `<br><span class="sub-text">layak ${lt.layak} · tidak layak ${lt.tidak}</span>`; })()}${p.nomorDokumen ? `<br><span class="sub-text">No. ${escapeHtml(p.nomorDokumen)}</span>` : ''}</td>
       <td>${escapeHtml(p.dokterPemeriksa || p.petugasNama)||'-'}<br>${roleBadge(p.petugasRole)}</td>
-      <td>${tombolAksiHtml(p, 'editPemeriksaan')}</td>
+      <td><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">${lama ? '' : `<button class="icon-btn" onclick="cetakSuratPemeriksaan('${p.id}')" title="Cetak SKKH (Surat Keterangan Kesehatan Hewan)">🖨️</button>`}${tombolAksiHtml(p, 'editPemeriksaan')}</div></td>
     </tr>`;
   }).join('');
 }
 document.getElementById('search-pemeriksaan')?.addEventListener('input', (e)=>{
   const q = e.target.value.toLowerCase();
-  renderPemeriksaanTable(pemeriksaanCache.filter(p => [p.namaPeternak, p.desa, p.jenisTernak, p.tujuanPemeriksaan, p.hasilPemeriksaan, p.nomorDokumen, p.namaKegiatan].some(v=>(v||'').toLowerCase().includes(q))));
+  renderPemeriksaanTable(pemeriksaanCache.filter(p => [p.namaPeternak, p.desa, p.jenisTernak, p.tujuanPemeriksaan, p.hasilPemeriksaan, p.nomorDokumen, p.namaKegiatan, p.asalHewan, p.tujuanKirim].some(v=>(v||'').toLowerCase().includes(q))));
 });
 function pemeriksaanFormHtml(p={}){
   return `<div class="form-stack">
     <div class="form-note">Kotak bertanda <span class="req">*</span> wajib diisi.</div>
     <div class="field"><label>Tanggal Pemeriksaan <span class="req">*</span></label>
-      <input type="date" id="f-tglpelayanan" value="${tglInputValue(p.tanggal)}">
+      <input type="date" id="f-tglpelayanan" value="${tglInputValue(p.tanggal)}" oninput="isiBerlakuOtomatis()">
     </div>
     ${ownerFormHtml('', p)}
     <div class="row2">
@@ -3416,8 +3717,33 @@ function pemeriksaanFormHtml(p={}){
       <div class="field"><label>Hasil Pemeriksaan <span class="req">*</span></label>
         <select id="f-hasilP">${opsiSelectHtml(HASIL_PEMERIKSAAN, p.hasilPemeriksaan)}</select>
       </div>
-      <div class="field"><label>Nomor Dokumen</label>
-        <input id="f-nodokP" value="${escapeHtml(p.nomorDokumen)}" placeholder="Nomor surat keterangan (jika ada)">
+      <div class="field"><label>Nomor SKKH</label>
+        <input id="f-nodokP" value="${escapeHtml(p.nomorDokumen)}" placeholder="Contoh: SKKH/DISBUNNAK/AB/524/12/2026/0001">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Jumlah Layak (ekor)</label>
+        <input type="number" id="f-layakP" min="0" value="${escapeHtml(p.jumlahLayak)}" placeholder="Kosong = otomatis dari hasil">
+      </div>
+      <div class="field"><label>Jumlah Tidak Layak (ekor)</label>
+        <input type="number" id="f-tidaklayakP" min="0" value="${escapeHtml(p.jumlahTidakLayak)}" placeholder="Kosong = otomatis dari hasil">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Lokasi Asal Hewan</label>
+        <input id="f-asalP" value="${escapeHtml(p.asalHewan)}" placeholder="Contoh: Gampong Suak Timah, Samatiga">
+      </div>
+      <div class="field"><label>Lokasi Tujuan Pengiriman</label>
+        <input id="f-tujuanKirimP" value="${escapeHtml(p.tujuanKirim)}" placeholder="Contoh: Kota Banda Aceh">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Status Vaksinasi</label>
+        <select id="f-vaksinP">${opsiSelectHtml(STATUS_VAKSIN_PEMERIKSAAN, p.statusVaksinasiHewan)}</select>
+      </div>
+      <div class="field"><label>SKKH Berlaku Sampai</label>
+        <input type="date" id="f-berlakuP" value="${p.berlakuSampai ? tglInputValue(p.berlakuSampai) : ''}" ${p.berlakuSampai ? 'data-manual="1"' : ''} oninput="this.dataset.manual='1'">
+        <div class="hint">Terisi otomatis 7 hari setelah tanggal pemeriksaan; boleh diubah.</div>
       </div>
     </div>
     <div class="field"><label>Dokter Pemeriksa <span class="req">*</span></label>
@@ -3437,12 +3763,26 @@ async function kumpulDataPemeriksaan(){
     const jumlah = Number(gv('f-jumlahP')) || 0;
     if(jumlah < 1) throw new FieldError('f-jumlahP', 'Isi jumlah ekor (minimal 1)');
     const suhuStr = gv('f-suhuP');
+    const hasilP = wajib('f-hasilP', 'Pilih hasil pemeriksaan');
+    const layakStr = gv('f-layakP'), tidakStr = gv('f-tidaklayakP');
+    const bulat = (v)=> Math.max(0, Math.floor(Number(v)||0));
+    let layak, tidak;
+    if(layakStr === '' && tidakStr === ''){ layak = hasilP === 'Tidak memenuhi syarat' ? 0 : jumlah; tidak = jumlah - layak; }
+    else if(layakStr === ''){ tidak = bulat(tidakStr); layak = jumlah - tidak; }
+    else if(tidakStr === ''){ layak = bulat(layakStr); tidak = jumlah - layak; }
+    else { layak = bulat(layakStr); tidak = bulat(tidakStr); }
+    if(layak < 0 || tidak < 0 || layak + tidak !== jumlah) throw new FieldError('f-layakP', 'Jumlah layak + tidak layak harus sama dengan jumlah ekor (' + jumlah + ')');
+    const berlakuStr = gv('f-berlakuP');
+    if(berlakuStr && new Date(berlakuStr) < new Date(tglStr)) throw new FieldError('f-berlakuP', 'Tanggal berlaku tidak boleh sebelum tanggal pemeriksaan');
     const d = {
       jenisLayanan: 'Pemeriksaan Kesehatan', tanggal: new Date(tglStr),
       jenisTernak, jumlahTernak: jumlah, identitasHewan: gv('f-identitasP'),
       suhuTubuh: suhuStr === '' ? '' : Number(suhuStr),
       tujuanPemeriksaan: wajib('f-tujuanP', 'Pilih tujuan pemeriksaan'),
-      hasilPemeriksaan: wajib('f-hasilP', 'Pilih hasil pemeriksaan'),
+      hasilPemeriksaan: hasilP,
+      jumlahLayak: layak, jumlahTidakLayak: tidak,
+      asalHewan: gv('f-asalP'), tujuanKirim: gv('f-tujuanKirimP'), statusVaksinasiHewan: gv('f-vaksinP'),
+      berlakuSampai: berlakuStr ? new Date(berlakuStr) : '',
       nomorDokumen: gv('f-nodokP'),
       dokterPemeriksa: wajib('f-dokterP', 'Isi nama dokter pemeriksa'),
       catatan: gv('f-catatan')
@@ -3487,7 +3827,7 @@ document.getElementById('btn-add-pemeriksaan')?.addEventListener('click', ()=>{
     showToast('Data pemeriksaan tersimpan');
     closeModal();
   });
-  perbaruiSaran('');
+  perbaruiSaran(''); isiBerlakuOtomatis();
 });
 window.editPemeriksaan = function(id){
   const p = pemeriksaanCache.find(x=>x.id===id);
@@ -3503,6 +3843,68 @@ window.editPemeriksaan = function(id){
     closeModal();
   });
   if(!lama) perbaruiSaran('');
+};
+
+/* Cetak SKKH (Surat Keterangan Kesehatan Hewan): satu pemeriksaan = satu surat, format mengikuti contoh form SKKH UPTD */
+window.isiBerlakuOtomatis = function(){
+  const t = gv('f-tglpelayanan'), b = document.getElementById('f-berlakuP');
+  if(!t || !b || b.dataset.manual) return;
+  const d = new Date(t); d.setDate(d.getDate() + 7);
+  b.value = d.toISOString().slice(0,10);
+};
+window.cetakSuratPemeriksaan = function(id){
+  const p = pemeriksaanCache.find(x=>x.id===id);
+  if(!p || p.namaKegiatan){ showToast('SKKH hanya untuk pemeriksaan per pemilik', true); return; }
+  const a = alamatRec(p), lt = layakTidakLayak(p);
+  const dt = (t)=> t ? (t.toDate ? t.toDate() : new Date(t)) : null;
+  const tgl = (t)=> t ? dt(t).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}) : '';
+  const tglMulai = dt(p.tanggal), tglAkhir = dt(p.berlakuSampai);
+  const hari = tglAkhir ? Math.round((new Date(tglAkhir.getFullYear(), tglAkhir.getMonth(), tglAkhir.getDate()) - new Date(tglMulai.getFullYear(), tglMulai.getMonth(), tglMulai.getDate())) / 86400000) : 0;
+  const bln = String(tglMulai.getMonth() + 1).padStart(2, '0');
+  const nomor = p.nomorDokumen || `SKKH/DISBUNNAK/AB/524/${bln}/${tglMulai.getFullYear()}/.......`;
+  const asal = p.asalHewan || `Gampong ${a.desa}, Kec. ${a.kec}`;
+  const tujuan = p.tujuanKirim ? p.tujuanKirim + (p.tujuanPemeriksaan ? ` (${p.tujuanPemeriksaan})` : '') : (p.tujuanPemeriksaan || '-');
+  const tidakMemenuhi = p.hasilPemeriksaan === 'Tidak memenuhi syarat';
+  const hasilTeks = tidakMemenuhi ? '✗ Tidak Memenuhi Syarat Lalu Lintas' : (p.hasilPemeriksaan === 'Sehat dengan catatan' ? '✓ Sehat dengan Catatan, Layak Lalu Lintas' : '✓ Sehat & Layak Lalu Lintas');
+  const warna = tidakMemenuhi ? '#B3453D' : '#1F6B3B';
+  const suhuAda = p.suhuTubuh !== undefined && p.suhuTubuh !== '' && p.suhuTubuh !== null;
+  const catatan = [
+    p.statusVaksinasiHewan ? `Status vaksinasi: ${p.statusVaksinasiHewan.toLowerCase()}` : '',
+    suhuAda ? `suhu rektal ${String(p.suhuTubuh).replace('.', ',')} °C` : '',
+    (lt.tidak > 0 && lt.layak > 0) ? `layak ${lt.layak} ekor, tidak layak ${lt.tidak} ekor` : '',
+    p.identitasHewan ? `identitas hewan: ${p.identitasHewan}` : '',
+    p.catatan || ''
+  ].filter(Boolean).join(', ');
+  const kop = (document.querySelector('#laporan-print-area .laporan-kop')?.outerHTML || '') + '<hr class="laporan-garis">';
+  const dokter = p.dokterPemeriksa || p.petugasNama || '.........................................';
+  const kotak = (lbl, val, lebar, ekstra='')=> `<div style="${lebar ? 'grid-column:1 / -1;' : ''} margin-bottom:10px;"><div style="font-size:11px; color:#666;">${lbl}</div><div style="font-size:13px; font-weight:600; ${ekstra}">${val}</div></div>`;
+  let area = document.getElementById('cetak-filter-area');
+  if(!area){ area = document.createElement('div'); area.id = 'cetak-filter-area'; document.body.appendChild(area); }
+  area.innerHTML = `${kop}
+    <p style="text-align:center; margin:-4px 0 0; font-size:11px; color:#444;">Wilayah Kerja : Kec. Arongan Lambalek, Woyla Barat, Bubon • Provinsi Aceh</p>
+    <h3 style="text-align:center; margin:18px 0 2px; font-size:15px; text-decoration:underline; letter-spacing:.3px;">SURAT KETERANGAN KESEHATAN HEWAN (SKKH)</h3>
+    <p style="text-align:center; margin:0 0 16px; font-size:12.5px; font-family:monospace;">Nomor: ${escapeHtml(nomor)}</p>
+    <p style="font-size:12.5px; line-height:1.6; margin:0 0 10px;">Yang bertanda tangan di bawah ini, Dokter Hewan Berwenang pada UPTD Puskeswan Wilayah II, menjelaskan bahwa telah melakukan pemeriksaan fisik dan klinis veteriner terhadap:</p>
+    <div style="border:1px solid #bbb; border-radius:8px; padding:14px 16px 6px; display:grid; grid-template-columns:1fr 1fr; column-gap:24px;">
+      ${kotak('Nama Pemilik / Pedagang:', escapeHtml(p.namaPeternak || '-'))}
+      ${kotak('Asal Wilayah:', escapeHtml(asal))}
+      ${kotak('Jenis Hewan / Ternak:', escapeHtml(p.jenisTernak || '-'), false, 'color:#1F6B3B;')}
+      ${kotak('Jumlah Ekor:', (Number(p.jumlahTernak)||0) + ' Ekor')}
+      ${kotak('Tujuan Pengiriman / Lalu Lintas:', escapeHtml(tujuan), true)}
+      <div style="grid-column:1 / -1; margin-bottom:10px;"><div style="font-size:11px; color:#666;">Hasil Pemeriksaan Fisik &amp; Suhu:</div><div style="display:inline-block; margin-top:3px; font-size:13px; font-weight:600; color:${warna}; border:1px solid ${warna}; border-radius:6px; padding:3px 12px;">${hasilTeks}</div></div>
+      <div style="grid-column:1 / -1; margin-bottom:10px;"><div style="font-size:11px; color:#666;">Catatan / Rekomendasi Medis:</div><div style="font-size:12.5px; font-style:italic; min-height:18px;">${escapeHtml(catatan || '-')}</div></div>
+    </div>
+    <p style="font-size:12px; line-height:1.6; margin:12px 0 0;">Surat keterangan ini berlaku sejak tanggal <b>${tgl(p.tanggal)}</b> sampai dengan <b>${tglAkhir ? tgl(p.berlakuSampai) : '.............................'}</b>${tglAkhir ? ` (${hari} hari kalender)` : ''} untuk pengeluaran/lalu lintas ternak seluruhnya.</p>
+    <hr style="margin:26px 0 12px; border:0; border-top:1px solid #ccc;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; break-inside:avoid;">
+      <div style="border:1px solid #bbb; border-radius:8px; padding:8px 12px; font-size:10.5px; line-height:1.5; max-width:46%;"><div style="font-family:monospace; font-weight:700;">SIMPUSKESWAN</div><div>Dicetak dari sistem informasi UPTD Puskeswan Wilayah II</div></div>
+      <div style="text-align:center; font-size:12.5px; line-height:1.55;">
+        <div>Dikeluarkan di: Seuneubok Teungoh</div><div>Pada tanggal: ${tgl(p.tanggal)}</div><div style="height:62px;"></div>
+        <div style="font-weight:700; text-decoration:underline;">${escapeHtml(dokter)}</div><div>Dokter Hewan Berwenang</div>
+      </div>
+    </div>`;
+  document.body.classList.add('print-filter');
+  window.print();
 };
 
 function renderDashboardKartu(){
@@ -3560,8 +3962,26 @@ let biosecurityCache = [];
 const JENIS_SURVEILANS = ['Pasif','Aktif'];
 const STATUS_GAMPONG_PHMS = ['Bebas','Suspect 14','Tertular Wabah'];
 const DUGAAN_PENYAKIT = ['PMK','SE','Rabies','LSD','Brucellosis','Anthrax','ND','AI','Fowl Cholera','Lainnya'];
+const JENIS_UJI_LAB = ['Tidak ada','Uji cepat (rapid test)','PCR','ELISA','Uji lainnya'];
+const HASIL_LAB = ['Belum ada hasil','Positif','Negatif','Tidak ada sampel'];
 const KOMPONEN_BIOSECURITY = ['Kebersihan','Disinfeksi','Kontrol Lalu Lintas','Isolasi','Pakan dan Air','Pengelolaan Limbah'];
 const HASIL_PENILAIAN = ['Baik','Cukup','Perlu Perbaikan'];
+// Skor 0-100 dari komponen yang dinilai (Baik=2, Cukup=1, Perlu Perbaikan=0). Kategori: >=75 Baik, >=50 Cukup, selain itu Perlu Perbaikan
+const POIN_BIOSEC = {'Baik':2, 'Cukup':1, 'Perlu Perbaikan':0};
+function hitungSkorBiosecurity(nilai){
+  const isi = Object.values(nilai).filter(v=> v in POIN_BIOSEC);
+  if(!isi.length) return null;
+  const skor = Math.round(100 * isi.reduce((a,v)=> a + POIN_BIOSEC[v], 0) / (2 * isi.length));
+  return {skor, kategori: skor >= 75 ? 'Baik' : (skor >= 50 ? 'Cukup' : 'Perlu Perbaikan'), n: isi.length};
+}
+// Rincian per komponen; data lama (satu komponen per catatan) dibaca dari komponenDinilai + hasilPenilaian
+const nilaiKomponenBiosec = (p)=> p.penilaianKomponen || (KOMPONEN_BIOSECURITY.includes(p.komponenDinilai) ? {[p.komponenDinilai]: p.hasilPenilaian} : {});
+const kunciKandangBiosec = (p)=> [p.kecamatan||'', normTeks(gampongKanon(p.kecamatan, p.desa) || p.desa || ''), normTeks(p.namaKandang || p.namaPeternak || '')].join('|');
+window.hitungSkorFormB = function(){
+  const nilai = {}; KOMPONEN_BIOSECURITY.forEach((k,i)=>{ const v = gv('f-bk'+i); if(v) nilai[k] = v; });
+  const hs = hitungSkorBiosecurity(nilai), el = document.getElementById('biosec-skor');
+  if(el) el.innerHTML = hs ? `Skor sementara: <b>${hs.skor}%</b> — <b>${hs.kategori}</b> (${hs.n} dari ${KOMPONEN_BIOSECURITY.length} komponen dinilai)` : 'Isi penilaian minimal satu komponen.';
+};
 const angka = (id)=> Math.max(0, Math.floor(Number(gv(id)) || 0));
 
 // Samakan ejaan Gampong dengan yang sudah tersimpan (sama seperti form pemilik)
@@ -3611,7 +4031,7 @@ function renderSurveilansTable(list){
       <td>${lokasiSubHtml(p)}</td>
       <td>${escapeHtml(p.jenisSurveilans)||'-'}</td>
       <td><b>${escapeHtml(p.dugaanPenyakit)||'-'}</b></td>
-      <td>${escapeHtml(p.jenisTernak)||'-'}<br><span class="sub-text">berisiko ${Number(p.populasi)||0} · kasus ${Number(p.jumlahKasus)||0} · mati ${Number(p.jumlahMati)||0}</span></td>
+      <td>${escapeHtml(p.jenisTernak)||'-'}<br><span class="sub-text">berisiko ${Number(p.populasi)||0} · kasus ${Number(p.jumlahKasus)||0} · mati ${Number(p.jumlahMati)||0}</span>${(p.jumlahSembuh||p.jumlahPotongPaksa) ? `<br><span class="sub-text">sembuh ${Number(p.jumlahSembuh)||0} · dipotong paksa ${Number(p.jumlahPotongPaksa)||0}</span>` : ''}${(p.hasilLab && p.hasilLab !== 'Belum ada hasil') ? `<br><span class="sub-text">Lab: <b>${escapeHtml(p.hasilLab)}</b>${p.jenisUji && p.jenisUji !== 'Tidak ada' ? ' (' + escapeHtml(p.jenisUji) + ')' : ''}</span>` : ''}</td>
       <td>${p.statusGampongPHMS ? `<span class="tag ${p.statusGampongPHMS==='Bebas' ? 'tag-bebas' : (p.statusGampongPHMS==='Suspect 14' ? 'tag-suspect' : 'tag-tertular')}">${escapeHtml(p.statusGampongPHMS)}</span>` : '-'}</td>
       <td>${escapeHtml(p.petugasNama)||'-'}<br>${roleBadge(p.petugasRole)}</td>
       <td>${tombolAksiHtml(p, 'editSurveilans')}</td>
@@ -3619,7 +4039,7 @@ function renderSurveilansTable(list){
 }
 document.getElementById('search-surveilans')?.addEventListener('input', (e)=>{
   const q = e.target.value.toLowerCase();
-  renderSurveilansTable(surveilansCache.filter(p => [p.desa, p.kecamatan, p.lokasi, p.dugaanPenyakit, p.jenisSurveilans, p.statusGampongPHMS, p.namaPeternak].some(v=>(v||'').toLowerCase().includes(q))));
+  renderSurveilansTable(surveilansCache.filter(p => [p.desa, p.kecamatan, p.lokasi, p.dugaanPenyakit, p.jenisSurveilans, p.statusGampongPHMS, p.namaPeternak, p.hasilLab].some(v=>(v||'').toLowerCase().includes(q))));
 });
 function surveilansFormHtml(p={}){
   return `<div class="form-stack">
@@ -3652,8 +4072,25 @@ function surveilansFormHtml(p={}){
       <div class="field"><label>Jumlah Kasus</label><input type="number" id="f-kasusS" min="0" value="${escapeHtml(p.jumlahKasus)}" placeholder="0"></div>
       <div class="field"><label>Jumlah Mati</label><input type="number" id="f-matiS" min="0" value="${escapeHtml(p.jumlahMati)}" placeholder="0"></div>
     </div>
+    <div class="row3">
+      <div class="field"><label>Jumlah Sembuh</label><input type="number" id="f-sembuhS" min="0" value="${escapeHtml(p.jumlahSembuh)}" placeholder="0"></div>
+      <div class="field"><label>Dipotong Paksa</label><input type="number" id="f-potongS" min="0" value="${escapeHtml(p.jumlahPotongPaksa)}" placeholder="0"></div>
+      <div class="field"><label>Jumlah Sampel</label><input type="number" id="f-jmlsampelS" min="0" value="${escapeHtml(p.jumlahSampel)}" placeholder="0"></div>
+    </div>
+    <div class="field"><label>Tanggal Mulai Sakit</label>
+      <input type="date" id="f-onsetS" value="${p.tanggalMulaiSakit ? tglInputValue(p.tanggalMulaiSakit) : ''}">
+      <div class="hint">Tanggal kasus pertama tampak sakit (bila diketahui). Tidak boleh setelah tanggal pengamatan.</div>
+    </div>
     <div class="field"><label>Sampel/Spesimen</label>
       <input id="f-sampelS" value="${escapeHtml(p.sampel)}" placeholder="Contoh: swab trakea, serum, tidak ada">
+    </div>
+    <div class="row2">
+      <div class="field"><label>Jenis Uji Laboratorium</label>
+        <select id="f-ujiS">${opsiSelectHtml(JENIS_UJI_LAB, p.jenisUji)}</select>
+      </div>
+      <div class="field"><label>Hasil Laboratorium</label>
+        <select id="f-hasillabS">${opsiSelectHtml(HASIL_LAB, p.hasilLab)}</select>
+      </div>
     </div>
     <div class="field"><label>Hasil/Tindak Lanjut</label>
       <textarea id="f-tindakS" rows="3" placeholder="Contoh: desinfeksi kandang, pengawasan lalu lintas unggas">${escapeHtml(p.tindakLanjut)}</textarea>
@@ -3668,13 +4105,19 @@ function kumpulDataSurveilans(){
     const jenisSurveilans = wajib('f-jenisS', 'Pilih jenis surveilans (Pasif/Aktif)');
     const lokasi = bacaLokasi('S');
     const statusGampongPHMS = wajib('f-statusS', 'Pilih status Gampong PHMS');
+    const kasusN = angka('f-kasusS'), matiN = angka('f-matiS'), sembuhN = angka('f-sembuhS'), potongN = angka('f-potongS');
+    if(kasusN > 0 && matiN + sembuhN + potongN > kasusN) throw new FieldError('f-sembuhS', `Jumlah mati + sembuh + dipotong paksa (${matiN + sembuhN + potongN}) tidak boleh melebihi jumlah kasus (${kasusN})`);
+    const onsetStr = gv('f-onsetS');
+    if(onsetStr && new Date(onsetStr) > new Date(tglStr)) throw new FieldError('f-onsetS', 'Tanggal mulai sakit tidak boleh setelah tanggal pengamatan');
     const d = {
       jenisLayanan: 'Surveilans', tanggal: new Date(tglStr), jenisSurveilans, ...lokasi, statusGampongPHMS,
       lokasi: gv('f-lokasiS'), namaPeternak: gv('f-namaS'),
       jenisTernak: wajib('f-spesiesS', 'Pilih jenis hewan'),
       dugaanPenyakit: wajib('f-dugaanS', 'Pilih dugaan penyakit'),
       populasi: angka('f-populasiS'), jumlahKasus: angka('f-kasusS'), jumlahMati: angka('f-matiS'),
-      sampel: gv('f-sampelS'), tindakLanjut: gv('f-tindakS')
+      sampel: gv('f-sampelS'), tindakLanjut: gv('f-tindakS'),
+      jumlahSembuh: sembuhN, jumlahPotongPaksa: potongN, jumlahSampel: angka('f-jmlsampelS'),
+      tanggalMulaiSakit: onsetStr ? new Date(onsetStr) : '', jenisUji: gv('f-ujiS'), hasilLab: gv('f-hasillabS')
     };
     d.jumlahTernak = d.jumlahKasus;
     d.jenisPenyakit = d.dugaanPenyakit;
@@ -3713,7 +4156,26 @@ window.editSurveilans = function(id){
 };
 
 /* ---------- BIOSECURITY (penilaian penerapan biosecurity) ---------- */
+function renderBiosecurityPantau(){
+  const el = document.getElementById('biosec-pantau');
+  if(!el) return;
+  const ms = (p)=> (p.tanggal?.toDate ? p.tanggal.toDate() : new Date(p.tanggal)).getTime();
+  const terakhir = {};
+  biosecurityCache.slice().sort((x,y)=> ms(x)-ms(y)).forEach(p=>{ terakhir[kunciKandangBiosec(p)] = p; });
+  const perlu = Object.values(terakhir).filter(p=> p.hasilPenilaian === 'Perlu Perbaikan').sort((x,y)=> ms(x)-ms(y));
+  if(!perlu.length){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  const hariIni = new Date(); hariIni.setHours(0,0,0,0);
+  const item = perlu.map(p=>{
+    const ulang = p.kunjunganUlang ? (p.kunjunganUlang.toDate ? p.kunjunganUlang.toDate() : new Date(p.kunjunganUlang)) : null;
+    const a = alamatRec(p);
+    return `<li style="margin:3px 0;"><b>${escapeHtml(p.namaKandang || p.namaPeternak || '-')}</b> — ${escapeHtml(a.desa)}, ${escapeHtml(a.kec)} · dinilai ${fmtDate(p.tanggal)}`
+      + (ulang ? ` · jadwal ulang ${fmtDate(ulang)}${ulang < hariIni ? ' <b style="color:var(--danger);">(terlewat)</b>' : ''}` : ' · <i>belum ada jadwal ulang</i>') + '</li>';
+  }).join('');
+  el.style.display = 'block';
+  el.innerHTML = `<div style="background:var(--danger-light); border:1px solid var(--danger); border-radius:10px; padding:10px 14px; font-size:13px;">⚠️ <b>${perlu.length} kandang perlu kunjungan ulang</b> (penilaian terakhirnya "Perlu Perbaikan"; hilang otomatis setelah dinilai ulang dengan hasil lebih baik)<ul style="margin:6px 0 0 18px; padding:0;">${item}</ul></div>`;
+}
 function renderBiosecurityTable(list){
+  renderBiosecurityPantau();
   const tbody = document.getElementById('table-biosecurity');
   if(!tbody) return;
   if(list.length===0){ tbody.innerHTML = '<tr><td class="empty-row" colspan="7">Belum ada data biosecurity. Klik "+ Catat Biosecurity" untuk mulai.</td></tr>'; return; }
@@ -3721,9 +4183,9 @@ function renderBiosecurityTable(list){
     <tr>
       <td>${fmtDate(p.tanggal)}</td>
       <td>${lokasiSubHtml({kecamatan:p.kecamatan, desa:p.desa, lokasi:p.namaKandang})}${p.namaPeternak ? `<br><span class="sub-text">Pemilik: ${escapeHtml(p.namaPeternak)}</span>` : ''}</td>
-      <td><b>${escapeHtml(p.komponenDinilai)||'-'}</b></td>
+      <td><b>${escapeHtml(p.komponenDinilai)||'-'}</b>${(()=>{ const bad = Object.entries(nilaiKomponenBiosec(p)).filter(([k,v])=>v==='Perlu Perbaikan').map(([k])=>k); return bad.length ? `<br><span class="sub-text">Perlu perbaikan: ${escapeHtml(bad.join(', '))}</span>` : ''; })()}</td>
       <td>${p.hasilPenilaian ? `<span class="tag ${p.hasilPenilaian==='Baik' ? 'tag-bebas' : (p.hasilPenilaian==='Cukup' ? 'tag-cukup' : 'tag-tertular')}">${escapeHtml(p.hasilPenilaian)}</span>` : '-'}</td>
-      <td>${escapeHtml(p.tindakanPembinaan)||'-'}</td>
+      <td>${escapeHtml(p.tindakanPembinaan)||'-'}${p.kunjunganUlang ? `<br><span class="sub-text">Kunjungan ulang: ${fmtDate(p.kunjunganUlang)}</span>` : ''}</td>
       <td>${escapeHtml(p.petugasNama)||'-'}<br>${roleBadge(p.petugasRole)}</td>
       <td>${tombolAksiHtml(p, 'editBiosecurity')}</td>
     </tr>`).join('');
@@ -3743,16 +4205,18 @@ function biosecurityFormHtml(p={}){
       <input id="f-kandangB" value="${escapeHtml(p.namaKandang)}" placeholder="Nama peternakan/kandang">
     </div>
     ${namaPemilikBebasHtml('B', 'f-pemilikB', 'Nama Pemilik <span class="req">*</span>', p.namaPeternak, 'Wajib diisi — ketik atau pilih nama')}
-    <div class="row2">
-      <div class="field"><label>Komponen Dinilai <span class="req">*</span></label>
-        <select id="f-komponenB">${opsiSelectHtml(KOMPONEN_BIOSECURITY, p.komponenDinilai)}</select>
+    <div class="field"><label>Daftar Periksa Biosecurity <span class="req">*</span></label>
+      <div style="display:grid; gap:8px;">
+        ${(()=>{ const nilai = nilaiKomponenBiosec(p); return KOMPONEN_BIOSECURITY.map((k,i)=>`<div style="display:flex; gap:10px; align-items:center; justify-content:space-between;"><span style="font-size:13.5px;">${escapeHtml(k)}</span><select id="f-bk${i}" onchange="hitungSkorFormB()" style="max-width:190px;">${opsiSelectHtml(HASIL_PENILAIAN, nilai[k])}</select></div>`).join(''); })()}
       </div>
-      <div class="field"><label>Hasil Penilaian <span class="req">*</span></label>
-        <select id="f-hasilB">${opsiSelectHtml(HASIL_PENILAIAN, p.hasilPenilaian)}</select>
-      </div>
+      <div class="hint" id="biosec-skor">Isi penilaian minimal satu komponen.</div>
     </div>
     <div class="field"><label>Tindakan Pembinaan</label>
       <textarea id="f-tindakB" rows="3" placeholder="Contoh: harus melakukan perbaikan sistem pengelolaan kandang, menutup pagar kandang, desinfeksi rutin">${escapeHtml(p.tindakanPembinaan)}</textarea>
+    </div>
+    <div class="field"><label>Jadwal Kunjungan Ulang</label>
+      <input type="date" id="f-ulangB" value="${p.kunjunganUlang ? tglInputValue(p.kunjunganUlang) : ''}">
+      <div class="hint">Isi bila hasil penilaian "Perlu Perbaikan"; pengingat tampil di halaman Biosecurity.</div>
     </div>
     ${petugasFieldHtml(p)}
     <div class="field"><label>Catatan</label>
@@ -3765,12 +4229,19 @@ function kumpulDataBiosecurity(){
     bersihkanError();
     const tglStr = wajib('f-tglB', 'Isi tanggal kunjungan');
     const lokasi = bacaLokasi('B');
+    const nilai = {}; KOMPONEN_BIOSECURITY.forEach((k,i)=>{ const v = gv('f-bk'+i); if(v) nilai[k] = v; });
+    const hs = hitungSkorBiosecurity(nilai);
+    if(!hs) throw new FieldError('f-bk0', 'Isi penilaian minimal satu komponen');
+    const ulangStr = gv('f-ulangB');
+    if(ulangStr && new Date(ulangStr) < new Date(tglStr)) throw new FieldError('f-ulangB', 'Jadwal kunjungan ulang tidak boleh sebelum tanggal kunjungan');
     const d = {
       jenisLayanan: 'Biosecurity', tanggal: new Date(tglStr), ...lokasi,
       namaKandang: gv('f-kandangB'),
       namaPeternak: wajib('f-pemilikB', 'Isi nama pemilik'),
-      komponenDinilai: wajib('f-komponenB', 'Pilih komponen yang dinilai'),
-      hasilPenilaian: wajib('f-hasilB', 'Pilih hasil penilaian'),
+      penilaianKomponen: nilai, skorBiosecurity: hs.skor,
+      komponenDinilai: `${hs.n} komponen (skor ${hs.skor}%)`,
+      hasilPenilaian: hs.kategori,
+      kunjunganUlang: ulangStr ? new Date(ulangStr) : '',
       tindakanPembinaan: gv('f-tindakB'), catatan: gv('f-catatan')
     };
     return d;
@@ -3788,7 +4259,7 @@ document.getElementById('btn-add-biosecurity')?.addEventListener('click', ()=>{
     showToast('Data biosecurity tersimpan');
     closeModal();
   });
-  perbaruiSaran('B');
+  perbaruiSaran('B'); hitungSkorFormB();
 });
 window.editBiosecurity = function(id){
   const p = biosecurityCache.find(x=>x.id===id);
@@ -3802,7 +4273,7 @@ window.editBiosecurity = function(id){
     showToast('Data biosecurity diperbarui');
     closeModal();
   });
-  perbaruiSaran('B');
+  perbaruiSaran('B'); hitungSkorFormB();
 };
 
 /* =========================================================
@@ -3822,76 +4293,150 @@ const tabelRekapHtml = (kepala, baris, total)=> `
 const alamatRec = (p)=> ({ kec: p.kecamatan || ownerPrefill(p).kecamatan || '-', desa: gampongKanon(p.kecamatan || ownerPrefill(p).kecamatan, p.desa || ownerPrefill(p).desa) || '-' });
 const jumlahkan = (arr, f)=> arr.reduce((a,x)=>a+(Number(f(x))||0), 0);
 
+// Pengelompokan pemeriksaan kesehatan hewan (jumlah pemeriksaan, hewan, layak, tidak layak) menurut kunci tertentu
+function agrPemeriksaan(baru, kunci){
+  const m = {};
+  baru.forEach(p=>{ const k = kunci(p) || 'Lainnya'; const r = m[k] || (m[k] = {n:0, ekor:0, layak:0, tidak:0}); const lt = layakTidakLayak(p); r.n++; r.ekor += Number(p.jumlahTernak)||0; r.layak += lt.layak; r.tidak += lt.tidak; });
+  return Object.entries(m).sort((a,b)=> b[1].ekor - a[1].ekor);
+}
+// Ringkasan surveilans per dugaan penyakit dan per Gampong (dipakai Laporan dan Rekap Tahunan)
+function modelRekapSurveilans(data){
+  const num = (x)=> Number(x)||0;
+  const ms = (p)=> (p.tanggal?.toDate ? p.tanggal.toDate() : new Date(p.tanggal)).getTime();
+  const pen = {}, gam = {}, tot = {n:0,kasus:0,mati:0,sembuh:0,potong:0,sampel:0,positif:0};
+  data.slice().sort((a,b)=> ms(a)-ms(b)).forEach(p=>{
+    const k = p.dugaanPenyakit || 'Lainnya';
+    const r = pen[k] || (pen[k] = {n:0,kasus:0,mati:0,sembuh:0,potong:0,sampel:0,positif:0});
+    const a = alamatRec(p), gk = `${a.desa} (${a.kec})`;
+    const g = gam[gk] || (gam[gk] = {n:0,kasus:0,mati:0,sembuh:0,potong:0,status:''});
+    const pos = p.hasilLab === 'Positif' ? 1 : 0;
+    [r,tot].forEach(x=>{ x.n++; x.kasus += num(p.jumlahKasus); x.mati += num(p.jumlahMati); x.sembuh += num(p.jumlahSembuh); x.potong += num(p.jumlahPotongPaksa); x.sampel += num(p.jumlahSampel); x.positif += pos; });
+    g.n++; g.kasus += num(p.jumlahKasus); g.mati += num(p.jumlahMati); g.sembuh += num(p.jumlahSembuh); g.potong += num(p.jumlahPotongPaksa);
+    if(p.statusGampongPHMS) g.status = p.statusGampongPHMS;
+  });
+  const urut = (o)=> Object.entries(o).sort((a,b)=> b[1].kasus - a[1].kasus || b[1].n - a[1].n);
+  return {pen: urut(pen), gam: urut(gam), tot};
+}
+// Ringkasan biosecurity per Gampong dan per komponen (dipakai Laporan dan Rekap Tahunan)
+function modelRekapBiosecurity(data){
+  const gam = {}, kompn = {}, tot = {n:0, kandang:new Set(), baik:0, cukup:0, perlu:0, skorJ:0, skorN:0};
+  KOMPONEN_BIOSECURITY.forEach(k=>{ kompn[k] = {baik:0, cukup:0, perlu:0}; });
+  data.forEach(p=>{
+    const a = alamatRec(p), gk = `${a.desa} (${a.kec})`;
+    const g = gam[gk] || (gam[gk] = {n:0, kandang:new Set(), baik:0, cukup:0, perlu:0, skorJ:0, skorN:0});
+    const kun = kunciKandangBiosec(p);
+    const fld = p.hasilPenilaian === 'Baik' ? 'baik' : (p.hasilPenilaian === 'Cukup' ? 'cukup' : (p.hasilPenilaian === 'Perlu Perbaikan' ? 'perlu' : ''));
+    [g, tot].forEach(x=>{ x.n++; x.kandang.add(kun); if(fld) x[fld]++; if(typeof p.skorBiosecurity === 'number'){ x.skorJ += p.skorBiosecurity; x.skorN++; } });
+    Object.entries(nilaiKomponenBiosec(p)).forEach(([k,v])=>{
+      const c = kompn[k]; if(!c) return;
+      if(v === 'Baik') c.baik++; else if(v === 'Cukup') c.cukup++; else if(v === 'Perlu Perbaikan') c.perlu++;
+    });
+  });
+  return {gam: Object.entries(gam).sort((x,y)=> y[1].n - x[1].n), komp: Object.entries(kompn), tot};
+}
+// Tiga kolom ringkas konsultasi, diambil dari isian khusus tiap jenis konsultasi
+function ringkasKolomKonsultasi(p){
+  const d = p.detailKonsultasi || {};
+  const ambil = (...kunci)=> kunci.map(k=> (d[k] ?? '').toString().trim()).filter(Boolean).join('; ');
+  return {
+    keluhan: ambil('keluhanUtama','gejalaKlinis','tujuanKonsultasi','keluhanReproduksi','jenisPakan'),
+    saran: ambil('saranKesehatan','saranJadwal','saranPerbaikan'),
+    tindak: ambil('tindakLanjut','tindakanLanjutan')
+  };
+}
+// Ringkasan konsultasi per jenis dan per Gampong (dipakai Laporan dan Rekap Tahunan)
+function modelRekapKonsultasi(data){
+  const jenis = {}, gam = {}, semua = new Set(), tlSemua = new Set(); let totEkor = 0;
+  data.forEach(p=>{
+    const id = p.entriId || p.id, ek = Number(p.jumlahTernak)||0, tl = !!ringkasKolomKonsultasi(p).tindak;
+    const a = alamatRec(p), gk = `${a.desa} (${a.kec})`;
+    [[jenis, p.jenisPenyakit || 'Lainnya'], [gam, gk]].forEach(([o,k])=>{
+      const r = o[k] || (o[k] = {entri:new Set(), ekor:0, tl:new Set()});
+      r.entri.add(id); r.ekor += ek; if(tl) r.tl.add(id);
+    });
+    semua.add(id); totEkor += ek; if(tl) tlSemua.add(id);
+  });
+  const urut = (o)=> Object.entries(o).sort((x,y)=> y[1].entri.size - x[1].entri.size);
+  return {jenis: urut(jenis), gam: urut(gam), totEntri: semua.size, totEkor, totTL: tlSemua.size};
+}
 const LAPORAN_LAIN = {
   konsultasi: {
     judul: 'Laporan Kegiatan Konsultasi UPTD Puskeswan Wilayah II',
     sumber: ()=> konsultasiCache,
     susun(data){
-      const rk = {};
-      data.forEach(p=>{ const k = p.jenisPenyakit || 'Lainnya'; const r = rk[k] || (rk[k] = {entri:new Set(), ekor:0}); r.entri.add(p.entriId || p.id); r.ekor += Number(p.jumlahTernak)||0; });
-      const baris = Object.entries(rk).sort((a,b)=>b[1].entri.size - a[1].entri.size).map(([k,r])=>[k, r.entri.size, r.ekor+' ekor']);
-      const totalEntri = new Set(data.map(p=>p.entriId || p.id)).size;
+      const m = modelRekapKonsultasi(data);
       return {
-        rekap: tabelRekapHtml(['No','Jenis Konsultasi','Jumlah Konsultasi','Jumlah Hewan'], baris, ['JUMLAH', totalEntri, jumlahkan(data,p=>p.jumlahTernak)+' ekor']),
-        head: '<tr><th>No</th><th>Tanggal</th><th>Kecamatan</th><th>Gampong</th><th>Pemilik</th><th>ID Tag</th><th>Jenis Konsultasi</th><th>Hewan</th><th>Rincian Konsultasi</th><th>Petugas</th></tr>',
-        rows: data.map((p,i)=>{ const a = alamatRec(p); return `<tr><td>${i+1}</td><td>${fmtDate(p.tanggal)}</td><td>${escapeHtml(a.kec)}</td><td>${escapeHtml(a.desa)}</td><td>${escapeHtml(p.namaPeternak)||'-'}</td><td>${escapeHtml(idTagRec(p))}</td><td>${escapeHtml(p.jenisPenyakit)||'-'}</td><td>${escapeHtml((p.jenisTernak||'-')+' ('+fmtEkorSexDlmKurung(p)+')')}</td><td style="text-align:left;">${escapeHtml(p.hasilKonsultasi||'-').replace(/\n/g,'<br>')}</td><td>${escapeHtml(p.petugasNama)||'-'}</td></tr>`; }),
-        excel: data.map((p,i)=>{ const a = alamatRec(p); return {No:i+1, Tanggal:fmtDate(p.tanggal), Kecamatan:a.kec, Gampong:a.desa, Pemilik:p.namaPeternak||'-', 'ID Tag':idTagRec(p), 'Jenis Konsultasi':p.jenisPenyakit||'-', 'Jenis Hewan':p.jenisTernak||'-', 'Jumlah Ekor':p.jumlahTernak||0, '♂ Jantan':p.jantan||0, '♀ Betina':p.betina||0, 'Rincian Konsultasi':(p.hasilKonsultasi||'-').replace(/\n/g,'; '), 'Status PHMS':p.statusPHMS&&p.statusPHMS!=='Tidak'?p.statusPHMS+' '+(p.penyakitPHMS||''):'-', Petugas:p.petugasNama||'-', Catatan:p.catatan||''}; })
+        rekap: tabelRekapHtml(['No','Jenis Konsultasi','Jumlah Konsultasi','Jumlah Hewan','Perlu Tindak Lanjut'], m.jenis.map(([k,r])=>[k, r.entri.size, r.ekor+' ekor', r.tl.size]), ['JUMLAH', m.totEntri, m.totEkor+' ekor', m.totTL])
+          + (data.length ? `<p style="font-weight:600; margin:12px 0 4px;">Per Gampong</p>` + tabelRekapHtml(['No','Gampong (Kecamatan)','Jumlah Konsultasi','Jumlah Hewan','Perlu Tindak Lanjut'], m.gam.map(([k,r])=>[k, r.entri.size, r.ekor+' ekor', r.tl.size]), ['JUMLAH', m.totEntri, m.totEkor+' ekor', m.totTL]) : ''),
+        head: '<tr><th>No</th><th>Tanggal</th><th>Kecamatan</th><th>Gampong</th><th>Pemilik</th><th>ID Tag</th><th>Jenis Konsultasi</th><th>Hewan</th><th>Keluhan / Gejala</th><th>Saran</th><th>Tindak Lanjut</th><th>Petugas</th></tr>',
+        rows: data.map((p,i)=>{ const a = alamatRec(p), k = ringkasKolomKonsultasi(p); const sel = (t)=> `<td style="text-align:left;">${escapeHtml(t||'-')}</td>`; return `<tr><td>${i+1}</td><td>${fmtDate(p.tanggal)}</td><td>${escapeHtml(a.kec)}</td><td>${escapeHtml(a.desa)}</td><td>${escapeHtml(p.namaPeternak)||'-'}</td><td>${escapeHtml(idTagRec(p))}</td><td>${escapeHtml(p.jenisPenyakit)||'-'}</td><td>${escapeHtml((p.jenisTernak||'-')+' ('+fmtEkorSexDlmKurung(p)+')')}</td>${sel(k.keluhan)}${sel(k.saran)}${sel(k.tindak)}<td>${escapeHtml(p.petugasNama)||'-'}</td></tr>`; }),
+        excel: data.map((p,i)=>{ const a = alamatRec(p), k = ringkasKolomKonsultasi(p); return {No:i+1, Tanggal:fmtDate(p.tanggal), Kecamatan:a.kec, Gampong:a.desa, Pemilik:p.namaPeternak||'-', 'ID Tag':idTagRec(p), 'Jenis Konsultasi':p.jenisPenyakit||'-', 'Jenis Hewan':p.jenisTernak||'-', 'Jumlah Ekor':p.jumlahTernak||0, '♂ Jantan':p.jantan||0, '♀ Betina':p.betina||0, 'Keluhan / Gejala':k.keluhan||'-', 'Saran':k.saran||'-', 'Tindak Lanjut':k.tindak||'-', 'Rincian Konsultasi':(p.hasilKonsultasi||'-').replace(/\n/g,'; '), 'Status PHMS':p.statusPHMS&&p.statusPHMS!=='Tidak'?p.statusPHMS+' '+(p.penyakitPHMS||''):'-', Petugas:p.petugasNama||'-', Catatan:p.catatan||''}; })
       };
     }
   },
   pemeriksaan: {
     judul: 'Laporan Pemeriksaan Kesehatan Hewan',
-    tanpaRekap: true,
     sumber: ()=> pemeriksaanCache,
     susun(data){
-      const kol = ['Tanggal Pemeriksaan','Kecamatan','Gampong/Desa','Nama Pemilik','Jenis Hewan','Identitas/Tag Hewan','Jumlah Ekor','Suhu Tubuh (°C)','Tujuan Pemeriksaan','Hasil Pemeriksaan','Nomor Dokumen','Dokter Pemeriksa','Catatan'];
+      const kol = ['Tanggal Pemeriksaan','Kecamatan','Gampong/Desa','Nama Pemilik','Jenis Hewan','Identitas/Tag Hewan','Jumlah Ekor','Layak','Tidak Layak','Suhu Tubuh (°C)','Tujuan Pemeriksaan','Lokasi Asal','Lokasi Tujuan','Status Vaksinasi','Hasil Pemeriksaan','Nomor Dokumen','Berlaku Sampai','Dokter Pemeriksa','Catatan'];
       const nilai = (p)=>{
-        const a = alamatRec(p), lama = !!p.namaKegiatan;
+        const a = alamatRec(p), lama = !!p.namaKegiatan, lt = layakTidakLayak(p);
         const link = /^https?:\/\//i.test(p.linkLaporanPdf||'') ? p.linkLaporanPdf : '';
         return [fmtDate(p.tanggal), lama ? (p.kecamatanKegiatan||'-') : a.kec, lama ? '-' : a.desa, lama ? p.namaKegiatan : (p.namaPeternak||'-'),
-          lama ? '-' : (p.jenisTernak||'-'), p.identitasHewan||'-', lama ? '-' : (Number(p.jumlahTernak)||0),
+          lama ? '-' : (p.jenisTernak||'-'), p.identitasHewan||'-', lama ? '-' : (Number(p.jumlahTernak)||0), lama ? '-' : lt.layak, lama ? '-' : lt.tidak,
           (p.suhuTubuh===undefined||p.suhuTubuh===''||p.suhuTubuh===null) ? '-' : p.suhuTubuh,
-          p.tujuanPemeriksaan||'-', p.hasilPemeriksaan||'-', p.nomorDokumen||'-', p.dokterPemeriksa||p.petugasNama||'-',
+          p.tujuanPemeriksaan||'-', p.asalHewan||'-', p.tujuanKirim||'-', p.statusVaksinasiHewan||'-', p.hasilPemeriksaan||'-', p.nomorDokumen||'-',
+          p.berlakuSampai ? fmtDate(p.berlakuSampai) : '-', p.dokterPemeriksa||p.petugasNama||'-',
           [p.catatan, link].filter(Boolean).join(' ') || '-'];
       };
+      const baru = data.filter(p=> !p.namaKegiatan);
+      const agr = (kunci)=> agrPemeriksaan(baru, kunci);
+      const tot = (e)=> ['JUMLAH', e.reduce((a,x)=>a+x[1].n,0), e.reduce((a,x)=>a+x[1].ekor,0)+' ekor', e.reduce((a,x)=>a+x[1].layak,0), e.reduce((a,x)=>a+x[1].tidak,0)];
+      const tabel = (judul, e)=> `<p style="font-weight:600; margin:10px 0 4px;">${judul}</p>` + tabelRekapHtml(['No', judul.replace('Per ',''), 'Jumlah Pemeriksaan','Jumlah Hewan','Layak','Tidak Layak'], e.map(([k,r])=>[k, r.n, r.ekor+' ekor', r.layak, r.tidak]), tot(e));
+      const eTujuan = agr(p=>p.tujuanPemeriksaan), eHewan = agr(p=>p.jenisTernak);
+      const lamaN = data.length - baru.length;
       return {
-        rekap: '',
-        head: `<tr>${kol.map(k=>`<th>${k}</th>`).join('')}</tr>`,
-        rows: data.map(p=>`<tr>${nilai(p).map(v=>`<td>${escapeHtml(v)}</td>`).join('')}</tr>`),
-        excel: data.map(p=>{ const v = nilai(p); const o = {}; kol.forEach((k,i)=>{ o[k] = v[i]; }); return o; })
+        rekap: baru.length ? tabel('Per Tujuan Pemeriksaan', eTujuan) + tabel('Per Jenis Hewan', eHewan) + (lamaN ? `<p class="sub-text" style="margin-top:6px;">Catatan lama (kegiatan dengan lampiran PDF) sebanyak ${lamaN} data tidak ikut dihitung dalam rekap.</p>` : '') : '',
+        head: `<tr><th>No</th>${kol.map(k=>`<th>${k}</th>`).join('')}</tr>`,
+        rows: data.map((p,i)=>`<tr><td>${i+1}</td>${nilai(p).map(v=>`<td>${escapeHtml(v)}</td>`).join('')}</tr>`),
+        excel: data.map((p,i)=>{ const v = nilai(p); const o = {No:i+1}; kol.forEach((k,x)=>{ o[k] = v[x]; }); return o; })
       };
     }
   },
   surveilans: {
     judul: 'Laporan Surveilans Epidemiologi',
-    tanpaRekap: true,
     sumber: ()=> surveilansCache,
     susun(data){
-      const kol = ['Tanggal Pengamatan','Jenis Surveilans','Kecamatan','Gampong/Desa','Status Gampong PHMS','Lokasi Pengamatan','Nama Pemilik/Responden','Jenis Hewan','Dugaan Penyakit','Populasi Berisiko','Jumlah Kasus','Jumlah Mati','Sampel Spesimen','Hasil/Tindak Lanjut','Petugas'];
+      const kol = ['Tanggal Pengamatan','Tanggal Mulai Sakit','Jenis Surveilans','Kecamatan','Gampong/Desa','Status Gampong PHMS','Lokasi Pengamatan','Nama Pemilik/Responden','Jenis Hewan','Dugaan Penyakit','Populasi Berisiko','Jumlah Kasus','Jumlah Mati','Jumlah Sembuh','Dipotong Paksa','Sampel Spesimen','Jumlah Sampel','Jenis Uji','Hasil Lab','Hasil/Tindak Lanjut','Petugas'];
       const nilai = (p)=>{ const a = alamatRec(p);
-        return [fmtDate(p.tanggal), p.jenisSurveilans||'-', a.kec, a.desa, p.statusGampongPHMS||'-', p.lokasi||'-', p.namaPeternak||'-', p.jenisTernak||'-', p.dugaanPenyakit||'-',
-          Number(p.populasi)||0, Number(p.jumlahKasus)||0, Number(p.jumlahMati)||0, p.sampel||'-', p.tindakLanjut||'-', p.petugasNama||'-']; };
+        return [fmtDate(p.tanggal), p.tanggalMulaiSakit ? fmtDate(p.tanggalMulaiSakit) : '-', p.jenisSurveilans||'-', a.kec, a.desa, p.statusGampongPHMS||'-', p.lokasi||'-', p.namaPeternak||'-', p.jenisTernak||'-', p.dugaanPenyakit||'-',
+          Number(p.populasi)||0, Number(p.jumlahKasus)||0, Number(p.jumlahMati)||0, Number(p.jumlahSembuh)||0, Number(p.jumlahPotongPaksa)||0, p.sampel||'-', Number(p.jumlahSampel)||0, p.jenisUji||'-', p.hasilLab||'-', p.tindakLanjut||'-', p.petugasNama||'-']; };
+      const m = modelRekapSurveilans(data);
+      const tp = ['JUMLAH', m.tot.n, m.tot.kasus, m.tot.mati, m.tot.sembuh, m.tot.potong, m.tot.sampel, m.tot.positif];
       return {
-        rekap: '',
-        head: `<tr>${kol.map(k=>`<th>${k}</th>`).join('')}</tr>`,
-        rows: data.map(p=>`<tr>${nilai(p).map(v=>`<td>${escapeHtml(v)}</td>`).join('')}</tr>`),
-        excel: data.map(p=>{ const v = nilai(p); const o = {}; kol.forEach((k,i)=>{ o[k] = v[i]; }); return o; })
+        rekap: data.length ? `<p style="font-weight:600; margin:4px 0;">Per Dugaan Penyakit</p>` + tabelRekapHtml(['No','Dugaan Penyakit','Jumlah Pengamatan','Kasus','Mati','Sembuh','Dipotong Paksa','Sampel','Hasil Positif'], m.pen.map(([k,r])=>[k,r.n,r.kasus,r.mati,r.sembuh,r.potong,r.sampel,r.positif]), tp)
+          + `<p style="font-weight:600; margin:12px 0 4px;">Per Gampong</p>` + tabelRekapHtml(['No','Gampong (Kecamatan)','Jumlah Pengamatan','Kasus','Mati','Sembuh','Dipotong Paksa','Status PHMS Terakhir'], m.gam.map(([k,r])=>[k,r.n,r.kasus,r.mati,r.sembuh,r.potong,r.status||'-']), ['JUMLAH', m.tot.n, m.tot.kasus, m.tot.mati, m.tot.sembuh, m.tot.potong, '']) : '',
+        head: `<tr><th>No</th>${kol.map(k=>`<th>${k}</th>`).join('')}</tr>`,
+        rows: data.map((p,i)=>`<tr><td>${i+1}</td>${nilai(p).map(v=>`<td>${escapeHtml(v)}</td>`).join('')}</tr>`),
+        excel: data.map((p,i)=>{ const v = nilai(p); const o = {No:i+1}; kol.forEach((k,x)=>{ o[k] = v[x]; }); return o; })
       };
     }
   },
   biosecurity: {
     judul: 'Laporan Kegiatan Biosecurity',
-    tanpaRekap: true,
     sumber: ()=> biosecurityCache,
     susun(data){
-      const kol = ['Tanggal Kunjungan','Kecamatan','Gampong/Desa','Nama Peternakan/Kandang','Nama Pemilik','Komponen Dinilai','Hasil Penilaian','Tindakan Pembinaan','Petugas','Catatan'];
-      const nilai = (p)=>{ const a = alamatRec(p);
-        return [fmtDate(p.tanggal), a.kec, a.desa, p.namaKandang||'-', p.namaPeternak||'-', p.komponenDinilai||'-', p.hasilPenilaian||'-', p.tindakanPembinaan||'-', p.petugasNama||'-', p.catatan||'-']; };
+      const kol = ['Tanggal Kunjungan','Kecamatan','Gampong/Desa','Nama Peternakan/Kandang','Nama Pemilik', ...KOMPONEN_BIOSECURITY, 'Skor (%)','Hasil Penilaian','Tindakan Pembinaan','Kunjungan Ulang','Petugas','Catatan'];
+      const nilai = (p)=>{ const a = alamatRec(p), nk = nilaiKomponenBiosec(p);
+        return [fmtDate(p.tanggal), a.kec, a.desa, p.namaKandang||'-', p.namaPeternak||'-', ...KOMPONEN_BIOSECURITY.map(k=> nk[k] || '-'),
+          (p.skorBiosecurity === undefined || p.skorBiosecurity === null) ? '-' : p.skorBiosecurity, p.hasilPenilaian||'-', p.tindakanPembinaan||'-', p.kunjunganUlang ? fmtDate(p.kunjunganUlang) : '-', p.petugasNama||'-', p.catatan||'-']; };
+      const m = modelRekapBiosecurity(data);
       return {
-        rekap: '',
-        head: `<tr>${kol.map(k=>`<th>${k}</th>`).join('')}</tr>`,
-        rows: data.map(p=>`<tr>${nilai(p).map(v=>`<td>${escapeHtml(v)}</td>`).join('')}</tr>`),
-        excel: data.map(p=>{ const v = nilai(p); const o = {}; kol.forEach((k,i)=>{ o[k] = v[i]; }); return o; })
+        rekap: data.length ? `<p style="font-weight:600; margin:4px 0;">Per Gampong</p>` + tabelRekapHtml(['No','Gampong (Kecamatan)','Jumlah Kunjungan','Kandang','Baik','Cukup','Perlu Perbaikan','Rata-rata Skor (%)'], m.gam.map(([k,r])=>[k,r.n,r.kandang.size,r.baik,r.cukup,r.perlu,r.skorN ? Math.round(r.skorJ/r.skorN) : '-']), ['JUMLAH', m.tot.n, m.tot.kandang.size, m.tot.baik, m.tot.cukup, m.tot.perlu, m.tot.skorN ? Math.round(m.tot.skorJ/m.tot.skorN) : '-'])
+          + `<p style="font-weight:600; margin:12px 0 4px;">Per Komponen</p>` + tabelRekapHtml(['No','Komponen','Dinilai','Baik','Cukup','Perlu Perbaikan'], m.komp.map(([k,r])=>[k,r.baik+r.cukup+r.perlu,r.baik,r.cukup,r.perlu]), ['JUMLAH', m.komp.reduce((a,x)=>a+x[1].baik+x[1].cukup+x[1].perlu,0), m.komp.reduce((a,x)=>a+x[1].baik,0), m.komp.reduce((a,x)=>a+x[1].cukup,0), m.komp.reduce((a,x)=>a+x[1].perlu,0)]) : '',
+        head: `<tr><th>No</th>${kol.map(k=>`<th>${k}</th>`).join('')}</tr>`,
+        rows: data.map((p,i)=>`<tr><td>${i+1}</td>${nilai(p).map(v=>`<td>${escapeHtml(v)}</td>`).join('')}</tr>`),
+        excel: data.map((p,i)=>{ const v = nilai(p); const o = {No:i+1}; kol.forEach((k,x)=>{ o[k] = v[x]; }); return o; })
       };
     }
   }
@@ -4026,12 +4571,12 @@ function renderVaksinasiTableRaw(list){
 /* ---------- Pencarian & filter tabel Pelayanan / Vaksinasi ---------- */
 const FILTER_CFG = {
   pelayanan:{
-    cache:()=>pelayananCache, raw:(l)=>renderPelayananTableRaw(l), hewan:'jenisTernak', phms:true, pesanKosong:'Tidak ada data pelayanan yang cocok dengan filter.', kolom:6,
-    cari:(p)=>[p.jenisLayanan,p.namaPeternak,p.desa,p.kecamatan,p.jenisPenyakit,p.terapi,p.anamnesa,p.petugasNama,idTagRec(p),p.jenisTernak,p.penyakitPHMS],
+    cache:()=>pelayananCache, raw:(l)=>renderPelayananTableRaw(l), hewan:'jenisTernak', phms:true, status:true, penyakit:true, pemilik:true, pesanKosong:'Tidak ada data pelayanan yang cocok dengan filter.', kolom:6,
+    cari:(p)=>[p.jenisLayanan,p.namaPeternak,p.namaKegiatan,alamatRec(p).desa,alamatRec(p).kec,p.desa,p.kecamatan,p.hasilKonsultasi,p.catatanStatus,p.jenisPenyakit,p.terapi,p.anamnesa,p.petugasNama,idTagRec(p),p.jenisTernak,p.penyakitPHMS,statusTampil(p),'status '+statusTampil(p)],
   },
   vaksinasi:{
-    cache:()=>vaksinasiCache, raw:(l)=>renderVaksinasiTableRaw(l), hewan:'jenisHewan', phms:false, pesanKosong:'Tidak ada data vaksinasi yang cocok dengan filter.', kolom:7,
-    cari:(v)=>[v.jenisVaksin,v.namaPeternak,v.desa,v.kecamatan,v.merkVaksin,v.nik,v.noBatch,v.petugasNama,idTagRec(v),v.jenisHewan],
+    cache:()=>vaksinasiCache, raw:(l)=>renderVaksinasiTableRaw(l), hewan:'jenisHewan', phms:false, pemilik:true, pesanKosong:'Tidak ada data vaksinasi yang cocok dengan filter.', kolom:7,
+    cari:(v)=>[v.jenisVaksin,v.namaPeternak,alamatRec(v).desa,alamatRec(v).kec,v.desa,v.kecamatan,v.merkVaksin,v.nik,v.noBatch,v.petugasNama,idTagRec(v),v.jenisHewan],
   }
 };
 function bangunBarFilter(jenis){
@@ -4044,7 +4589,10 @@ function bangunBarFilter(jenis){
     <div class="flt-item"><label>Kecamatan</label><select id="f-${jenis}-kec"><option value="">Semua</option>${KECAMATAN_DIIZINKAN.map(k=>`<option>${escapeHtml(k)}</option>`).join('')}</select></div>
     <div class="flt-item"><label>Jenis Hewan</label><select id="f-${jenis}-hewan"><option value="">Semua</option>${JENIS_HEWAN.map(h=>`<option>${escapeHtml(h)}</option>`).join('')}</select></div>
     <div class="flt-item"><label>Petugas</label><select id="f-${jenis}-petugas"><option value="">Semua</option></select></div>
+    ${c.pemilik ? `<div class="flt-item"><label>Pemilik</label><input type="text" id="f-${jenis}-pemilik" list="dl-${jenis}-pemilik" placeholder="Ketik nama pemilik" autocomplete="off"><datalist id="dl-${jenis}-pemilik"></datalist></div>` : ''}
+    ${c.penyakit ? `<div class="flt-item"><label>Jenis Penyakit</label><select id="f-${jenis}-penyakit"><option value="">Semua</option></select></div>` : ''}
     ${c.phms ? `<div class="flt-item"><label>Status PHMS</label><select id="f-${jenis}-phms"><option value="">Semua</option><option value="Suspect">Suspect</option><option value="Tertular">Tertular</option><option value="Tidak">Bukan PHMS</option></select></div>` : ''}
+    ${c.status ? `<div class="flt-item"><label>Status Kasus</label><select id="f-${jenis}-status"><option value="">Semua</option>${STATUS_PELAYANAN.map(t=>`<option>${escapeHtml(t)}</option>`).join('')}</select></div>` : ''}
     <div class="flt-item" style="flex:0 0 auto;"><label>&nbsp;</label><button type="button" class="btn btn-ghost btn-sm" id="f-${jenis}-reset">Reset</button></div>
     <div class="flt-item" style="flex:0 0 auto;"><label>&nbsp;</label><button type="button" class="btn btn-ghost btn-sm" id="f-${jenis}-lama">Muat data lama</button></div>
     <div class="flt-item" style="flex:0 0 auto;"><label>&nbsp;</label><button type="button" class="btn btn-primary btn-sm" id="f-${jenis}-cetak" style="width:auto;">🖨️ Cetak / PDF</button></div>
@@ -4074,10 +4622,23 @@ function terapkanFilter(jenis){
     const nama = [...new Set(semua.map(x=>x.petugasNama).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
     selP.innerHTML = '<option value="">Semua</option>' + nama.map(n=>`<option ${n===dipilih?'selected':''}>${escapeHtml(n)}</option>`).join('');
   }
+  // pilihan Jenis Penyakit & saran nama Pemilik dari data yang ada
+  const selPen = document.getElementById('f-'+jenis+'-penyakit');
+  if(selPen){
+    const dipilih = selPen.value;
+    const daftar = [...new Set(semua.flatMap(x=> pecahDaftar(x.jenisPenyakit)))].sort((a,b)=>a.localeCompare(b,'id'));
+    if(dipilih && !daftar.includes(dipilih)) daftar.push(dipilih);
+    selPen.innerHTML = '<option value="">Semua</option>' + daftar.map(n=>`<option ${n===dipilih?'selected':''}>${escapeHtml(n)}</option>`).join('');
+  }
+  const dlPem = document.getElementById('dl-'+jenis+'-pemilik');
+  if(dlPem){
+    const namaP = [...new Set(semua.map(x=>x.namaPeternak).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
+    dlPem.innerHTML = namaP.map(n=>`<option value="${escapeHtml(n)}"></option>`).join('');
+  }
   const q = (document.getElementById('search-'+jenis)?.value || '').trim().toLowerCase();
   const dari = g('dari') ? new Date(g('dari')+'T00:00:00') : null;
   const sampai = g('sampai') ? new Date(g('sampai')+'T23:59:59') : null;
-  const kec = g('kec'), hewan = g('hewan'), petugas = g('petugas'), phms = c.phms ? g('phms') : '';
+  const kec = g('kec'), hewan = g('hewan'), petugas = g('petugas'), phms = c.phms ? g('phms') : '', statusK = c.status ? g('status') : '', penyakitK = c.penyakit ? g('penyakit') : '', pemilikK = c.pemilik ? g('pemilik').trim().toLowerCase() : '';
   const hasil = semua.filter(x=>{
     if(dari || sampai){
       const dt = x.tanggal?.toDate ? x.tanggal.toDate() : new Date(x.tanggal);
@@ -4087,6 +4648,9 @@ function terapkanFilter(jenis){
     if(kec && alamatRec(x).kec !== kec) return false;
     if(hewan && x[c.hewan] !== hewan) return false;
     if(petugas && x.petugasNama !== petugas) return false;
+    if(statusK && statusTampil(x) !== statusK) return false;
+    if(penyakitK && !pecahDaftar(x.jenisPenyakit).includes(penyakitK)) return false;
+    if(pemilikK && !String(x.namaPeternak||'').toLowerCase().includes(pemilikK)) return false;
     if(phms){
       const st = x.statusPHMS || 'Tidak';
       if(phms==='Tidak' ? (st==='Suspect' || st==='Tertular') : st!==phms) return false;
@@ -4094,7 +4658,7 @@ function terapkanFilter(jenis){
     if(q && !c.cari(x).some(v=>String(v||'').toLowerCase().includes(q))) return false;
     return true;
   });
-  const aktif = q || dari || sampai || kec || hewan || petugas || phms;
+  const aktif = q || dari || sampai || kec || hewan || petugas || phms || statusK || penyakitK || pemilikK;
   hasilFilterTerakhir[jenis] = {hasil, ket: ketFilter(jenis)};
   // rentang tanggal lebih lama dari jendela data: muat otomatis lalu tampilkan ulang
   if(dari && dari < batasJendelaData && !sedangMuatLama && (!dataLamaDariTgl || dari < dataLamaDariTgl)){
@@ -4500,9 +5064,106 @@ function grafikRekap(tahun, jenis, kosong){
     <div style="${kartu}"><div style="font-weight:700; font-size:13px; margin-bottom:8px;">${judul1}</div><div style="display:flex; align-items:flex-end; gap:3px; height:150px;">${kolom}</div></div>
     <div style="${kartu}"><div style="font-weight:700; font-size:13px; margin-bottom:6px;">${judul2}</div>${baris}</div></div>`;
 }
+/* ---------- Rekap Tahunan: Surveilans, Pemeriksaan, Biosecurity, Konsultasi (dihitung dari data aplikasi) ---------- */
+const JENIS_REKAP_LAIN = ['surveilans','pemeriksaan','biosecurity','konsultasi'];
+function perBulanRekap(data, tahun, kolomFn){
+  const now = new Date(), n = tahun === now.getFullYear() ? now.getMonth() + 1 : 12, baris = [];
+  for(let b = 1; b <= n; b++) baris.push([NAMA_BULAN_REKAP[b-1], ...kolomFn(data.filter(p=> tglRekap(p.tanggal).getMonth() + 1 === b))]);
+  return baris;
+}
+function modelRekapLain(jenis, tahun){
+  const ambil = (arr)=> arr.filter(p=> tglRekap(p.tanggal).getFullYear() === tahun);
+  const num = (x)=> Number(x)||0, sum = (d,f)=> d.reduce((a,p)=> a + num(f(p)), 0);
+  let judul = '', data = [], sek = [];
+  if(jenis === 'surveilans'){
+    judul = 'REKAPITULASI SURVEILANS EPIDEMIOLOGI'; data = ambil(surveilansCache);
+    const kf = (d)=> [d.length, sum(d,p=>p.jumlahKasus), sum(d,p=>p.jumlahMati), sum(d,p=>p.jumlahSembuh), sum(d,p=>p.jumlahPotongPaksa)];
+    const m = modelRekapSurveilans(data);
+    sek = [
+      {judul:'Per Bulan', kepala:['No','Bulan','Pengamatan','Kasus','Mati','Sembuh','Dipotong Paksa'], baris:perBulanRekap(data, tahun, kf), total:['JUMLAH', ...kf(data)]},
+      {judul:'Per Dugaan Penyakit', kepala:['No','Dugaan Penyakit','Pengamatan','Kasus','Mati','Sembuh','Dipotong Paksa','Sampel','Hasil Positif'], baris:m.pen.map(([k,r])=>[k,r.n,r.kasus,r.mati,r.sembuh,r.potong,r.sampel,r.positif]), total:['JUMLAH', m.tot.n, m.tot.kasus, m.tot.mati, m.tot.sembuh, m.tot.potong, m.tot.sampel, m.tot.positif]},
+      {judul:'Per Gampong', kepala:['No','Gampong (Kecamatan)','Pengamatan','Kasus','Mati','Sembuh','Dipotong Paksa','Status PHMS Terakhir'], baris:m.gam.map(([k,r])=>[k,r.n,r.kasus,r.mati,r.sembuh,r.potong,r.status||'-']), total:['JUMLAH', m.tot.n, m.tot.kasus, m.tot.mati, m.tot.sembuh, m.tot.potong, '']}
+    ];
+  }else if(jenis === 'pemeriksaan'){
+    judul = 'REKAPITULASI PEMERIKSAAN KESEHATAN HEWAN'; data = ambil(pemeriksaanCache).filter(p=> !p.namaKegiatan);
+    const kf = (d)=> { const lt = d.map(layakTidakLayak); return [d.length, sum(d,p=>p.jumlahTernak) + ' ekor', lt.reduce((a,x)=>a+x.layak,0), lt.reduce((a,x)=>a+x.tidak,0)]; };
+    const tot = (e)=> ['JUMLAH', e.reduce((a,x)=>a+x[1].n,0), e.reduce((a,x)=>a+x[1].ekor,0) + ' ekor', e.reduce((a,x)=>a+x[1].layak,0), e.reduce((a,x)=>a+x[1].tidak,0)];
+    const kep = (nm)=> ['No', nm, 'Pemeriksaan', 'Hewan', 'Layak', 'Tidak Layak'];
+    const eT = agrPemeriksaan(data, p=>p.tujuanPemeriksaan), eH = agrPemeriksaan(data, p=>p.jenisTernak), eK = agrPemeriksaan(data, p=>alamatRec(p).kec);
+    const bar = (e)=> e.map(([k,r])=>[k, r.n, r.ekor + ' ekor', r.layak, r.tidak]);
+    sek = [
+      {judul:'Per Bulan', kepala:kep('Bulan'), baris:perBulanRekap(data, tahun, kf), total:['JUMLAH', ...kf(data)]},
+      {judul:'Per Tujuan Pemeriksaan', kepala:kep('Tujuan Pemeriksaan'), baris:bar(eT), total:tot(eT)},
+      {judul:'Per Jenis Hewan', kepala:kep('Jenis Hewan'), baris:bar(eH), total:tot(eH)},
+      {judul:'Per Kecamatan', kepala:kep('Kecamatan'), baris:bar(eK), total:tot(eK)}
+    ];
+  }else if(jenis === 'biosecurity'){
+    judul = 'REKAPITULASI BIOSECURITY'; data = ambil(biosecurityCache);
+    const kf = (d)=>{ const m = modelRekapBiosecurity(d).tot; return [m.n, m.kandang.size, m.baik, m.cukup, m.perlu, m.skorN ? Math.round(m.skorJ/m.skorN) : '-']; };
+    const m = modelRekapBiosecurity(data);
+    sek = [
+      {judul:'Per Bulan', kepala:['No','Bulan','Kunjungan','Kandang','Baik','Cukup','Perlu Perbaikan','Rata-rata Skor (%)'], baris:perBulanRekap(data, tahun, kf), total:['JUMLAH', ...kf(data)]},
+      {judul:'Per Gampong', kepala:['No','Gampong (Kecamatan)','Kunjungan','Kandang','Baik','Cukup','Perlu Perbaikan','Rata-rata Skor (%)'], baris:m.gam.map(([k,r])=>[k,r.n,r.kandang.size,r.baik,r.cukup,r.perlu,r.skorN ? Math.round(r.skorJ/r.skorN) : '-']), total:['JUMLAH', ...kf(data)]},
+      {judul:'Per Komponen', kepala:['No','Komponen','Dinilai','Baik','Cukup','Perlu Perbaikan'], baris:m.komp.map(([k,r])=>[k,r.baik+r.cukup+r.perlu,r.baik,r.cukup,r.perlu]), total:['JUMLAH', m.komp.reduce((a,x)=>a+x[1].baik+x[1].cukup+x[1].perlu,0), m.komp.reduce((a,x)=>a+x[1].baik,0), m.komp.reduce((a,x)=>a+x[1].cukup,0), m.komp.reduce((a,x)=>a+x[1].perlu,0)]}
+    ];
+  }else{
+    judul = 'REKAPITULASI KONSULTASI'; data = ambil(konsultasiCache);
+    const kf = (d)=>{ const m = modelRekapKonsultasi(d); return [m.totEntri, m.totEkor + ' ekor', m.totTL]; };
+    const m = modelRekapKonsultasi(data);
+    const bar = (e)=> e.map(([k,r])=>[k, r.entri.size, r.ekor + ' ekor', r.tl.size]);
+    const kep = (nm)=> ['No', nm, 'Konsultasi', 'Hewan', 'Perlu Tindak Lanjut'];
+    sek = [
+      {judul:'Per Bulan', kepala:kep('Bulan'), baris:perBulanRekap(data, tahun, kf), total:['JUMLAH', ...kf(data)]},
+      {judul:'Per Jenis Konsultasi', kepala:kep('Jenis Konsultasi'), baris:bar(m.jenis), total:['JUMLAH', ...kf(data)]},
+      {judul:'Per Gampong', kepala:kep('Gampong (Kecamatan)'), baris:bar(m.gam), total:['JUMLAH', ...kf(data)]}
+    ];
+  }
+  return {jenis, judul, data, sek, kosong: data.length === 0};
+}
+function htmlSeksiRekapLain(m){
+  return m.sek.map(x=> `<p style="font-weight:600; margin:14px 0 4px; text-align:left;">${escapeHtml(x.judul)}</p>` + tabelRekapHtml(x.kepala, x.baris, x.total)).join('');
+}
+function renderRekapLain(jenis, tahun){
+  const m = modelRekapLain(jenis, tahun);
+  sel('rt-urut-wrap').style.display = 'none';
+  sel('rt-tabel').closest('.table-wrap').style.display = 'none';
+  sel('rt-grafik').innerHTML = '';
+  const box = sel('rt-lain'); box.style.display = '';
+  box.innerHTML = m.kosong ? `<div class="empty-row" style="padding:18px; text-align:center;">Belum ada data untuk tahun ${tahun}</div>` : `<div class="table-wrap">${htmlSeksiRekapLain(m)}</div>`;
+  sel('rt-info').innerHTML = `Jumlah catatan: <b>${m.data.length.toLocaleString('id-ID')}</b> · dihitung langsung dari data aplikasi`;
+}
+function cetakRekapLain(){
+  const tahun = Number(sel('rt-tahun').value), m = modelRekapLain(sel('rt-jenis').value, tahun);
+  if(m.kosong){ showToast('Tidak ada data untuk dicetak', true); return; }
+  const tanggalCetak = new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  const kop = (document.querySelector('#laporan-print-area .laporan-kop')?.outerHTML || '') + '<hr class="laporan-garis">';
+  const ttd = `<div style="margin-top:26px; text-align:right; break-inside:avoid;"><div style="display:inline-block; text-align:center; font-size:12px; line-height:1.5;"><div>Seuneubok Teungoh, ${tanggalCetak}</div><div>Kepala UPTD Puskeswan Wilayah II</div><div>Dinas Perkebunan dan Peternakan</div><div>Kabupaten Aceh Barat</div><div style="height:56px;"></div><div style="font-weight:700; text-decoration:underline;">${escapeHtml(namaKepalaUptd || '.........................................')}</div><div>Pembina/NIP. ${escapeHtml(nipKepalaUptd || '-')}</div></div></div>`;
+  let area = document.getElementById('cetak-filter-area');
+  if(!area){ area = document.createElement('div'); area.id = 'cetak-filter-area'; document.body.appendChild(area); }
+  area.innerHTML = `${kop}
+    <h3 style="text-align:center; margin:14px 0 4px; font-size:14px;">${m.judul} TAHUN ${tahun}</h3>
+    <p class="cf-ket" style="text-align:center;">Periode: ${periodeRekapTeks(tahun)}</p>
+    ${htmlSeksiRekapLain(m)}${ttd}`;
+  document.body.classList.add('print-filter');
+  window.print();
+}
+function excelRekapLain(){
+  const tahun = Number(sel('rt-tahun').value), m = modelRekapLain(sel('rt-jenis').value, tahun);
+  if(m.kosong){ showToast('Tidak ada data untuk diunduh', true); return; }
+  const wb = XLSX.utils.book_new();
+  m.sek.forEach(x=>{
+    const baris = x.baris.map((r,i)=>{ const o = {}; x.kepala.forEach((k,j)=>{ o[k] = j === 0 ? i + 1 : r[j-1]; }); return o; });
+    const t = {}; x.kepala.forEach((k,j)=>{ t[k] = j === 0 ? '' : (j === 1 ? x.total[0] : x.total[j-1]); });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(baris.concat([t])), x.judul.slice(0,31));
+  });
+  XLSX.writeFile(wb, `Rekap_${m.jenis}_${tahun}.xlsx`);
+  showToast('File Excel diunduh');
+}
 async function renderRekapTahunan(){
   const tahun = Number(sel('rt-tahun').value);
   try{ await pastikanDataDari(new Date(tahun,0,1)); }catch(e){ return; }
+  if(JENIS_REKAP_LAIN.includes(sel('rt-jenis').value)){ renderRekapLain(sel('rt-jenis').value, tahun); return; }
+  sel('rt-lain').style.display = 'none'; sel('rt-tabel').closest('.table-wrap').style.display = '';
   const m = modelRekapTerpilih();
   sel('rt-urut-wrap').style.display = m.jenis === 'pengobatan' ? '' : 'none';
   sel('rt-head').innerHTML = '<tr>' + m.kepala.map(k=>`<th>${k}</th>`).join('') + '</tr>';
@@ -4529,6 +5190,7 @@ function periodeRekapTeks(tahun){
   return `Januari – Desember ${tahun}`;
 }
 function cetakRekapTahunan(){
+  if(JENIS_REKAP_LAIN.includes(sel('rt-jenis').value)){ cetakRekapLain(); return; }
   const m = modelRekapTerpilih(); if(m.kosong){ showToast('Tidak ada data untuk dicetak', true); return; }
   const tahun = sel('rt-tahun').value;
   const baris = htmlBarisRekap(m);
@@ -4548,6 +5210,7 @@ function cetakRekapTahunan(){
   window.print();
 }
 function excelRekapTahunan(){
+  if(JENIS_REKAP_LAIN.includes(sel('rt-jenis').value)){ excelRekapLain(); return; }
   const tahun = Number(sel('rt-tahun').value);
   const wb = XLSX.utils.book_new();
   const buat = (m, nama)=>{
@@ -4570,6 +5233,163 @@ sel('rt-tampil')?.addEventListener('click', renderRekapTahunan);
 sel('rt-cetak')?.addEventListener('click', ()=>{ renderRekapTahunan().then(cetakRekapTahunan); });
 sel('rt-excel')?.addEventListener('click', excelRekapTahunan);
 bangunPilihanTahunRekap();
+
+
+/* =========================================================
+   BANNER BERJALAN (PENGUMUMAN) di Dashboard
+   Disimpan di Firebase: pengaturan_aplikasi/pengumuman (dibaca semua akun aktif, ditulis Admin)
+========================================================= */
+const JENIS_BANNER = {'Ucapan':'🎉', 'Pengumuman':'📢', 'Berita':'📰', 'Penting':'⚠️'};
+const KECEPATAN_BANNER = {'Lambat':40, 'Normal':65, 'Cepat':95};
+const CONTOH_BANNER = [
+  ['Ucapan', 'Selamat Hari Raya Idul Fitri. Mohon maaf lahir dan batin dari seluruh keluarga besar UPTD Puskeswan Wilayah II, Dinas Perkebunan dan Peternakan Kabupaten Aceh Barat.'],
+  ['Ucapan', 'Selamat Hari Raya Idul Adha. Semoga ibadah kurban kita diterima Allah SWT. Hubungi Puskeswan untuk pemeriksaan kesehatan hewan kurban.'],
+  ['Ucapan', 'Selamat Tahun Baru. Semoga tahun ini membawa kesehatan dan kemajuan bagi pemilik hewan di Aceh Barat.'],
+  ['Ucapan', 'Dirgahayu Republik Indonesia. Dari UPTD Puskeswan Wilayah II untuk pemilik hewan di Aceh Barat.'],
+  ['Pengumuman', 'Kegiatan vaksinasi di Gampong ... tanggal ... Pemilik diharapkan menyiapkan hewannya.'],
+  ['Penting', 'Waspada PMK: segera laporkan ternak yang mulutnya berliur atau kukunya luka kepada petugas Puskeswan.'],
+  ['Berita', 'Tulis berita atau kabar terbaru kegiatan Puskeswan di sini.']
+];
+let dataBanner = {aktif:true, kecepatan:'Normal', item:[]};
+let sigBannerTerakhir = '';
+const hariIniStr = ()=>{ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const bannerAktifHariIni = (it, h = hariIniStr())=> (!it.mulai || it.mulai <= h) && (!it.sampai || it.sampai >= h);
+const elB = (id)=> document.getElementById(id);
+
+function isiBannerKe(el, items, kecepatan){
+  if(!el) return;
+  if(!items.length){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  // pengumuman "Penting" ditaruh paling depan
+  const urut = items.slice().sort((a,b)=> (a.jenis === 'Penting' ? 0 : 1) - (b.jenis === 'Penting' ? 0 : 1));
+  const seq = urut.map(it=> `<span class="bp-item"><b>${JENIS_BANNER[it.jenis] || '📢'} ${escapeHtml(it.jenis)}:</b> ${escapeHtml(it.teks)}</span><span class="bp-pemisah">✦</span>`).join('');
+  const perkiraanLebar = urut.reduce((a,it)=> a + (it.jenis.length + it.teks.length + 4) * 9 + 60, 0);
+  const lebarJalur = Math.max(el.clientWidth || 0, window.innerWidth || 360);
+  const ulang = Math.max(1, Math.ceil(lebarJalur / perkiraanLebar));
+  const setengah = seq.repeat(ulang);
+  const kec = KECEPATAN_BANNER[kecepatan] || 65;
+  el.style.display = 'flex';
+  el.innerHTML = `<div class="bp-label">📢<span>Info</span></div><div class="bp-jalur" role="button" tabindex="0" title="Ketuk untuk membaca semua"><div class="bp-trek" style="--bp-dur:${Math.max(12, Math.round(perkiraanLebar * ulang / kec))}s">${setengah}${setengah}</div></div>`;
+  const buka = ()=> tampilDaftarBanner(urut);
+  const jalur = el.querySelector('.bp-jalur');
+  jalur.addEventListener('click', buka);
+  jalur.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); buka(); } });
+}
+function tampilDaftarBanner(items){
+  elB('bp-overlay')?.remove();
+  const ov = document.createElement('div');
+  ov.id = 'bp-overlay';
+  ov.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:300; display:flex; align-items:center; justify-content:center; padding:16px;';
+  const rentang = (it)=> (it.mulai || it.sampai) ? `<span style="font-size:11.5px; color:var(--text-muted);"> · ${it.mulai ? 'mulai ' + it.mulai : ''}${it.mulai && it.sampai ? ' ' : ''}${it.sampai ? 'sampai ' + it.sampai : ''}</span>` : '';
+  ov.innerHTML = `<div style="background:var(--surface,#fff); border-radius:16px; max-width:560px; width:100%; max-height:80vh; overflow:auto; padding:18px 18px 14px; box-shadow:0 12px 40px rgba(0,0,0,.3);">
+    <h3 style="margin:0 0 8px; color:var(--primary-dark);">📢 Pengumuman &amp; Berita</h3>
+    ${items.map(it=> `<div style="padding:10px 0; border-top:1px solid var(--border);"><b>${JENIS_BANNER[it.jenis] || '📢'} ${escapeHtml(it.jenis)}</b>${rentang(it)}<div style="margin-top:3px; font-size:14px; line-height:1.55;">${escapeHtml(it.teks)}</div></div>`).join('')}
+    <div style="text-align:right; margin-top:10px;"><button class="btn btn-primary btn-sm" id="bp-tutup" type="button">Tutup</button></div></div>`;
+  ov.addEventListener('click', (e)=>{ if(e.target === ov || e.target.id === 'bp-tutup') ov.remove(); });
+  document.body.appendChild(ov);
+}
+function perbaruiBannerDashboard(){
+  const items = dataBanner.aktif ? dataBanner.item.filter(it=> bannerAktifHariIni(it)) : [];
+  const sig = JSON.stringify([items, dataBanner.kecepatan]);
+  if(sig === sigBannerTerakhir) return;       // tidak diulang bila tidak berubah (animasi tidak tersentak)
+  sigBannerTerakhir = sig;
+  isiBannerKe(elB('banner-pengumuman'), items, dataBanner.kecepatan);
+}
+function initPengumuman(){
+  try{
+    db.collection('pengaturan_aplikasi').doc('pengumuman').onSnapshot((doc)=>{
+      const d = doc.exists ? doc.data() : {};
+      dataBanner = {aktif: d.aktif !== false, kecepatan: d.kecepatan || 'Normal', item: Array.isArray(d.item) ? d.item.filter(it=> it && it.teks) : []};
+      perbaruiBannerDashboard();
+      isiFormBanner();
+    }, (err)=> console.warn('Banner pengumuman tidak dimuat:', err.message));
+  }catch(e){ console.warn('Banner pengumuman tidak aktif:', e.message); }
+  setInterval(perbaruiBannerDashboard, 30 * 60 * 1000);   // sesuaikan tanggal mulai/sampai bila aplikasi dibiarkan terbuka
+}
+
+// ----- Formulir pengaturan (Admin) -----
+function barisBannerHtml(it){
+  const id = it.id || ('b' + Date.now().toString(36) + Math.random().toString(36).slice(2,6));
+  return `<div class="bp-row" data-id="${escapeHtml(id)}">
+    <div class="row2">
+      <div class="field"><label>Jenis</label><select class="bp-jenis">${Object.keys(JENIS_BANNER).map(j=> `<option ${j === (it.jenis || 'Pengumuman') ? 'selected' : ''}>${j}</option>`).join('')}</select></div>
+      <div class="field"><label>&nbsp;</label><button class="btn btn-danger btn-sm bp-hapus" type="button">🗑 Hapus baris</button></div>
+    </div>
+    <div class="field"><label>Teks yang berjalan</label><textarea class="bp-teks" rows="2" maxlength="300" placeholder="Tulis ucapan, pengumuman, atau berita...">${escapeHtml(it.teks || '')}</textarea></div>
+    <div class="row2">
+      <div class="field"><label>Tampil mulai (boleh kosong)</label><input type="date" class="bp-mulai" value="${escapeHtml(it.mulai || '')}"></div>
+      <div class="field"><label>Sampai (boleh kosong)</label><input type="date" class="bp-sampai" value="${escapeHtml(it.sampai || '')}"></div>
+    </div>
+  </div>`;
+}
+function isiFormBanner(){
+  const box = elB('bp-admin-list');
+  if(!box || !isAdminUser) return;
+  elB('bp-aktif').value = dataBanner.aktif ? '1' : '0';
+  elB('bp-kecepatan').value = dataBanner.kecepatan;
+  box.innerHTML = dataBanner.item.length ? dataBanner.item.map(barisBannerHtml).join('') : '<div class="placeholder-box" style="padding:14px;">Belum ada pengumuman. Ketuk "Tambah baris" atau pilih dari contoh.</div>';
+}
+function bacaFormBanner(){
+  return [...document.querySelectorAll('#bp-admin-list .bp-row')].map(r=> ({
+    id: r.dataset.id, jenis: r.querySelector('.bp-jenis').value, teks: r.querySelector('.bp-teks').value.trim(),
+    mulai: r.querySelector('.bp-mulai').value, sampai: r.querySelector('.bp-sampai').value
+  }));
+}
+function tambahBarisBanner(it){
+  const box = elB('bp-admin-list');
+  if(box.querySelector('.placeholder-box')) box.innerHTML = '';
+  box.insertAdjacentHTML('beforeend', barisBannerHtml(it || {}));
+  box.lastElementChild.querySelector('.bp-teks').focus();
+}
+(function(){
+  const pilih = elB('bp-contoh'); if(!pilih) return;
+  CONTOH_BANNER.forEach((c,i)=>{ const o = document.createElement('option'); o.value = i; o.textContent = c[0] + ': ' + c[1].slice(0,48) + '…'; pilih.appendChild(o); });
+  pilih.addEventListener('change', ()=>{ if(pilih.value === '') return; const c = CONTOH_BANNER[Number(pilih.value)]; tambahBarisBanner({jenis:c[0], teks:c[1]}); pilih.value = ''; });
+  elB('bp-tambah').addEventListener('click', ()=> tambahBarisBanner({}));
+  elB('bp-admin-list').addEventListener('click', (e)=>{
+    const h = e.target.closest('.bp-hapus'); if(!h) return;
+    h.closest('.bp-row').remove();
+    if(!elB('bp-admin-list').children.length) elB('bp-admin-list').innerHTML = '<div class="placeholder-box" style="padding:14px;">Belum ada pengumuman. Ketuk "Tambah baris" atau pilih dari contoh.</div>';
+  });
+  elB('bp-pratinjau').addEventListener('click', ()=>{
+    const items = bacaFormBanner().filter(it=> it.teks);
+    if(!items.length){ showToast('Isi teks dulu untuk pratinjau', true); return; }
+    isiBannerKe(elB('bp-preview'), items, elB('bp-kecepatan').value);
+  });
+  elB('btn-save-banner').addEventListener('click', async ()=>{
+    const item = bacaFormBanner();
+    for(const it of item){
+      if(!it.teks){ showToast('Ada baris yang teksnya masih kosong. Isi atau hapus baris itu.', true); return; }
+      if(it.mulai && it.sampai && it.sampai < it.mulai){ showToast('Tanggal "sampai" tidak boleh sebelum tanggal "mulai"', true); return; }
+    }
+    if(item.length > 20){ showToast('Maksimal 20 baris pengumuman', true); return; }
+    try{
+      await db.collection('pengaturan_aplikasi').doc('pengumuman').set({
+        aktif: elB('bp-aktif').value === '1', kecepatan: elB('bp-kecepatan').value, item,
+        diubahOleh: currentUser.uid, diubahPada: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      catatAudit('ubah', 'pengaturan_aplikasi', 'pengumuman', `Memperbarui banner pengumuman (${item.length} baris)`);
+      showToast('Banner pengumuman disimpan');
+    }catch(err){ showToast('Gagal menyimpan: ' + err.message, true); }
+  });
+})();
+
+/* Bilah menu bawah (tampilan HP) + logo kepala beranda */
+(function(){
+  const bn = document.getElementById('bottom-nav'); if(!bn) return;
+  const l1 = document.querySelector('.sidebar-brand .logo-img'), l2 = document.querySelector('.laporan-kop img');
+  if(l1) document.getElementById('bh-logo1').src = l1.src;
+  if(l2) document.getElementById('bh-logo2').src = l2.src;
+  const tandai = ()=>{
+    const aktif = (document.querySelector('.page.active')?.id || '').replace('page-', '');
+    let ada = false;
+    bn.querySelectorAll('.bn-item[data-page]').forEach(b=>{ const on = b.dataset.page === aktif; b.classList.toggle('active', on); ada = ada || on; });
+    document.getElementById('bn-menu').classList.toggle('active', !ada);
+  };
+  bn.querySelectorAll('.bn-item[data-page]').forEach(b=> b.addEventListener('click', ()=>{ document.querySelector('.nav-item[data-page="' + b.dataset.page + '"]')?.click(); }));
+  document.getElementById('bn-menu').addEventListener('click', ()=> document.getElementById('menu-toggle').click());
+  new MutationObserver(tandai).observe(document.querySelector('.content'), {subtree:true, attributes:true, attributeFilter:['class']});
+  tandai();
+})();
 
 /* =========================================================
    VAKSINASI RINCI (ARSIP): rincian per hewan Feb, Apr, Mei 2026 (data iSIKHNAS)
@@ -6054,6 +6874,9 @@ function ketFilter(jenis){
   if(g('kec')) bagian.push('Kecamatan: ' + g('kec'));
   if(g('hewan')) bagian.push('Jenis Hewan: ' + g('hewan'));
   if(g('petugas')) bagian.push('Petugas: ' + g('petugas'));
+  if(g('pemilik').trim()) bagian.push('Pemilik: ' + g('pemilik').trim());
+  if(g('penyakit')) bagian.push('Penyakit: ' + g('penyakit'));
+  if(g('status')) bagian.push('Status Kasus: ' + g('status'));
   if(g('phms')) bagian.push('Status PHMS: ' + ({Tidak:'Bukan PHMS'}[g('phms')] || g('phms')));
   if(q) bagian.push(`Kata kunci: "${q}"`);
   return bagian.length ? bagian.join(' · ') : 'Semua data (tanpa filter)';
@@ -6063,7 +6886,7 @@ const KOLOM_FILTER = {
   pelayanan:{
     judul:'Daftar Kegiatan Pelayanan Kesehatan Hewan',
     kepala:['No','Tanggal','Jenis Layanan','Pemilik','ID Tag','Gampong','Kecamatan','Hewan','Penyakit / Diagnosa','Obat / Terapi','Status','Petugas'],
-    baris:(p,i)=>{ const a = alamatRec(p); return [i+1, fmtDate(p.tanggal), p.jenisLayanan||'-', p.namaPeternak||p.namaKegiatan||'-', idTagRec(p), a.desa, a.kec, p.jenisLayanan==='Pemeriksaan Kesehatan' ? '-' : `${p.jenisTernak||'-'} (${fmtEkorSexDlmKurung(p)})`, p.jenisPenyakit||'-', p.terapi||'-', p.statusPelayanan||p.status||'-', p.petugasNama||'-']; }
+    baris:(p,i)=>{ const a = alamatRec(p); return [i+1, fmtDate(p.tanggal), p.jenisLayanan||'-', p.namaPeternak||p.namaKegiatan||'-', idTagRec(p), a.desa, a.kec, p.jenisLayanan==='Pemeriksaan Kesehatan' ? '-' : `${p.jenisTernak||'-'} (${fmtEkorSexDlmKurung(p)})`, p.jenisPenyakit||'-', p.terapi||'-', statusTampil(p)||'-', p.petugasNama||'-']; }
   },
   vaksinasi:{
     judul:'Daftar Kegiatan Vaksinasi Hewan',
@@ -6749,7 +7572,7 @@ document.getElementById('btn-excel-laporan').addEventListener('click', ()=>{
       const alamat = cariAlamatPeternakExcel(v.namaPeternak, v);
       return {
         No: i+1, Tanggal: fmtDate(v.tanggal), 'Jenis Vaksin': v.jenisVaksin||'-', 'Merk Vaksin': v.merkVaksin||'-',
-        Peternak: v.namaPeternak||'-', Desa: alamat.desa, Kecamatan: alamat.kecamatan,
+        Pemilik: v.namaPeternak||'-', Desa: alamat.desa, Kecamatan: alamat.kecamatan,
         'Jumlah Ternak': v.jumlahTernak||0, '♂ Jantan': v.jantan||0, '♀ Betina': v.betina||0,
         Petugas: v.petugasNama||'-'
       };
@@ -6932,7 +7755,7 @@ function ambilDataMentahPKH(startDate, endDate){
       spesies: p.jenisTernak || 'Lainnya',
       jumlah: Number(p.jumlahTernak)||0,
       obat: p.terapi || '-',
-      status: p.status || 'Sembuh'
+      status: statusTampil(p) || 'Sembuh'
     });
   });
   return hasil;
@@ -7422,11 +8245,11 @@ function susunBackupWorkbook(){
   const wb = XLSX.utils.book_new();
   const tambah = (nama, baris)=> XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(baris.length ? baris : [{Info:'Tidak ada data'}]), nama);
   tambah('Pemilik', peternakCache.map((x,i)=>({No:i+1, 'ID Tag':x.idTag||'-', Nama:x.nama||'-', Kecamatan:x.kecamatan||'-', Gampong:x.desa||'-', NIK:x.nik||'-', 'No HP':x.noHp||'-'})));
-  tambah('Pelayanan', pelayananCache.map((p,i)=>({No:i+1, Tanggal:tglBackup(p.tanggal), 'Jenis Layanan':p.jenisLayanan||'-', ...barisPemilik(p), ...barisHewan(p), Anamnesa:p.anamnesa||'', Diagnosa:p.jenisPenyakit||'', Obat:p.terapi||'', 'Status Pelayanan':p.status||'', 'Sistem Pelayanan':p.sistemPelayanan||'', 'Status PHMS':p.statusPHMS||'', 'Penyakit PHMS':p.penyakitPHMS||'', Petugas:p.petugasNama||'', Catatan:p.catatan||''})));
+  tambah('Pelayanan', pelayananCache.map((p,i)=>({No:i+1, Tanggal:tglBackup(p.tanggal), 'Jenis Layanan':p.jenisLayanan||'-', ...barisPemilik(p), ...barisHewan(p), Anamnesa:p.anamnesa||'', Diagnosa:p.jenisPenyakit||'', Obat:p.terapi||'', 'Status Pelayanan':statusTampil(p), 'Sistem Pelayanan':p.sistemPelayanan||'', 'Status PHMS':p.statusPHMS||'', 'Penyakit PHMS':p.penyakitPHMS||'', Petugas:p.petugasNama||'', Catatan:p.catatan||''})));
   tambah('Konsultasi', konsultasiCache.map((p,i)=>({No:i+1, Tanggal:tglBackup(p.tanggal), ...barisPemilik(p), ...barisHewan(p), 'Jenis Konsultasi':p.jenisPenyakit||'', Rincian:(p.hasilKonsultasi||'').replace(/\n/g,'; '), 'Status PHMS':p.statusPHMS||'', 'Penyakit PHMS':p.penyakitPHMS||'', Petugas:p.petugasNama||'', Catatan:p.catatan||''})));
   tambah('Pemeriksaan Kesehatan', pemeriksaanCache.map((p,i)=>({No:i+1, Tanggal:tglBackup(p.tanggal), ...barisPemilik(p), 'Kegiatan (data lama)':p.namaKegiatan||'', ...barisHewan(p), Identitas:p.identitasHewan||'', 'Suhu (C)':p.suhuTubuh ?? '', Tujuan:p.tujuanPemeriksaan||'', Hasil:p.hasilPemeriksaan||'', 'Nomor Dokumen':p.nomorDokumen||'', Dokter:p.dokterPemeriksa||p.petugasNama||'', 'Link PDF':p.linkLaporanPdf||'', Catatan:p.catatan||''})));
   tambah('Surveilans', surveilansCache.map((p,i)=>({No:i+1, Tanggal:tglBackup(p.tanggal), 'Jenis Surveilans':p.jenisSurveilans||'', Kecamatan:p.kecamatan||'', Gampong:p.desa||'', 'Status Gampong PHMS':p.statusGampongPHMS||'', Lokasi:p.lokasi||'', Responden:p.namaPeternak||'', 'Jenis Hewan':p.jenisTernak||'', 'Dugaan Penyakit':p.dugaanPenyakit||'', 'Populasi Berisiko':p.populasi ?? '', 'Jumlah Kasus':p.jumlahKasus ?? '', 'Jumlah Mati':p.jumlahMati ?? '', Sampel:p.sampel||'', 'Hasil/Tindak Lanjut':p.tindakLanjut||'', Petugas:p.petugasNama||''})));
-  tambah('Biosecurity', biosecurityCache.map((p,i)=>({No:i+1, Tanggal:tglBackup(p.tanggal), Kecamatan:p.kecamatan||'', Gampong:p.desa||'', 'Peternakan/Kandang':p.namaKandang||'', Pemilik:p.namaPeternak||'', 'Komponen Dinilai':p.komponenDinilai||'', 'Hasil Penilaian':p.hasilPenilaian||'', 'Tindakan Pembinaan':p.tindakanPembinaan||'', Petugas:p.petugasNama||'', Catatan:p.catatan||''})));
+  tambah('Biosecurity', biosecurityCache.map((p,i)=>({No:i+1, Tanggal:tglBackup(p.tanggal), Kecamatan:p.kecamatan||'', Gampong:p.desa||'', 'Peternakan/Kandang':p.namaKandang||'', Pemilik:p.namaPeternak||'', 'Komponen Dinilai':p.komponenDinilai||'', 'Skor (%)':(p.skorBiosecurity ?? ''), 'Rincian Komponen':Object.entries(nilaiKomponenBiosec(p)).map(([k,v])=>k+': '+v).join('; '), 'Hasil Penilaian':p.hasilPenilaian||'', 'Tindakan Pembinaan':p.tindakanPembinaan||'', Petugas:p.petugasNama||'', Catatan:p.catatan||''})));
   tambah('Vaksinasi', vaksinasiCache.map((v,i)=>({No:i+1, Tanggal:tglBackup(v.tanggal), 'Jenis Vaksin':v.jenisVaksin||'', 'Merk Vaksin':v.merkVaksin||'', ...barisPemilik(v), ...barisHewan(v), Petugas:v.petugasNama||''})));
   tambah('Stok Obat & Alkeswan', stokCache.map((x,i)=>({No:i+1, Kategori:x.kategori||'Obat', Nama:x.namaObat||'-', Merk:x.merk||'', Satuan:x.satuan||'-', 'Stok Masuk':x.stokMasuk||0, 'Stok Keluar':x.stokKeluar||0, Sisa:(Number(x.stokMasuk)||0)-(Number(x.stokKeluar)||0), Expire:x.expire||'', Sumber:x.sumber||'', Tujuan:x.tujuan||'', Keterangan:x.ket||''})));
   if(ternakCache.length) tambah('Data Hewan Lama', ternakCache.map((t,i)=>({No:i+1, Jenis:t.jenis||'-', Jumlah:t.jumlah||0, Pemilik:t.namaPeternak||'-', Tanggal:tglBackup(t.tanggalData)})));
@@ -7561,7 +8384,7 @@ document.getElementById('btn-gabung-akun').addEventListener('click', async ()=>{
   const petugasDariDikenal = petugasCache.find(p=>p.id===uidDari);
   const petugasKe = petugasCache.find(p=>p.id===uidKe);
   const labelDari = petugasDariDikenal ? `${petugasDariDikenal.nama} (${petugasDariDikenal.email})` : `UID ${uidDari} (akun ini sudah tidak ada di Data Petugas)`;
-  if(!confirm(`Pindahkan SEMUA data (Peternak, Ternak, Pelayanan, Vaksinasi) milik "${labelDari}" ke "${petugasKe?.nama||'-'} (${petugasKe?.email||'-'})"?\n\nTindakan ini tidak bisa dibatalkan otomatis.`)) return;
+  if(!confirm(`Pindahkan SEMUA data (Pemilik, Ternak, Pelayanan, Vaksinasi) milik "${labelDari}" ke "${petugasKe?.nama||'-'} (${petugasKe?.email||'-'})"?\n\nTindakan ini tidak bisa dibatalkan otomatis.`)) return;
   const btn = document.getElementById('btn-gabung-akun');
   btn.disabled = true; btn.textContent = 'Menggabungkan...';
   hasilBox.innerHTML = 'Sedang memindahkan data...';
@@ -7588,7 +8411,7 @@ document.getElementById('btn-gabung-akun').addEventListener('click', async ()=>{
       `Menggabungkan akun duplikat (UID ${uidDari}) ke "${petugasKe?.nama||'-'}": ${totalDipindah} data dipindahkan (P:${hasilPerKoleksi.peternak} T:${hasilPerKoleksi.ternak} Yan:${hasilPerKoleksi.pelayanan} Vak:${hasilPerKoleksi.vaksinasi})${nonaktifkanLama && petugasDariDikenal ? ', akun lama dinonaktifkan' : ''}`);
     hasilBox.innerHTML = `
       ✅ Data berhasil dipindahkan ke <b>${escapeHtml(petugasKe?.nama||'-')}</b>:<br>
-      &nbsp;&nbsp;• Peternak: ${hasilPerKoleksi.peternak} data<br>
+      &nbsp;&nbsp;• Pemilik: ${hasilPerKoleksi.peternak} data<br>
       &nbsp;&nbsp;• Ternak: ${hasilPerKoleksi.ternak} data<br>
       &nbsp;&nbsp;• Pelayanan: ${hasilPerKoleksi.pelayanan} data<br>
       &nbsp;&nbsp;• Vaksinasi: ${hasilPerKoleksi.vaksinasi} data<br>
@@ -7739,6 +8562,7 @@ function initAllListeners(){
   initNotifikasiAktivitas();
   tampilkanTombolPush();
   muatNamaKepalaUptd();
+  initPengumuman();
   muatPopulasi();
   isiDropdownPetugasLaporan();
 }
